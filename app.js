@@ -52,7 +52,7 @@
 
   // Figura de cada alimento (pelo nome, senão pela categoria)
   const EMOJI_NOME = [
-    [/^arroz/, "🍚"], [/^feij|^baiao|feijoada/, "🥘"], [/^bolo|quindim|torta/, "🍰"], [/^pao|torrada|^biscoito|bolacha/, "🍞"],
+    [/^sorvete|^picole|geladinho|milk shake/, "🍦"], [/^arroz/, "🍚"], [/^feij|^baiao|feijoada/, "🥘"], [/^bolo|quindim|torta/, "🍰"], [/^pao|torrada|^biscoito|bolacha/, "🍞"],
     [/^frango|^peru|coxinha/, "🍗"], [/^cafe|capuccino/, "☕"], [/^banana/, "🍌"], [/^ovo|omelete/, "🥚"], [/^pizza/, "🍕"],
     [/^macarrao|lasanha|nhoque|yakisoba/, "🍝"], [/^maca\b|^maca,/, "🍎"], [/^laranja|tangerina/, "🍊"], [/^leite|^iogurte|^queijo|requeijao/, "🥛"],
     [/^batata/, "🥔"], [/^tomate/, "🍅"], [/^cenoura/, "🥕"], [/^alface|couve|rucula|agriao|repolho|salada/, "🥬"], [/^chocolate|achocolatado/, "🍫"],
@@ -653,7 +653,7 @@
     const achados = C.buscar(todosAlimentos(), ad.busca, 40);
     el.innerHTML = achados.length ? achados.map((a, i) => `<button type="button" class="res-item" data-al="${i}">
         <span class="tile-emoji">${emojiDe(a.n, a.c)}</span>
-        <span class="nome">${esc(a.n)}<small>${a.u ? "Seu alimento · " : ""}${n0(a.k)} kcal em 100 g${a.m ? " · " + esc(a.m[0][0]) + " " + n1(a.m[0][1]) + " g" : ""}</small></span>
+        <span class="nome">${esc(a.n)}<small>${a.u ? "Seu alimento" : a.f} · ${n0(a.k)} kcal em 100 g${a.m ? " · " + esc(a.m[0][0]) + " " + n1(a.m[0][1]) + " g" : ""}</small></span>
         ${ic("chevron-right")}</button>`).join("")
       : `<p class="vazio">Nada encontrado. Tente outra palavra, cadastre pelo rótulo ou lance só as calorias.</p>`;
     el.querySelectorAll("[data-al]").forEach((b) => (b.onclick = () => passoQuantidade(achados[b.dataset.al])));
@@ -1391,7 +1391,7 @@
         <button data-tema="claro">${ic("sun")}Claro</button>
         <button data-tema="escuro">${ic("moon")}Escuro</button>
         <button data-tema="auto">${ic("monitor")}Automático</button></div>`;
-    const fontes = `<p class="nota" style="margin-top:0">Calorias e nutrientes: <b>Tabela Brasileira de Composição de Alimentos (TACO)</b>, 4ª ed., NEPA/UNICAMP, 2011, com leite, macarrão cozido e pizza da <b>POF 2008-2009 do IBGE</b>.
+    const fontes = `<p class="nota" style="margin-top:0">Calorias e nutrientes: <b>Tabela Brasileira de Composição de Alimentos (TACO)</b>, 4ª ed., NEPA/UNICAMP, 2011. O que não está na TACO (sorvete, picolé, doces, salgados, pratos prontos, bebidas etc.) vem das <b>Tabelas de Composição Nutricional dos Alimentos Consumidos no Brasil – POF 2008-2009 do IBGE</b>. Na busca, a TACO aparece primeiro. Os valores do IBGE são da forma como o alimento costuma ser consumido (ex.: amido de milho como mingau).
       Medidas caseiras (colher, concha, fatia, unidade): <b>Faculdade de Nutrição da UFG</b>. Os tamanhos de comparação (bola de tênis, punho, palma) são estimativas aproximadas.</p>`;
 
     $app.innerHTML = `

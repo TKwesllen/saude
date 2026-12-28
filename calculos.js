@@ -68,6 +68,7 @@
       if (a.a && norm(a.a).includes(termos.join(" "))) pontos += 3;
       if (a.pop) pontos += 2;
       if (a.u) pontos += 5;                      // alimento cadastrado por você
+      if (a.id && a.id[0] === "b") pontos -= 1.5; // tabela completa do IBGE: só ganha da TACO se for bem melhor
       if (/\bcru[a]?\b/.test(nome) && !termos.some((t) => t.startsWith("cru"))) pontos -= 2;
       pontos -= nome.length / 60;
       achados.push([pontos, a]);

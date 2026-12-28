@@ -1,6 +1,6 @@
 // Service worker: permite instalar como app e abrir sem internet.
 // Sempre confere no servidor se há versão nova e só usa a cópia guardada se estiver offline.
-const CACHE = "saude-v8";
+const CACHE = "saude-v9";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(
   caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
