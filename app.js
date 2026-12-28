@@ -12,13 +12,24 @@
     { k: "jantar", n: "Jantar", emoji: "🥗" },
     { k: "ceia", n: "Ceia", emoji: "🥛" },
   ];
+  // Atividade do dia a dia, SEM contar o treino (o treino entra só nos dias em que é registrado)
   const ATIVIDADES = [
-    [1.2, "Sedentário", "Trabalho sentado e quase nenhum exercício"],
-    [1.375, "Levemente ativo", "Exercício 1 a 3 vezes por semana"],
-    [1.55, "Moderadamente ativo", "Exercício 3 a 5 vezes por semana"],
-    [1.725, "Muito ativo", "Treino pesado 6 a 7 vezes por semana"],
-    [1.9, "Extremamente ativo", "Treino 2 vezes por dia ou trabalho braçal"],
+    [1.2, "Sedentário", "Trabalho sentado, anda pouco"],
+    [1.375, "Pouco ativo", "Anda bastante ou trabalha em pé"],
+    [1.55, "Ativo", "Trabalho com esforço físico"],
+    [1.725, "Muito ativo", "Trabalho braçal pesado"],
+    [1.9, "Extremamente ativo", "Trabalho braçal muito pesado o dia todo"],
   ];
+  // Gasto do treino (musculação): MET 5, descontando o que o corpo já gastaria parado
+  const MET_TREINO = 5, MIN_PADRAO = 60;
+  const gastoTreino = (t) => Math.round((MET_TREINO - 1) * (pesoAtual() || 70) * (Number(t.duracao_min) || MIN_PADRAO) / 60);
+  async function treinosDoPeriodo(de, ate) {
+    const r = await sb.from("saude_treinos").select("id,data,nome,duracao_min").gte("data", de).lte("data", ate);
+    checar(r, "carregar os treinos");
+    const porDia = {}; for (const t of r.data) (porDia[t.data] ||= []).push(t);
+    return porDia;
+  }
+  const extraDoDia = (lista) => (lista || []).reduce((s, t) => s + gastoTreino(t), 0);
   const DIAS_SEM = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
   const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
   // Figuras para os tamanhos de comparação (mesma ordem de Calc.TAMANHOS)
@@ -281,7 +292,7 @@
         <label class="campo">% de gordura <small>(opcional)</small>
           <span class="entrada">${ic("activity")}<input name="gordura" inputmode="decimal" placeholder="Ex: 22"></span></label>
       </div>` : ""}
-      <label class="campo">Nível de atividade
+      <label class="campo">Atividade no dia a dia <small>(sem contar o treino)</small>
         <span class="entrada">${ic("activity")}<select name="atividade">${ATIVIDADES.map(([v, t, d]) =>
           `<option value="${v}" ${Math.abs(Number(p.atividade) - v) < 0.001 ? "selected" : ""}>${t} — ${d}</option>`).join("")}</select>${ic("chevron-down", "seta-select")}</span></label>` : ""}
       ${metas ? `<div class="tripla">
@@ -394,13 +405,17 @@
   // ---------------- Hoje ----------------
   async function telaHoje() {
     const de7 = somarDias(st.dia, -6);
-    const [, , cal, rt] = await Promise.all([
+    const [, , cal, rt, tDia] = await Promise.all([
       carregarDiario(), carregarDieta(), caloriasPorDia(de7, st.dia),
       sb.from("saude_treinos").select("*").order("data", { ascending: false }).order("criado_em", { ascending: false }).limit(1),
+      treinosDoPeriodo(st.dia, st.dia),
     ]);
     checar(rt, "carregar o último treino");
     const ultimoTreino = rt.data[0];
-    const m = st.meta, consumido = soma(st.diario, "kcal"), resta = m.meta - consumido;
+    const treinosHoje = tDia[st.dia] || [], extra = extraDoDia(treinosHoje);
+    // Dia com treino: a meta sobe o gasto estimado do treino (vai para o carboidrato)
+    const m = { ...st.meta, meta: st.meta.meta + extra, carb: st.meta.carb + Math.round(extra / 4) };
+    const consumido = soma(st.diario, "kcal"), resta = m.meta - consumido;
     const diaVazio = !st.diario.length && st.dieta.length;
     const ultimaPesagem = st.corpo[st.corpo.length - 1].data;
     const semPesar = st.dia === hojeIso() && ultimaPesagem < somarDias(hojeIso(), -6);
@@ -417,6 +432,9 @@
           <div class="macros">${linhasMacro(st.diario, m)}</div>
           <div class="restam ${resta < 0 ? "passou" : ""}">${ic("flame")}
             <span>${resta >= 0 ? `Ainda pode comer <b>${n0(resta)} kcal</b> · meta ${n0(m.meta)}` : `Passou <b>${n0(-resta)} kcal</b> da meta de ${n0(m.meta)}`}</span></div>
+          <div class="treino-dia ${extra ? "com" : ""}">${ic("dumbbell")}<span>${extra
+            ? `<b>Dia de treino:</b> ${treinosHoje.map((t) => esc(t.nome)).join(", ")} · <b>+${n0(extra)} kcal</b> na meta`
+            : `<b>Dia sem treino</b> · meta sem o gasto de treino (${n0(st.meta.meta)} kcal). Registrou um treino? A meta sobe sozinha.`}</span></div>
         </section>
 
         <section class="cartao treino-rapido so-pc">
@@ -434,9 +452,9 @@
         </div>
 
         <section class="cartao evolucao-cal so-pc">
-          <h2 class="cartao-titulo">${ic("chart-column", "lima")}Calorias da semana<span class="total">meta ${n0(m.meta)}</span></h2>
+          <h2 class="cartao-titulo">${ic("chart-column", "lima")}Calorias da semana<span class="total">meta ${n0(st.meta.meta)} sem treino</span></h2>
           ${graficoLinhas([{ nome: "kcal", classe: "s-lima", area: true, pontosVisiveis: true, pontos: dias7.map((d) => ({ data: d, v: cal[d] || 0 })) }],
-            { casas: 0, alvo: m.meta, legenda: false, rotulosX: dias7.map((d) => DIAS_SEM[new Date(d + 'T12:00').getDay()].slice(0, 3) + ' ' + Number(d.slice(8))) })}
+            { casas: 0, alvo: st.meta.meta, legenda: false, rotulosX: dias7.map((d) => DIAS_SEM[new Date(d + 'T12:00').getDay()].slice(0, 3) + ' ' + Number(d.slice(8))) })}
         </section>
       </div>`;
     ligarRefeicoes();
@@ -917,7 +935,8 @@
   // ---------------- Corpo ----------------
   async function telaCorpo(abertos = []) {
     const de = somarDias(hojeIso(), -13);
-    const porDia = await caloriasPorDia(de, hojeIso());
+    const [porDia, tPorDia] = await Promise.all([caloriasPorDia(de, hojeIso()), treinosDoPeriodo(de, hojeIso())]);
+    const metaDe = (d) => st.meta.meta + extraDoDia(tPorDia[d]);
     const m = st.meta, c = st.corpo, ult = c[c.length - 1], pri = c[0];
     const pesos = c.map((x) => ({ data: x.data, v: Number(x.peso) }));
     const corte = st.periodo ? somarDias(hojeIso(), -st.periodo) : "0000";
@@ -991,12 +1010,12 @@
           <section class="cartao">
             <div class="cartao-cab"><h2>Calorias — 14 dias</h2></div>
             <div class="cal-barras">
-              ${diasCal.map((d) => { const v = porDia[d] || 0; return `<div class="cal-col" title="${dataCurta(d)}: ${n0(v)} kcal">
-                <div class="cal-bar ${v > m.meta ? "acima" : ""}" style="height:${(v / maxCal) * 100}%"></div></div>`; }).join("")}
+              ${diasCal.map((d) => { const v = porDia[d] || 0; return `<div class="cal-col" title="${dataCurta(d)}: ${n0(v)} kcal · meta ${n0(metaDe(d))}${tPorDia[d] ? " (dia de treino)" : ""}">
+                <div class="cal-bar ${v > metaDe(d) ? "acima" : ""} ${tPorDia[d] ? "treino" : ""}" style="height:${(v / maxCal) * 100}%"></div></div>`; }).join("")}
               <div class="cal-meta" style="bottom:${(m.meta / maxCal) * 100}%"><span>Meta ${n0(m.meta)}</span></div>
             </div>
             <div class="cal-dias">${diasCal.map((d) => `<span>${Number(d.slice(8))}</span>`).join("")}</div>
-            <p class="nota">${diasLancados.length ? `Média de ${n0(mediaCal)} kcal nos ${diasLancados.length} dias lançados · ${diasLancados.filter((d) => porDia[d] <= m.meta).length} dentro da meta.` : "Nenhum dia lançado nas últimas 2 semanas."}</p>
+            <p class="nota">${diasLancados.length ? `Média de ${n0(mediaCal)} kcal nos ${diasLancados.length} dias lançados · ${diasLancados.filter((d) => porDia[d] <= metaDe(d)).length} dentro da meta (nos dias de treino a meta é maior).` : "Nenhum dia lançado nas últimas 2 semanas."}</p>
           </section>
         </div>
       </div>`;
@@ -1270,9 +1289,10 @@
     const calc = `
       <div class="calc-linha"><span>Metabolismo basal (TMB)<small>${m.formula === "Katch-McArdle"
         ? `Fórmula de Katch-McArdle · usa sua massa magra (${n1(m.massaMagra)} kg)` : `Fórmula de Mifflin-St Jeor · ${n1(pesoAtual())} kg, ${n0(p.altura_cm)} cm, ${m.anos} anos`}</small></span><b>${n0(m.tmb)} kcal</b></div>
-      <div class="calc-linha"><span>Gasto total do dia<small>TMB × ${String(p.atividade).replace(".", ",")} (${ativ ? ativ[1].toLowerCase() : "atividade"})</small></span><b>${n0(m.gasto)} kcal</b></div>
+      <div class="calc-linha"><span>Gasto do dia sem treino<small>TMB × ${String(p.atividade).replace(".", ",")} (${ativ ? ativ[1].toLowerCase() : "atividade"} no dia a dia)</small></span><b>${n0(m.gasto)} kcal</b></div>
       <div class="calc-linha"><span>Déficit<small>${m.limitada ? "Limitado: a meta nunca fica abaixo da TMB" : "O que você deixa de comer por dia"}</small></span><b>− ${n0(m.deficitReal)} kcal</b></div>
-      <div class="calc-linha total"><span>Meta diária</span><b>${n0(m.meta)} kcal</b></div>
+      <div class="calc-linha total"><span>Meta em dia sem treino</span><b>${n0(m.meta)} kcal</b></div>
+      <div class="calc-linha"><span>Dia com treino registrado<small>Soma o gasto estimado do treino: ${n0(gastoTreino({ duracao_min: MIN_PADRAO }))} kcal por ${MIN_PADRAO} min de musculação (usa a duração que você anotar)</small></span><b>+ treino</b></div>
       <div class="calc-macros">
         <span><b>${n0(m.prot)} g</b>proteína<small>${n1(p.proteina_gkg)} g × ${n1(pesoAtual())} kg</small></span>
         <span><b>${n0(m.carb)} g</b>carboidrato<small>o restante</small></span>
@@ -1296,7 +1316,7 @@
     $app.innerHTML = `
       <div class="ajustes">
         <div class="ajustes-resumo"><span class="tile grande">${ic("target")}</span>
-          <div><small>Sua meta diária</small><b>${n0(m.meta)} kcal</b><em>${n0(m.prot)} g de proteína · déficit de ${n0(m.deficitReal)} kcal</em></div></div>
+          <div><small>Sua meta em dia sem treino</small><b>${n0(m.meta)} kcal</b><em>${n0(m.prot)} g de proteína · déficit de ${n0(m.deficitReal)} kcal</em></div></div>
         ${sanfona("sfDados", "user", "Meus dados", `<form id="formDados" autocomplete="off">${formPerfilHtml({ metas: false })}
             <button class="btn btn-primario largo" type="submit">Salvar e recalcular</button></form>
             <p class="nota">Peso e % de gordura ficam na aba “Corpo”: a meta usa sempre o registro mais recente.</p>`, abertos.includes("sfDados"))}
