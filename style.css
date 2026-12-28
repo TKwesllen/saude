@@ -592,3 +592,22 @@ dialog .btn { width: 100%; margin-top: 10px; padding: 13px; }
   .login-tela { padding: 20px; }
   .aviso { bottom: calc(90px + env(safe-area-inset-bottom)); }
 }
+
+/* Prato montado (vários alimentos de uma vez) */
+.bandeja { border-top: 1px solid var(--borda); margin-top: 10px; padding-top: 12px; }
+.bj-topo { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.bj-topo b { display: flex; align-items: center; gap: 8px; font-size: 1rem; }
+.bj-topo b .ic { color: var(--lima-texto); width: 18px; height: 18px; }
+.bj-topo span { color: var(--suave); font-size: .85rem; }
+.bj-itens { display: flex; flex-direction: column; gap: 6px; max-height: 26vh; overflow-y: auto; }
+.bj-item { display: flex; align-items: center; gap: 10px; background: var(--lima-suave); border: 1px solid var(--lima-borda); border-radius: 12px; padding: 7px 8px 7px 10px; }
+.bj-emoji { font-size: 1.3rem; }
+.bj-txt { flex: 1; min-width: 0; }
+.bj-txt b { display: block; font-size: .92rem; font-weight: 600; }
+.bj-txt small { display: block; color: var(--suave); font-size: .74rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bj-kcal { font-weight: 800; white-space: nowrap; }
+.bj-tirar { border: 0; background: none; color: var(--suave); display: grid; place-items: center; padding: 4px; }
+.bj-tirar .ic { width: 16px; height: 16px; }
+.bandeja .btn.largo { margin-top: 10px; }
+.dlg-grande:has(.bandeja) .resultados { max-height: 30vh; }
+@media (max-width: 760px) { .dlg-grande:has(.bandeja) .resultados { max-height: 26vh; } }

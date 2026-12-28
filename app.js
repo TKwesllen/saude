@@ -505,10 +505,16 @@
   const $dlgA = document.getElementById("dlgAlimento");
   const $dlgAC = document.getElementById("dlgAlimentoCorpo");
   let ad = null;
-  $dlgA.addEventListener("click", (e) => { if (e.target === $dlgA) $dlgA.close(); });
+  // Fechar sem salvar o prato: pergunta antes de descartar
+  function fecharAdicionar() {
+    if (ad && ad.bandeja.length && !confirm(`Descartar ${ad.bandeja.length === 1 ? "o item que ainda não foi salvo" : `os ${ad.bandeja.length} itens que ainda não foram salvos`}?`)) return;
+    $dlgA.close();
+  }
+  $dlgA.addEventListener("click", (e) => { if (e.target === $dlgA) fecharAdicionar(); });
+  $dlgA.addEventListener("cancel", (e) => { e.preventDefault(); fecharAdicionar(); });
 
   async function abrirAdicionar(refeicao, destino) {
-    ad = { refeicao, destino, al: null, modo: "caseira", medida: null, qtd: 1, gramas: 100, busca: "" };
+    ad = { refeicao, destino, al: null, modo: "caseira", medida: null, qtd: 1, gramas: 100, busca: "", bandeja: [] };
     passoBusca();
     $dlgA.showModal();
     try { await carregarRecentes(); if (ad && !ad.al && !ad.busca) desenharResultados(); } catch (e) { /* aviso */ }
@@ -519,7 +525,7 @@
       <h3>${titulo}</h3><span class="dlg-topo-dir"></span></div>`;
   }
   function ligarCabecalho(voltar) {
-    const f = $dlgAC.querySelector("[data-fechar]"); if (f) f.onclick = () => $dlgA.close();
+    const f = $dlgAC.querySelector("[data-fechar]"); if (f) f.onclick = fecharAdicionar;
     const v = $dlgAC.querySelector("[data-voltar]"); if (v) v.onclick = voltar;
   }
   function chipsRefeicao() {
@@ -530,6 +536,7 @@
     $dlgAC.querySelectorAll("[data-ref]").forEach((b) => (b.onclick = () => {
       ad.refeicao = b.dataset.ref;
       $dlgAC.querySelectorAll("[data-ref]").forEach((x) => x.classList.toggle("ativo", x === b));
+      desenharBandeja();
     }));
   }
 
@@ -542,14 +549,46 @@
       <div class="dlg-rodape">
         <button type="button" class="link" id="btnManual">${ic("flame")} Não achei — lançar só as calorias</button>
         <button type="button" class="link" id="btnNovoAl">${ic("plus")} Cadastrar alimento (pelo rótulo)</button>
-      </div>`;
+      </div>
+      <div id="bandeja"></div>`;
     ligarCabecalho(); ligarChipsRefeicao();
     const inp = document.getElementById("inpBuscaAl");
     inp.oninput = () => { ad.busca = inp.value; desenharResultados(); };
     document.getElementById("btnManual").onclick = passoManual;
     document.getElementById("btnNovoAl").onclick = () => passoNovoAlimento(passoBusca);
     desenharResultados();
+    desenharBandeja();
     if (matchMedia("(min-width: 761px)").matches) setTimeout(() => inp.focus(), 50);
+  }
+  // Prato montado: vários alimentos de uma vez, salvos juntos
+  function desenharBandeja() {
+    const el = document.getElementById("bandeja"); if (!el) return;
+    const b = ad.bandeja;
+    if (!b.length) { el.innerHTML = ""; return; }
+    const nomeRef = REFEICOES.find((r) => r.k === ad.refeicao).n;
+    el.innerHTML = `<div class="bandeja">
+      <div class="bj-topo"><b>${ic("utensils")}Seu prato</b><span>${b.length} ${b.length === 1 ? "item" : "itens"} · ${n0(soma(b, "kcal"))} kcal</span></div>
+      <div class="bj-itens">${b.map((x, i) => `<div class="bj-item"><span class="bj-emoji">${emojiItem(x)}</span>
+        <span class="bj-txt"><b>${esc(nomeCurto(x.nome))}</b><small>${esc(x.quantidade || "")}</small></span>
+        <span class="bj-kcal">${n0(x.kcal)}</span>
+        <button type="button" class="bj-tirar" data-tirar="${i}" aria-label="Tirar do prato">${ic("x")}</button></div>`).join("")}</div>
+      <button type="button" class="btn btn-primario largo" id="btnSalvarPrato">${ic("check")}Salvar no ${esc(nomeRef)} · ${n0(soma(b, "kcal"))} kcal</button>
+    </div>`;
+    el.querySelectorAll("[data-tirar]").forEach((x) => (x.onclick = () => { b.splice(Number(x.dataset.tirar), 1); desenharBandeja(); }));
+    document.getElementById("btnSalvarPrato").onclick = salvarPrato;
+  }
+  async function salvarPrato() {
+    const tabela = ad.destino === "dieta" ? "saude_dieta" : "saude_diario";
+    const linhas = ad.bandeja.map((x) => { const l = { ...x, refeicao: ad.refeicao }; if (ad.destino !== "dieta") l.data = st.dia; return l; });
+    const btn = document.getElementById("btnSalvarPrato"); if (btn) btn.disabled = true;
+    try {
+      checar(await sb.from(tabela).insert(linhas), "salvar o prato");
+      const total = soma(linhas, "kcal"), qtd = linhas.length;
+      ad.bandeja = []; st.recentes = null;
+      $dlgA.close();
+      aviso(`${qtd} ${qtd === 1 ? "item salvo" : "itens salvos"} · ${n0(total)} kcal`);
+      await recarregarRefeicoes(ad.destino);
+    } catch (e) { if (btn) btn.disabled = false; }
   }
   function desenharResultados() {
     const el = document.getElementById("resultadosAl"); if (!el) return;
@@ -607,7 +646,7 @@
         </div>
       </div>
       <div class="resultado" id="previa"></div>
-      <button type="button" class="btn btn-primario largo" id="btnAddAl">Adicionar</button>`;
+      <button type="button" class="btn btn-primario largo" id="btnAddAl">${ic("plus")}Colocar no prato</button>`;
     ligarCabecalho(passoBusca); ligarChipsRefeicao();
     $dlgAC.querySelectorAll("[data-modo]").forEach((b) => (b.onclick = () => {
       const antes = gramasEscolhidas();
@@ -681,7 +720,7 @@
           <label class="campo">Gordura (g)<span class="entrada"><input name="g" inputmode="decimal" placeholder="—"></span></label>
         </div>
         <p class="nota">Use quando não achar o alimento. Proteína, carbo e gordura são opcionais.</p>
-        <button class="btn btn-primario largo" type="submit">Adicionar</button>
+        <button class="btn btn-primario largo" type="submit">${ic("plus")}Colocar no prato</button>
       </form>`;
     ligarCabecalho(passoBusca); ligarChipsRefeicao();
     const f = document.getElementById("formManual");
@@ -695,17 +734,13 @@
     };
   }
 
-  async function gravarItem(item) {
-    const tabela = ad.destino === "dieta" ? "saude_dieta" : "saude_diario";
-    const linha = { ...item, refeicao: ad.refeicao };
-    if (ad.destino !== "dieta") linha.data = st.dia;
-    try {
-      checar(await sb.from(tabela).insert(linha), "adicionar");
-      st.recentes = null;
-      $dlgA.close();
-      aviso(`${nomeCurto(item.nome)} adicionado · ${n0(item.kcal)} kcal`);
-      await recarregarRefeicoes(ad.destino);
-    } catch (e) { /* aviso já mostrado */ }
+  // Coloca o alimento no prato e volta para a busca, pronto para o próximo
+  function gravarItem(item) {
+    ad.bandeja.push(item);
+    ad.busca = "";
+    aviso(`${nomeCurto(item.nome)} no prato · ${n0(item.kcal)} kcal`);
+    passoBusca();
+    const lista = document.querySelector(".bj-itens"); if (lista) lista.scrollTop = lista.scrollHeight;
   }
 
   // Cadastro de alimento pelo rótulo (valores da porção → guarda por 100 g)
