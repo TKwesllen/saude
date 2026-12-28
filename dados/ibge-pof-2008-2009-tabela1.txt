@@ -1,0 +1,1590 @@
+# IBGE - POF 2008-2009 - Tabelas de Composicao Nutricional dos Alimentos Consumidos no Brasil (Tabela 1, por 100 g)
+# Fonte: ftp.ibge.gov.br/Orcamentos_Familiares/Pesquisa_de_Orcamentos_Familiares_2008_2009/Tabelas_de_Composicao_Nutricional_dos_Alimentos_Consumidos_no_Brasil/tab01.zip
+# Grupos: ["Cereais e leguminosas","Hortaliças tuberosas","Farinhas, féculas e massas","Cocos, castanhas e nozes","Hortaliças folhosas, frutosas e outras","Frutas","Açúcares e produtos de confeitaria","Sais e condimentos","Carnes e vísceras","Pescados e frutos do mar","Enlatados e conservas","Aves e ovos","Laticínios","Panificados","Carnes industrializadas","Bebidas não alcoólicas e infusões","Bebidas alcoólicas","Óleos e gorduras","Miscelâneas"]
+# F|grupo|codigo|nome[|kcal|prot|lip|carb]  P|preparacoes|kcal|prot|lip|carb
+F|0|6300101|Arroz (polido, parboilizado, agulha, agulhinha, etc.)|135.6|2.5|1.2|27.8
+F|0|6300201|Arroz integral|130.9|2.6|2|25.6
+F|0|6300701|Milho (em grão)|160.1|3.3|7.2|25.1
+F|0|6300706|Canjiquinha de milho em grão
+P|Cru(a) / Ensopado|79.7|1.2|2.2|13.5
+P|Cozido(a) / Mingau / Não se aplica|63|1.2|0.3|13.5
+P|Sopa|31.4|0.9|0.1|7
+F|0|6300707|Xerém de milho|63|1.2|0.3|13.5
+F|0|6301001|Amendoim (em grão) in natura|567|25.8|49.2|16.1
+F|0|6301101|Ervilha em grão|109.1|5.4|3.1|15.6
+F|0|6301201|Fava (em grão)|85.6|4.8|3.2|10.1
+F|0|6301204|Mangalô amargo em grão|85.6|4.8|3.2|10.1
+F|0|6301603|Feijão-de-corda|121.3|3.2|3.1|20.3
+F|0|6301634|Feijão-verde|121.3|3.2|3.1|20.3
+F|0|6302001|Semente de linhaça|534|18.3|42.2|28.9
+F|0|6302602|Andu|97.4|5.8|1.8|15.1
+F|0|6302801|Grão de bico|188.5|8.9|5.4|27.4
+F|0|6302901|Lentilha|136.3|9|2.7|20.1
+F|0|6303001|Soja em grão|196.3|16.6|11.6|9.9
+F|0|6303102|Feijão (preto, mulatinho, roxo, rosinha, etc.)|97.4|5.8|1.8|15.1
+F|0|6303501|Quirera não especificada|63|1.2|0.3|13.5
+F|0|6304034|Feijão-verde orgânico|121.3|3.2|3.1|20.3
+F|0|6304101|Feijão orgânico|97.4|5.8|1.8|15.1
+F|0|6304201|Pipoca light|445.9|10.8|17.8|64.9
+F|0|6304301|Arroz orgânico|135.6|2.5|1.2|27.8
+F|0|6304401|Arroz integral orgânico|130.9|2.6|2|25.6
+F|0|6304602|Feijão-de-soja orgânico|196.3|16.6|11.6|9.9
+F|0|6304901|Quinoa|135.5|4.4|4.3|19.8
+F|1|6400101|Batata-inglesa
+P|Cru(a) / Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a) / Não se aplica|86|1.7|0.1|20
+P|Frito(a) / Ao alho e óleo|263.5|2.9|13.6|33.6
+P|Refogado(a) / Com manteiga/óleo / Ensopado|111.7|1.7|3|20
+P|Molho vermelho|73.6|1.6|0.1|17.1
+P|Molho branco|101.4|2.1|2.6|17.9
+P|Sopa|31.4|0.9|0.1|7
+F|1|6400303|Mandioquinha salsa (batata-baroa)
+P|Cozido(a) / Não se aplica|76|1.4|0.1|17.7
+P|Refogado(a) / Ensopado|91.7|1.4|1.9|17.7
+F|1|6400304|Cenoura amarela (batata-baroa)|76|1.4|0.1|17.7
+F|1|6400401|Batata-doce
+P|Cru(a) / Cozido(a) / Não se aplica|76|1.4|0.1|17.7
+P|Assado(a)|90|2|0.2|20.7
+P|Frito(a)|351.3|4.4|12.6|56.9
+P|Refogado(a) / Ensopado|91.7|1.4|1.9|17.7
+F|1|6400501|Inhame
+P|Cru(a) / Cozido(a)|100|1.7|0.1|23.4
+P|Assado(a)|90|2|0.2|20.7
+P|Frito(a) / Refogado(a) / Ensopado|115.7|1.7|1.9|23.4
+P|Sopa|31.4|0.9|0.1|7
+F|1|6400508|Quicaré|100|1.7|0.1|23.4
+F|1|6400601|Mandioca
+P|Cru(a) / Cozido(a) / Assado(a) / Não se aplica|125|0.6|0.3|30.1
+P|Frito(a) / Refogado(a) / Ensopado|162.7|0.6|5.3|28.6
+P|Molho vermelho|104.8|0.7|0.3|25.2
+P|Com manteiga/óleo|154.6|0.6|4.3|28.6
+P|Sopa|31.4|0.9|0.1|7
+F|1|6400609|Aipim
+P|Cozido(a) / Assado(a) / Não se aplica|125|0.6|0.3|30.1
+P|Frito(a) / Empanado(a)/à milanesa / Refogado(a) / Ensopado|162.7|0.6|5.3|28.6
+P|Molho vermelho|104.8|0.7|0.3|25.2
+P|Com manteiga/óleo|154.6|0.6|4.3|28.6
+P|Sopa|31.4|0.9|0.1|7
+F|1|6400610|Macaxeira
+P|Cru(a) / Cozido(a) / Assado(a)|125|0.6|0.3|30.1
+P|Frito(a)|162.7|0.6|5.3|28.6
+F|1|6400701|Cará
+P|Cozido(a) / Mingau|100|1.7|0.1|23.4
+P|Frito(a) / Refogado(a) / Ensopado|115.7|1.7|1.9|23.4
+P|Sopa|31.4|0.9|0.1|7
+F|1|6400713|Inhame caraquento (cará)|100|1.7|0.1|23.4
+F|1|6400802|Batata (não especificada)
+P|Cru(a) / Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a) / Não se aplica|86|1.7|0.1|20
+P|Frito(a)|263.5|2.9|13.6|33.6
+P|Refogado(a) / Ao vinagrete / Ensopado|111.7|1.7|3|20
+P|Molho vermelho|73.6|1.6|0.1|17.1
+P|Molho branco|101.4|2.1|2.6|17.9
+P|Sopa|31.4|0.9|0.1|7
+F|1|6400908|Mandioquinha
+P|Cozido(a)|76|1.4|0.1|17.7
+P|Frito(a)|116.4|1.3|5.1|16.8
+P|Refogado(a) / Ensopado|91.7|1.4|1.9|17.7
+F|1|6401001|Rabanete
+P|Cru(a)|16|0.7|0.1|3.4
+P|Cozido(a) / Ao vinagrete|18|0.6|0.1|4.1
+F|1|6401101|Beterraba
+P|Cru(a) / Não se aplica|43|1.6|0.2|9.6
+P|Cozido(a) / Ao vinagrete|44|1.7|0.2|10
+P|Refogado(a)|67.6|1.7|2.9|10
+P|Sopa|31.4|0.9|0.1|7
+F|1|6401201|Cenoura
+P|Cru(a) / Não se aplica|41|0.9|0.2|9.6
+P|Cozido(a) / Ao vinagrete|35|0.8|0.2|8.2
+P|Frito(a) / Refogado(a) / Ao alho e óleo / Ensopado|60.5|0.7|3.2|8
+P|Molho vermelho|32.8|0.9|0.2|7.7
+P|Com manteiga/óleo|56.7|0.8|2.6|8.2
+P|Sopa|31.4|0.9|0.1|7
+F|1|6401301|Nabo
+P|Cozido(a)|22|0.7|0.1|5.1
+P|Refogado(a)|47.7|0.7|3|5.1
+F|1|6401601|Açafrão|310|11.4|5.9|65.4
+F|1|6401801|Batata-inglesa orgânica|263.5|2.9|13.6|33.6
+F|2|6500101|Creme de arroz|148.3|3.8|3.3|26.1
+F|2|6500104|Arrozina|148.3|3.8|3.3|26.1
+F|2|6500105|Mucilon|78.2|2.4|3.1|10.5
+F|2|6500108|Mingau de arroz|148.3|3.8|3.3|26.1
+F|2|6500202|Croquinhos de arroz|387|12.9|4.5|77.9
+F|2|6500301|Farinha de aveia|384|16|6.3|67
+F|2|6500401|Aveia em flocos|384|16|6.3|67
+F|2|6500601|Fubá de milho|60.6|1.4|0.2|13
+F|2|6500603|Farinha de milho|351|7.2|1.5|79.1
+F|2|6500608|Puba de milho|311|4.8|12.4|45.1
+F|2|6500609|Puba de fubá|311|4.8|12.4|45.1
+F|2|6500613|Milho moído|160.1|3.3|7.2|25.1
+F|2|6500614|Mingau de milho|78.2|2.4|3.1|10.5
+F|2|6500702|Amido de milho|78.2|2.4|3.1|10.5
+F|2|6500705|Amido de arroz|148.3|3.8|3.3|26.1
+F|2|6500801|Cremogema|78.2|2.4|3.1|10.5
+F|2|6500802|Vitamilho|128.3|4.4|0.2|26.4
+F|2|6500804|Creme de milho|78.2|2.4|3.1|10.5
+F|2|6500902|Sucrilhos de milho|377|4.7|0.7|88.8
+F|2|6500903|Cereal matinal de milho em flocos|377|4.7|0.7|88.8
+F|2|6501301|Germe de trigo|360|23.2|9.7|51.8
+F|2|6501303|Fibra de trigo|216|15.6|4.3|64.5
+F|2|6501304|Fibra de cereal trigo|216|15.6|4.3|64.5
+F|2|6501401|Farinha de mandioca|361|1.6|0.3|87.9
+F|2|6501410|Farinha de copioba|361|1.6|0.3|87.9
+F|2|6501415|Farinha d'água|361|1.6|0.3|87.9
+F|2|6501416|Cruera|361|1.6|0.3|87.9
+F|2|6501502|Goma de mandioca|336|2|NaN|82
+F|2|6501505|Sagu de mandioca|117|4.3|4.1|15.5
+F|2|6501510|Farinha de tapioca|331|0.5|0.3|81.1
+F|2|6501511|Farinha beiju|331|0.5|0.3|81.1
+F|2|6501515|Sagu de tapioca|117|4.3|4.1|15.5
+F|2|6501516|Tapioca de goma|336|2|NaN|82
+F|2|6502001|Farinha láctea|396.7|12.7|6.3|73.3
+F|2|6502101|Neston|345.8|12.9|NaN|70.8
+F|2|6502102|Flocos de cereais|365|7.2|1|83.8
+F|2|6502105|Vitaflocos|78.2|2.4|3.1|10.5
+F|2|6502403|Mini pizza semipronta|252.5|10.2|8.2|33.7
+F|2|6502501|Fibra de soja|70|12|2|74
+F|2|6502603|Minipastel|319.8|10.4|15.7|33.5
+F|2|6503401|Macarrão
+P|Cru(a) / Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a) / Ao vinagrete / Sopa / Não se aplica|158|5.8|0.9|30.9
+P|Frito(a) / Empanado(a)/à milanesa / Refogado(a) / Ao alho e óleo / Ensopado|186.7|5.8|4.2|30.9
+P|Molho vermelho|103.7|3.5|1.9|18.3
+P|Molho branco|159|5.4|3.2|26.5
+P|Com manteiga/óleo|182.2|5.8|3.7|30.9
+F|2|6503501|Purê de batata|115.2|1.8|4.4|17.8
+F|2|6503601|Bife vegetal|142.4|18.5|5.3|5.8
+F|2|6503603|Carne vegetal|142.4|18.5|5.3|5.8
+F|2|6503604|Pasta de soja|62|6.9|2.7|2.4
+F|2|6503605|Carne de soja|142.4|18.5|5.3|5.8
+F|2|6503702|Amendoim moído|567|25.8|49.2|16.1
+F|2|6504101|Granola|388|9.5|6.3|73.8
+F|2|6504601|Musli|388|9.5|6.3|73.8
+F|2|6504701|Mix de cereais|388|9.5|6.3|73.8
+F|2|6504801|Miojo|189.9|5.6|7.2|25.5
+F|2|6504802|Macarrão instantâneo|189.9|5.6|7.2|25.5
+F|2|6505101|Sustagem|369.2|24.1|0.5|68
+F|2|6505601|Proteína de soja|142.4|18.5|5.3|5.8
+F|2|6505603|Proteína vegetal|142.4|18.5|5.3|5.8
+F|2|6505701|Complemento alimentar de qualquer sabor|369.2|24.1|0.5|68
+F|2|6505902|Sucrilhos de milho light|365|7.2|1|83.8
+F|2|6506003|Mini pizza semipronta light|255.6|14.6|8.5|29.8
+F|2|6506302|Macarrão instantâneo light|189.9|5.6|7.2|25.5
+F|2|6506401|Proteína de soja orgânica|142.4|18.5|5.3|5.8
+F|2|6573225|Macarrão com carne|120.6|6.2|2.8|17.4
+F|2|6573226|Macarrão com peixe|163.2|15|4.1|15.4
+F|3|6600101|Coco-da-baía (seco ou verde)|354|3.3|33.5|15.2
+F|3|6600301|Castanha portuguesa|131|2|1.4|27.8
+F|3|6600401|Pinhão|174.4|3|0.7|43.9
+F|3|6600501|Amêndoa|578|21.3|50.6|19.7
+F|3|6600601|Avelã|628|15|60.8|16.7
+F|3|6600701|Castanha-do-pará|656|14.3|66.4|12.3
+F|3|6600801|Castanha de caju|574|15.3|46.4|32.7
+F|3|6600912|Butiá|105|1.9|2|22.8
+F|3|6601108|Tucumã|474|5.5|47.2|6.8
+F|3|6601208|Coco de mucajá|404.3|2.1|40.7|13.9
+F|3|6601501|Noz (nogueira)|654|15.2|65.2|13.7
+F|3|6601706|Açaí|262|3.6|2|57.4
+F|3|6601707|Juçara|262|3.6|2|57.4
+F|3|6601709|Uaçaí|262|3.6|2|57.4
+F|3|6601712|Jussara|262|3.6|2|57.4
+F|3|6601805|Pupunha|28|2.5|0.6|4.6
+F|3|6601902|Bacaba|212|3.1|19.8|6.6
+F|3|6601904|Bacabuçu|212|3.1|19.8|6.6
+F|3|6602001|Castanha-da-índia|656|14.3|66.4|12.3
+F|3|6602201|Pistache|557|20.6|44.4|28
+F|3|6602301|Buriti|145|1.8|8.1|10.2
+F|3|6602401|Coco|354|3.3|33.5|15.2
+F|3|6602601|Patauá|105|1.9|2|22.8
+F|4|6700101|Alface|15|1.4|0.2|2.8
+F|4|6700201|Bertalha|45.3|3|2.8|3.8
+F|4|6700301|Chicória
+P|Cru(a)|17|1.3|0.2|3.4
+P|Cozido(a) / Refogado(a) / Ao vinagrete|58.9|1.9|3.9|5.6
+F|4|6700304|Escarola|52.9|1.6|3.8|4.3
+F|4|6700501|Couve
+P|Cru(a)|30|2.5|0.4|5.7
+P|Cozido(a) / Ao vinagrete / Mingau / Não se aplica|26|2.1|0.4|4.9
+P|Frito(a) / Refogado(a) / Ao alho e óleo / Ensopado|47.1|2.1|2.8|4.9
+P|Molho vermelho|25.6|2|0.3|5
+P|Com manteiga/óleo|43.8|2.1|2.4|4.9
+F|4|6700601|Couve-flor
+P|Cru(a) / Cozido(a) / Ao vinagrete / Não se aplica|23|1.8|0.5|4.1
+P|Frito(a) / Refogado(a)|55.4|1.8|4.1|4.1
+P|Empanado(a)/à milanesa|137.4|4.2|9.2|10.3
+F|4|6700701|Espinafre
+P|Cru(a) / Cozido(a) / Ao vinagrete / Não se aplica|23|3|0.3|3.8
+P|Refogado(a)|45.3|3|2.8|3.8
+F|4|6700801|Mostarda (verdura)
+P|Cru(a)|26|2.7|0.2|4.9
+P|Cozido(a) / Não se aplica|15|2.3|0.2|2.1
+P|Refogado(a)|43.7|2.3|3.5|2.1
+F|4|6700901|Repolho
+P|Cru(a)|25|1.3|0.1|5.8
+P|Cozido(a) / Molho branco / Ao vinagrete / Não se aplica|23|1.3|0.1|5.5
+P|Frito(a) / Refogado(a) / Ao alho e óleo / Ensopado|49.8|1.3|3.1|5.5
+P|Sopa|31.4|0.9|0.1|7
+F|4|6701101|Cebolinha|25|1.8|0.1|5.7
+F|4|6701301|Agrião
+P|Cru(a) / Não se aplica|25|2.6|0.7|3.7
+P|Cozido(a) / Ao vinagrete|11|2.3|0.1|1.3
+P|Ensopado|35.8|2.3|2.9|1.3
+F|4|6701401|Taioba
+P|Cru(a)|34|2.9|0.9|5.4
+P|Cozido(a)|26|2.1|0.4|4.9
+P|Refogado(a)|47.1|2.1|2.8|4.9
+F|4|6701501|Acelga
+P|Cru(a) / Não se aplica|19|1.8|0.2|3.7
+P|Cozido(a)|14|1.5|0.2|2.4
+P|Refogado(a)|47.7|1.5|4|2.4
+F|4|6701505|Beterraba branca (acelga)|14|1.5|0.2|2.4
+F|4|6701601|Almeirão
+P|Cru(a)|17|1.3|0.2|3.4
+P|Cozido(a) / Ao vinagrete|22|1.6|0.3|4.3
+P|Refogado(a)|52.9|1.6|3.8|4.3
+F|4|6701602|Radite
+P|Cru(a)|17|1.3|0.2|3.4
+P|Refogado(a)|52.9|1.6|3.8|4.3
+P|Ao vinagrete|22|1.6|0.3|4.3
+F|4|6701704|Brócolis
+P|Cru(a)|34|2.8|0.4|6.6
+P|Cozido(a) / Ao vinagrete / Não se aplica|35|2.4|0.4|7.2
+P|Empanado(a)/à milanesa|181.2|4.2|11.5|15.4
+P|Refogado(a) / Ao alho e óleo|60.7|2.4|3.3|7.2
+F|4|6701801|Serralha
+P|Cru(a) / Cozido(a)|23|3|0.3|3.8
+P|Refogado(a)|45.3|3|2.8|3.8
+F|4|6701901|Caruru|26|2.1|0.4|4.9
+F|4|6701906|Cuxá|26|2.1|0.4|4.9
+F|4|6701907|Vinagreira|26|2.1|0.4|4.9
+F|4|6701913|Cariru|26|2.1|0.4|4.9
+F|4|6702001|Rúcula|25|2.6|0.7|3.7
+F|4|6702105|Jambu|32|1.9|0.3|7.2
+F|4|6702201|Língua de vaca (verdura)|30|2.5|0.4|5.7
+F|4|6702301|Alcachofra|53|2.9|0.3|12
+F|4|6702501|Bredo|26|2.1|0.4|4.9
+F|4|6702604|Salsão (aipo)|18|0.8|0.2|4
+F|4|6702801|Erva-doce|31|1.2|0.2|7.3
+F|4|6703003|Folha de aipim|30|2.5|0.4|5.7
+F|4|6703004|Folha de macaxeira|26|2.1|0.4|4.9
+F|4|6703101|Broto de feijão
+P|Cru(a)|30|3|0.2|5.9
+P|Cozido(a)|53.4|2|3.8|4.2
+F|4|6703306|Moranga
+P|Cozido(a) / Não se aplica|20|0.7|0.1|4.9
+P|Refogado(a) / Ensopado|36.4|0.7|1.9|4.9
+F|4|6703701|Abobrinha
+P|Cru(a)|16|1.2|0.2|3.4
+P|Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a)|20|0.9|0.3|4.3
+P|Frito(a) / Refogado(a) / Ensopado|42.3|0.9|2.8|4.3
+P|Empanado(a)/à milanesa|160.7|4.4|8.9|16
+F|4|6703805|Jerimum|20|0.7|0.1|4.9
+F|4|6703901|Abóbora
+P|Cru(a) / Cozido(a) / Assado(a) / Não se aplica|20|0.7|0.1|4.9
+P|Frito(a) / Refogado(a) / Ensopado|36.4|0.7|1.9|4.9
+P|Molho vermelho|20.8|0.8|0.1|5
+P|Sopa|31.4|0.9|0.1|7
+F|4|6704001|Pépino|15|0.7|0.1|3.6
+F|4|6704101|Chuchu
+P|Cru(a) / Cozido(a) / Ao vinagrete|24|0.6|0.5|5.1
+P|Assado(a)|24|0.8|0.4|5.2
+P|Refogado(a) / Ao alho e óleo / Ensopado|49.1|0.6|3.3|5.1
+P|Molho vermelho|24|0.8|0.4|5.1
+P|Sopa|31.4|0.9|0.1|7
+F|4|6704201|Jiló
+P|Cru(a) / Cozido(a) / Assado(a) / Não se aplica|22|1.9|0.2|4.5
+P|Frito(a) / Refogado(a) / Ensopado|47.1|1.9|3|4.5
+P|Com manteiga/óleo|43.2|1.9|2.6|4.5
+F|4|6704301|Maxixe
+P|Cru(a)|14|1.4|0.1|2.7
+P|Cozido(a)|14|0.4|0.2|3
+P|Refogado(a) / Ensopado|36.9|0.4|2.8|3
+F|4|6704306|Pepininho (maxixe)|14|0.4|0.2|3
+F|4|6704401|Palmito in natura|28|2.5|0.6|4.6
+F|4|6704409|Guariroba (palmito in natura)|28|2.5|0.6|4.6
+F|4|6704410|Gueroba (palmito in natura)|28|2.5|0.6|4.6
+F|4|6704501|Pimentão|20|0.9|0.2|4.6
+F|4|6705001|Quiabo
+P|Cru(a) / Cozido(a) / Não se aplica|22|1.9|0.2|4.5
+P|Frito(a) / Empanado(a)/à milanesa / Refogado(a) / Ensopado|47.1|1.9|3|4.5
+F|4|6705101|Tomate|18|0.9|0.2|3.9
+F|4|6705201|Vagem
+P|Cru(a) / Cozido(a) / Não se aplica|35|1.9|0.3|7.9
+P|Refogado(a) / Com manteiga/óleo / Ensopado|67.1|1.9|3.9|7.9
+F|4|6705301|Cogumelo in natura|28|2.2|0.5|5.3
+F|4|6705401|Berinjela
+P|Cru(a)|32.9|0.8|0.2|8.2
+P|Cozido(a) / Assado(a) / Ao vinagrete / Não se aplica|35|0.8|0.2|8.7
+P|Frito(a) / Refogado(a) / Ensopado|75.6|0.8|4.8|8.7
+P|Empanado(a)/à milanesa|164.9|3.7|10.2|15.9
+F|4|6705501|Ervilha em vagem|67.1|3.3|3.1|7.1
+F|4|6705701|Cebola
+P|Cru(a) / Ao vinagrete / Não se aplica|40|1.1|0.1|9.3
+P|Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a)|44|1.4|0.2|10.2
+P|Frito(a) / Refogado(a)|63.1|1.4|2.4|10.2
+P|Molho vermelho|40|1.4|0.2|9.2
+P|Com manteiga/óleo|60.1|1.4|2|10.2
+F|4|6705801|Catalonha|42.9|1.9|2.7|4.1
+F|4|6706101|Jardineira (seleta)|47|2.5|0.3|9.1
+F|4|6706102|Seleta (jardineira)|47|2.5|0.3|9.1
+F|4|6706201|Alho|149|6.4|0.5|33.1
+F|4|6706301|Alho-poró|54.5|0.8|2.9|7.6
+F|4|6707301|Broto de alfafa|23|4|0.7|2.1
+F|4|6707801|Alface orgânica|15|1.4|0.2|2.8
+F|4|6707901|Tomate orgânico|18|0.9|0.2|3.9
+F|4|6708001|Pimentão orgânico|20|0.9|0.2|4.6
+F|4|6709701|Orégano|306|11|10.3|64.4
+F|5|6801017|Pacová|78|1.2|0.1|20.3
+F|5|6801101|Banana (ouro, prata, d´água, da terra, etc.)
+P|Cru(a) / Cozido(a) / Assado(a) / Ensopado / Não se aplica|89|1.1|0.3|22.8
+P|Frito(a) / Empanado(a)/à milanesa|213.1|1.2|13.2|25.5
+P|Com manteiga/óleo|195.4|1.3|11.2|25.5
+P|Mingau / Sopa|112|2.3|1.7|23.2
+F|5|6801801|Laranja (pera, seleta, lima, da terra, etc.)|47|0.9|0.1|11.8
+F|5|6801901|Lima|47|0.9|0.1|11.8
+F|5|6802001|Limão (comum, galego, etc.)|30|0.7|0.2|10.5
+F|5|6802201|Tangerina|53|0.8|0.3|13.3
+F|5|6802202|Mexerica|53|0.8|0.3|13.3
+F|5|6802217|Bergamota|53|0.8|0.3|13.3
+F|5|6802218|Mimosa|53|0.8|0.3|13.3
+F|5|6802223|Tanja|53|0.8|0.3|13.3
+F|5|6802227|Maricota|53|0.8|0.3|13.3
+F|5|6802407|Laranjinha japonesa|47|0.9|0.1|11.8
+F|5|6802501|Cana-de-açúcar|73.6|NaN|0.1|20
+F|5|6802601|Abacaxi|48|0.5|0.1|12.6
+F|5|6802602|Ananás|48|0.5|0.1|12.6
+F|5|6802701|Abacate|120|2.2|10.1|7.8
+F|5|6802801|Caqui|70|0.6|0.2|18.6
+F|5|6802901|Figo|74|0.8|0.3|19.2
+F|5|6803001|Maçã|52|0.3|0.2|13.8
+F|5|6803101|Mamão|39|0.6|0.1|9.8
+F|5|6803108|Papaia|39|0.6|0.1|9.8
+F|5|6803201|Manga|65|0.5|0.3|17
+F|5|6803215|Manguito|65|0.5|0.3|17
+F|5|6803301|Maracujá|97|2.2|0.7|23.4
+F|5|6803401|Melancia|30|0.6|0.2|7.6
+F|5|6803501|Melão|36|0.5|0.1|9.1
+F|5|6803601|pera|58|0.4|0.1|15.5
+F|5|6803701|Pêssego|39|0.9|0.3|9.5
+F|5|6803801|Fruta-de-conde|74|1.7|0.6|17.7
+F|5|6803802|Pinha (fruta-de-conde)|74|1.7|0.6|17.7
+F|5|6803803|Ata|74|1.7|0.6|17.7
+F|5|6803901|Uva|69|0.7|0.2|18.1
+F|5|6803912|Uva passa|299|3.1|0.5|79.2
+F|5|6804001|Jenipapo|113|5.2|0.3|25.7
+F|5|6804101|Jaca|94|1.5|0.3|24
+F|5|6804201|Goiaba|68|2.6|1|14.3
+F|5|6804203|Araçá-açu (goiaba)|68|2.6|1|14.3
+F|5|6804301|Ameixa|46|0.7|0.3|11.4
+F|5|6804401|Caju|43|1|0.3|10.3
+F|5|6804501|Cereja|63|1.1|0.2|16
+F|5|6804601|Cajá-manga|46|1.3|NaN|11.4
+F|5|6804602|Cajarana|46|0.2|0.1|12.4
+F|5|6804701|Taperebá|70|0.8|2.1|13.8
+F|5|6804702|Acaja (taberebá)|46|1.3|NaN|11.4
+F|5|6804801|Carambola|31|1|0.3|6.7
+F|5|6804901|Jabuticaba|73|0.7|0.5|18.4
+F|5|6805001|Graviola|62|0.8|0.2|15.8
+F|5|6805201|Morango|32|0.7|0.3|7.7
+F|5|6805301|Jambo|27|0.9|0.1|6.5
+F|5|6805401|Atemoia|74|1.7|0.6|17.7
+F|5|6805601|Mangaba|43|0.7|0.3|10.5
+F|5|6805701|Araçá|68|2.6|1|14.3
+F|5|6805801|Nêspera|47|0.4|0.2|12.1
+F|5|6805901|Fruta-pão|103|1.1|0.2|27.1
+F|5|6806001|Sapoti|96|0.7|0.1|25.9
+F|5|6806101|Uxi|252|2.2|10.1|38.2
+F|5|6806201|Tamarindo|239|2.8|0.6|62.5
+F|5|6806301|Cacau|74|1|0.1|19.4
+F|5|6806401|Pitomba|66|0.8|0.4|16.5
+F|5|6806501|Bacuri|105|1.9|2|22.8
+F|5|6806601|Ingá|60|1|0.1|15.5
+F|5|6806701|Pequi|152|1.5|13.4|6.3
+F|5|6806801|Pitanga|41|0.9|0.2|10.2
+F|5|6806901|Ciriguela|76|1.4|0.4|18.9
+F|5|6807001|Murici|66|0.9|1.3|14.4
+F|5|6807101|Umbu|37|0.8|NaN|9.4
+F|5|6807103|Imbu|37|0.8|NaN|9.4
+F|5|6807202|Biribá|74|1.7|0.6|17.7
+F|5|6807301|Cupuaçu|49|1.2|1|10.4
+F|5|6807401|Nectarina|44|1.1|0.3|10.6
+F|5|6807501|Mari|281.1|2.7|21.1|20.1
+F|5|6807601|Romã|56|0.4|NaN|15.1
+F|5|6807701|Acerola|32|0.4|0.3|7.7
+F|5|6807801|Kiwi|61|1.1|0.5|14.7
+F|5|6808001|Abiu|62|0.8|0.7|14.9
+F|5|6808201|Jurubeba|126|4.4|3.9|23.1
+F|5|6808401|Fruta (não especificada)|89|1.1|0.3|22.8
+F|5|6808601|Maçã orgânica|52|0.3|0.2|13.8
+F|5|6808901|Acerola orgânica|32|0.4|0.3|7.7
+F|5|6809901|Amora|43|1.4|0.5|9.6
+F|5|6810201|Jamelão (jamburão)|73|0.7|0.5|18.4
+F|6|6900302|Demerara|387|NaN|NaN|100
+F|6|6900304|Açúcar mascavo|380|0.1|NaN|98.1
+F|6|6900401|Rapadura|296|NaN|NaN|76.6
+F|6|6900402|Alfenim de cana|296|NaN|NaN|76.6
+F|6|6900403|Batida (rapadura)|380|0.1|NaN|98.1
+F|6|6900501|Sorvete de qualquer sabor industrializado|206|3.6|11|25.1
+F|6|6900502|Picolé de qualquer sabor industrializado|79|NaN|0.2|19.2
+F|6|6900601|Chiclete|396|NaN|NaN|98.9
+F|6|6900603|Bala|394|NaN|0.2|98
+F|6|6900604|Caramelo (bala)|382|4.6|8.1|77
+F|6|6900605|Drops|394|NaN|0.2|98
+F|6|6900606|Pastilha|396|NaN|NaN|98.9
+F|6|6900607|Pirulito|394|NaN|0.2|98
+F|6|6900609|Goma de mascar|396|NaN|NaN|98.9
+F|6|6900610|Jujuba|375|NaN|0.1|93.6
+F|6|6900701|Tablete de chocolate|535|7.7|29.7|59.4
+F|6|6900702|Barra de chocolate|535|7.7|29.7|59.4
+F|6|6900706|Confete|492|4.3|21.1|71.2
+F|6|6900801|Chocolate em pó de qualquer marca|364.2|2.8|3.6|85.5
+F|6|6900818|Ovomaltine|388|9.2|5.2|75.1
+F|6|6900821|Achocolatado em pó|400|4.6|2.3|90.3
+F|6|6900822|Toddynho|83.3|3.2|3.4|10.4
+F|6|6900901|Bombom de qualquer marca|373|NaN|0|93.2
+F|6|6900904|Trufa|487.9|3.6|36.3|49.1
+F|6|6901001|Geleia de frutas de qualquer marca ou sabor|278|0.4|0.1|68.9
+F|6|6901002|Mousse de qualquer sabor (Geleia)|331.9|5.1|21.9|32.2
+F|6|6901101|Geleia de mocotó|120.3|3|NaN|28
+F|6|6901201|Doce de frutas em pasta de qualquer sabor|291.3|0.8|0.3|74.3
+F|6|6901203|Pasta de amendoim|588|25.1|50.4|19.6
+F|6|6901204|Pessegada|77|0.5|0.1|19.8
+F|6|6901206|Marmelada|278|0.4|0.1|68.9
+F|6|6901209|Figada|88|0.4|0.1|22.9
+F|6|6901211|Goiabada|291.3|0.8|0.3|74.3
+F|6|6901214|Caju em pasta|291.3|0.8|0.3|74.3
+F|6|6901224|Mariola|291.3|0.8|0.3|74.3
+F|6|6901301|Doce de frutas em calda de qualquer sabor|77|0.5|0.1|19.8
+F|6|6901401|Doce de frutas cristalizado de qualquer sabor|291.3|0.8|0.3|74.3
+F|6|6901501|Melado|296|NaN|NaN|76.6
+F|6|6901602|Mel|304|0.3|NaN|82.4
+F|6|6901701|Gelatina de qualquer sabor|278|0.4|0.1|68.9
+F|6|6901801|Adoçante artificial|NaN|NaN|NaN|NaN
+F|6|6902004|Merengue|358.3|6.2|0.1|85.9
+F|6|6902301|Schimier de cana|296|NaN|NaN|76.6
+F|6|6902401|Fruta seca ou desidratada|240|2.2|0.4|63.9
+F|6|6902402|Passa|299|3.1|0.5|79.2
+F|6|6902601|Pudim de qualquer sabor|131.1|5.6|5.1|15.4
+F|6|6902607|Danette pudim|131.1|5.6|5.1|15.4
+F|6|6902701|Manjar|285|8.2|10.7|40.1
+F|6|6902901|Cuscuz|128.3|4.4|0.2|26.4
+F|6|6902902|Cuscuz de tapioca|117|4.3|4.1|15.5
+F|6|6903001|Maria-mole|444.9|1.6|19.9|68.8
+F|6|6903101|Cocada|404.8|1|12.5|75.7
+F|6|6903102|Quebra-queixo|404.8|1|12.5|75.7
+F|6|6903201|Doce de amendoim|451.6|11.2|23.9|55.3
+F|6|6903202|Pé de moleque|474|9.1|17.9|69.2
+F|6|6903203|Paçoca|472.2|10.4|21.5|64
+F|6|6903204|Torrão de amendoim|460.3|11|24.6|56.3
+F|6|6903205|Paçoquinha de amendoim|472.2|10.4|21.5|64
+F|6|6903207|Amendoim caramelizado|474|9.1|17.9|69.2
+F|6|6903208|Amendoim amanteigado|567|25.8|49.2|16.1
+F|6|6903209|Amendoim achocolatado|519|13.1|33.5|49.7
+F|6|6903303|Amendoim apimentado|567|25.8|49.2|16.1
+F|6|6903304|Amendoim cozido|318|13.5|22|21.3
+F|6|6903601|Brigadeiro|334.5|7.5|10.1|54.9
+F|6|6903701|Bomba de qualquer tipo|339.3|6.3|26.9|18.5
+F|6|6903801|Mil folhas|440.3|2.4|29|43.2
+F|6|6903901|Queijadinha|404.8|1|12.5|75.7
+F|6|6904101|Doce à base de ovos|131.1|5.6|5.1|15.4
+F|6|6904104|Caçarola italiana|285|8.2|10.7|40.1
+F|6|6904105|Quindim|131.1|5.6|5.1|15.4
+F|6|6904108|Fios de ovos|131.1|5.6|5.1|15.4
+F|6|6904201|Doce à base de leite|319.7|7.9|8.7|54.2
+F|6|6904202|Pavê de qualquer sabor|306.4|4.9|22.2|21.6
+F|6|6904203|Ambrosia|144.2|4.1|3.8|23.9
+F|6|6904204|Leite geleificado|131.1|5.6|5.1|15.4
+F|6|6904205|Chandele de qualquer sabor|131.1|5.6|5.1|15.4
+F|6|6904302|Mumu|319.7|7.9|8.7|54.2
+F|6|6904401|Canudinho recheado|123.3|2.4|4.5|21.3
+F|6|6904501|Sarolho|336|2|NaN|82
+F|6|6904502|Beiju|336|2|NaN|82
+F|6|6904601|Schimier de fruta (exceto de cana)|278|0.4|0.1|68.9
+F|6|6904701|Beijo de moça|387|NaN|NaN|100
+F|6|6904801|Picolé ensacado|79|NaN|0.2|19.2
+F|6|6904807|Geladinho|122.7|0.1|0.1|32.5
+F|6|6905001|Churro|401.7|3|23.4|45.9
+F|6|6905101|Pamonha|171|2.6|4.8|30.7
+F|6|6905401|Algodão-doce|387|NaN|NaN|100
+F|6|6905603|Io-Iô crem (chocolate em creme)|350|4.6|8.9|62.9
+F|6|6905801|Ovo de páscoa|535|7.7|29.7|59.4
+F|6|6905804|Kinder ovo|535|7.7|29.7|59.4
+F|6|6905901|Torrone|460.3|11|24.6|56.3
+F|6|6906001|Arroz-doce|108.5|3|2.3|18.8
+F|6|6906404|Polpa de coco|402|3.8|41.7|9.8
+F|6|6906501|Diet shake|335.5|19.2|1.9|69.9
+F|6|6906502|Concentrado alimentar diet shake|335.5|19.2|1.9|69.9
+F|6|6906602|Açúcar|387|NaN|NaN|100
+F|6|6907001|Açúcar light|400|NaN|NaN|100
+F|6|6907201|Barra de cereais|352.9|3.2|8.6|69.4
+F|6|6907202|Barra de cereais salgada|352.9|3.2|8.6|69.4
+F|6|6907203|Barra de cereais doce|352.9|3.2|8.6|69.4
+F|6|6907301|Sobremesa de qualquer tipo (exceto infantil)|131.1|5.6|5.1|15.4
+F|6|6907401|Rabanada|293|4.7|16.6|31.3
+F|6|6907501|Milk shake|161.1|3.1|6.4|23.5
+F|6|6907901|Geleia diet|52.6|0.5|0.2|12.7
+F|6|6908001|Doce de frutas diet|52.6|0.5|0.2|12.7
+F|6|6908401|Pastéis de santa clara|131.1|5.6|5.1|15.4
+F|6|6908501|Suspiro|358.3|6.2|0.1|85.9
+F|6|6909301|Doce de frutas cristalizado de qualquer sabor diet|52.6|0.5|0.2|12.7
+F|6|6909601|Sorvete de qualquer sabor industrializado light|189|4.4|7.7|26.1
+F|6|6909701|Sorvete de qualquer sabor industrializado diet|190|3.2|12.7|15.9
+F|6|6909803|Bala light|235|NaN|NaN|95
+F|6|6909901|Chiclete diet|240|NaN|NaN|100
+F|6|6909903|Bala diet|235|NaN|NaN|95
+F|6|6910002|Barra de chocolate light|539.8|10.6|41.6|40.4
+F|6|6910102|Barra de chocolate diet|539.8|10.6|41.6|40.4
+F|6|6910221|Achocolatado em pó light|337.7|29.4|2.4|55.3
+F|6|6910321|Achocolatado em pó diet|337.7|29.4|2.4|55.3
+F|6|6910322|Toddynho diet|73.3|3.5|3.5|7.1
+F|6|6910401|Bombom de qualquer marca light|373|NaN|0|93.2
+F|6|6910501|Bombom de qualquer marca diet|373|NaN|0|93.2
+F|6|6910502|Bombom caramelizado de qualquer marca diet|373|NaN|0|93.2
+F|6|6910601|Geleia de frutas de qualquer marca ou sabor light|179|0.4|0.1|46.1
+F|6|6910604|Geleia light|179|0.4|0.1|46.1
+F|6|6910605|Geleia de frutas light|179|0.4|0.1|46.1
+F|6|6910701|Doce de frutas em barra ou pasta light|179|0.4|0.1|46.1
+F|6|6910702|Doce de frutas em pasta light|179|0.4|0.1|46.1
+F|6|6910801|Pudim de qualquer sabor light|119.1|5.7|3.5|15.8
+F|6|6910808|Pudim danette light|119.1|5.7|3.5|15.8
+F|6|6910901|Pudim de qualquer sabor diet|119.1|5.7|3.5|15.8
+F|6|6911201|Doce de leite light|292.3|7.6|3.6|59
+F|6|6911301|Doce de leite diet|292.3|7.6|3.6|59
+F|6|6912501|Barra de cereais diet|403.4|5.6|5.4|86.4
+F|6|6912502|Barra de cereais doce diet|403.4|5.6|5.4|86.4
+F|6|6912801|Milk shake diet|335.5|19.2|1.9|69.9
+F|6|6913001|Cocada diet|404.8|1|12.5|75.7
+F|6|6913101|Doce de amendoim diet|599|28|52.5|15.3
+F|6|6913103|Paçoca diet|599|28|52.5|15.3
+F|6|6913108|Amendoim amanteigado diet|477.9|7.1|21.6|64.6
+F|6|6913801|Doce à base de leite diet|292.3|7.6|3.6|59
+F|6|6913901|Gelatina de qualquer sabor light|179|0.4|0.1|46.1
+F|6|6914001|Adoçante light|365|2.2|NaN|89.1
+F|6|6914002|Adoçante em pó light|365|2.2|NaN|89.1
+F|6|6914003|Adoçante liquido light|NaN|NaN|NaN|NaN
+F|7|7001501|Mostarda molho|67|4.4|4|5.3
+F|7|7002304|Hortelã|1|NaN|NaN|0.2
+F|7|7002401|Alcaparra em conserva|23|2.4|0.9|4.9
+F|7|7002601|Coentro|279|21.9|4.8|52.1
+F|7|7003601|Molho de soja|53|6.3|0|7.6
+F|7|7003604|Shoyo|53|6.3|0|7.6
+F|7|7003801|Leite de coco|202.5|1.6|20.8|5.6
+F|7|7004301|Maionese (molho)|261.1|0.5|23.3|13.4
+F|7|7004701|Massa de tomate|38|1.7|0.2|9
+F|7|7004801|Molho de tomate|24|1.3|0.2|5.4
+F|7|7004802|Ketchup|97|1.7|0.3|25.2
+F|7|7004803|Catchup|97|1.7|0.3|25.2
+F|7|7006101|Pimenta em pó|255|11|3.3|64.8
+F|7|7007101|Tucupi em caldo sem pimenta|4.9|0|0|1.3
+F|7|7007502|Creme de queijo|209.7|10.3|15.8|6.7
+F|7|7007701|Caldo de peixe|16|2|0.6|0.4
+F|7|7007901|Caldo de tomate|37.7|0.8|0.8|7.4
+F|7|7009102|Gergelim|631|20.5|61.2|11.7
+F|7|7010301|Tomate seco|213|5.1|14.1|23.3
+F|7|7010401|Maionese (molho) light|156.6|0.6|9.5|18.8
+F|7|7010501|Molho de soja light|53.1|5.2|0.1|8.5
+F|7|7010601|Leite de coco light|202.5|1.6|20.8|5.6
+F|7|7079202|Vinagrete|76.8|0.7|6.2|3.7
+F|8|7100101|Filé-mignon
+P|Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a) / Não se aplica|204|30.7|9|NaN
+P|Frito(a) / Refogado(a)|226.7|30.7|11.6|NaN
+P|Empanado(a)/à milanesa|242.8|31.1|11.6|3.4
+P|Molho vermelho|168|24.8|7.2|1.1
+P|Molho branco|195.8|25.3|9.7|1.9
+P|Com manteiga/óleo|223.1|30.7|11.2|0
+F|8|7100201|Contrafilé
+P|Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a)|204|30.7|9|NaN
+P|Frito(a) / Refogado(a)|226.7|30.7|11.6|NaN
+P|Empanado(a)/à milanesa|242.8|31.1|11.6|3.4
+P|Molho vermelho|168|24.8|7.2|1.1
+F|8|7100205|Bisteca bovina
+P|Cru(a) / Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a) / Frito(a) / Refogado(a)|471|21.6|42|NaN
+P|Empanado(a)/à milanesa|329.8|26.3|22.6|3.4
+P|Molho vermelho|381.6|17.5|33.6|1.1
+F|8|7100301|Alcatra
+P|Cru(a) / Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a) / Ao vinagrete|204|30.7|9|NaN
+P|Frito(a) / Empanado(a)/à milanesa / Refogado(a) / Ensopado|253.6|30.7|14.6|NaN
+P|Molho vermelho|168|24.8|7.2|1.1
+F|8|7100303|Maminha
+P|Grelhado(a)/brasa/churrasco / Assado(a)|199|36.1|5|NaN
+P|Frito(a)|248.6|36.1|10.6|NaN
+P|Molho vermelho|164|29.2|4|1.1
+F|8|7100304|Picanha
+P|Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a)|204|30.7|9|NaN
+P|Frito(a) / Ensopado|253.6|30.7|14.6|NaN
+F|8|7100501|Patinho
+P|Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a)|199|36.1|5|NaN
+P|Frito(a) / Empanado(a)/à milanesa / Ensopado|248.6|36.1|10.6|NaN
+P|Molho vermelho|164|29.2|4|1.1
+F|8|7100502|Cabeça de lombo (carne bovina)
+P|Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a)|199|36.1|5|NaN
+P|Frito(a) / Empanado(a)/à milanesa / Refogado(a)|248.6|36.1|10.6|NaN
+F|8|7100604|Posta branca
+P|Cozido(a)|199|36.1|5|NaN
+P|Frito(a)|248.6|36.1|10.6|NaN
+P|Molho vermelho|164|29.2|4|1.1
+F|8|7100606|Tatu (lagarto redondo)
+P|Cozido(a) / Assado(a) / Não se aplica|199|36.1|5|NaN
+P|Refogado(a)|248.6|36.1|10.6|NaN
+F|8|7100607|Paulista|199|36.1|5|NaN
+F|8|7100608|Lombo paulista (carne bovina)
+P|Cozido(a) / Assado(a)|199|36.1|5|NaN
+P|Frito(a) / Ensopado|248.6|36.1|10.6|NaN
+F|8|7100702|Posta vermelha|199|36.1|5|NaN
+F|8|7100801|Acém
+P|Cozido(a) / Assado(a)|242|24.2|15.4|NaN
+P|Frito(a) / Refogado(a) / Ensopado|264.7|24.2|18|NaN
+P|Empanado(a)/à milanesa|280.8|24.7|18|3.4
+F|8|7100803|Agulha (acém)
+P|Cozido(a) / Assado(a)|242|24.2|15.4|NaN
+P|Frito(a)|264.7|24.2|18|NaN
+F|8|7100905|Paleta
+P|Cozido(a)|242|24.2|15.4|NaN
+P|Frito(a) / Ensopado|264.7|24.2|18|NaN
+P|Molho vermelho|198.4|19.6|12.4|1.1
+F|8|7100908|Pá com osso|242|24.2|15.4|NaN
+F|8|7101001|Músculo bovino
+P|Cozido(a) / Assado(a)|199|36.1|5|NaN
+P|Molho vermelho|164|29.2|4|1.1
+P|Ensopado|221.7|36.1|7.6|NaN
+P|Sopa|63.9|3.8|1.8|7.7
+F|8|7101006|Chambaril
+P|Cozido(a) / Assado(a)|242|24.2|15.4|NaN
+P|Refogado(a)|264.7|24.2|18|NaN
+F|8|7101009|Carne marica bovina
+P|Cozido(a)|199|36.1|5|NaN
+P|Frito(a) / Refogado(a)|221.7|36.1|7.6|NaN
+F|8|7101011|Vazio (carne bovina)
+P|Cozido(a) / Grelhado(a)/brasa/churrasco|204|30.7|9|NaN
+P|Frito(a)|226.7|30.7|11.6|NaN
+F|8|7101101|Peito bovino
+P|Cozido(a)|204|30.7|9|NaN
+P|Frito(a)|226.7|30.7|11.6|NaN
+F|8|7101202|Fraldinha (capa de filé)
+P|Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a)|199|36.1|5|NaN
+P|Frito(a)|221.7|36.1|7.6|NaN
+F|8|7101203|Aba de filé
+P|Cru(a) / Grelhado(a)/brasa/churrasco|242|24.2|15.4|NaN
+P|Frito(a)|264.7|24.2|18|NaN
+F|8|7101301|Costela bovina|365|22.6|29.8|NaN
+F|8|7101704|Jacaré (carne bovina de segunda c/ osso)|365|22.6|29.8|NaN
+F|8|7101706|Filé de segunda
+P|Grelhado(a)/brasa/churrasco / Assado(a)|242|24.2|15.4|NaN
+P|Frito(a) / Ao alho e óleo|264.7|24.2|18|NaN
+P|Empanado(a)/à milanesa|280.8|24.7|18|3.4
+F|8|7101801|Víscera bovina
+P|Cozido(a)|191|29.1|5.3|5.1
+P|Frito(a)|213.7|29.1|7.8|5.1
+F|8|7101806|Panelada (vísceras bovinas não especificadas)|100|14|3|4.2
+F|8|7101901|Coração bovino
+P|Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a)|165|28.5|4.7|0.2
+P|Frito(a)|187.7|28.5|7.3|0.2
+F|8|7102001|Rim de boi|158|27.3|4.7|NaN
+F|8|7102102|Bofe bovino
+P|Assado(a)|158|27.3|4.7|NaN
+P|Frito(a) / Refogado(a)|180.7|27.3|7.2|NaN
+F|8|7102201|Miolo de boi|151|11.7|10.5|1.5
+F|8|7102401|Tripa bovina
+P|Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a)|94|11.7|4.1|2
+P|Frito(a)|116.7|11.7|6.6|2
+F|8|7102402|Dobradinha fresca
+P|Cozido(a) / Assado(a) / Não se aplica|94|11.7|4.1|2
+P|Molho vermelho|80|9.6|3.3|2.7
+P|Ensopado|116.7|11.7|6.6|2
+F|8|7102403|Fato bovino
+P|Cozido(a)|94|11.7|4.1|2
+P|Frito(a)|116.7|11.7|6.6|2
+F|8|7102404|Fato caprino|94|11.7|4.1|2
+F|8|7102501|Fígado bovino
+P|Cru(a) / Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a)|191|29.1|5.3|5.1
+P|Frito(a) / Refogado(a) / Ao alho e óleo / Ensopado|213.7|29.1|7.8|5.1
+P|Empanado(a)/à milanesa|229.8|29.5|7.9|8.5
+P|Molho vermelho|157.6|23.5|4.2|5.2
+F|8|7102601|Cupim
+P|Grelhado(a)/brasa/churrasco / Assado(a)|330.1|28.6|23|NaN
+P|Frito(a)|363.1|26.9|27.6|NaN
+F|8|7102701|Língua bovina
+P|Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a)|284|19.3|22.3|NaN
+P|Frito(a) / Ensopado|306.7|19.3|24.9|NaN
+P|Molho vermelho|232|15.7|17.9|1.1
+F|8|7102801|Rabada de boi|365|22.6|29.8|NaN
+F|8|7103101|Mocotó bovino
+P|Cozido(a) / Ensopado / Não se aplica|214|28.8|10.1|NaN
+P|Sopa|63.9|3.8|1.8|7.7
+F|8|7103104|Braço bovino|221.7|36.1|7.6|NaN
+F|8|7103105|Mão bovina|214|28.8|10.1|NaN
+F|8|7103301|Carré|397|29.1|30.3|NaN
+F|8|7103305|Bisteca suína|397|29.1|30.3|NaN
+F|8|7103401|Pernil suíno
+P|Cozido(a) / Assado(a)|289|25.3|20.1|NaN
+P|Frito(a) / Refogado(a)|338.6|25.3|25.7|NaN
+F|8|7103403|Quarto suíno|289|25.3|20.1|NaN
+F|8|7103501|Costela suína
+P|Cru(a) / Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a) / Frito(a) / Refogado(a) / Ensopado / Não se aplica|397|29.1|30.3|NaN
+P|Molho vermelho|322.4|23.5|24.3|1.1
+F|8|7103701|Lombo suíno
+P|Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a)|289|25.3|20.1|NaN
+P|Frito(a)|338.6|25.3|25.7|NaN
+F|8|7103801|Toucinho|541|37|41.8|1.4
+F|8|7103903|Míudo suíno|165|26|4.4|3.8
+F|8|7103906|Arrasto suíno|100|14|3|4.2
+F|8|7103907|Sarapatel suíno fresco|100|14|3|4.2
+F|8|7104101|Carne suína
+P|Cru(a) / Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a) / Não se aplica|289|25.3|20.1|NaN
+P|Frito(a) / Empanado(a)/à milanesa / Refogado(a) / Ao alho e óleo / Ensopado|338.6|25.3|25.7|NaN
+P|Molho vermelho|236|20.5|16.1|1.1
+F|8|7104301|Carne moída
+P|Cru(a) / Cozido(a) / Assado(a) / Não se aplica|214|26.6|11.1|NaN
+P|Frito(a) / Empanado(a)/à milanesa / Refogado(a) / Ao alho e óleo / Ensopado|236.7|26.6|13.7|NaN
+P|Molho vermelho|176|21.6|8.9|1.1
+P|Molho branco|203.8|22.1|11.4|1.9
+P|Sopa|63.9|3.8|1.8|7.7
+F|8|7104302|Guisado|242|24.2|15.4|NaN
+F|8|7104501|Tripa suína
+P|Grelhado(a)/brasa/churrasco|233|12.5|20.3|NaN
+P|Frito(a)|255.7|12.5|22.9|NaN
+F|8|7104601|Figado suíno
+P|Cozido(a) / Assado(a)|165|26|4.4|3.8
+P|Frito(a)|187.7|26|7|3.8
+F|8|7104701|Língua suína
+P|Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a)|271|24.1|18.6|NaN
+P|Frito(a) / Refogado(a)|293.7|24.1|21.2|NaN
+F|8|7105001|Orelha suína fresca|214|28.8|10.1|NaN
+F|8|7105103|Sarrabulho|100|14|3|4.2
+F|8|7105203|Mocotó suíno|214|28.8|10.1|NaN
+F|8|7105401|Carne de cabrito|143|27.1|3|NaN
+F|8|7105402|Carne de bode
+P|Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a)|143|27.1|3|NaN
+P|Frito(a)|165.7|27.1|5.6|NaN
+F|8|7105403|Carne caprina
+P|Cozido(a) / Assado(a)|143|27.1|3|NaN
+P|Frito(a) / Ensopado|165.7|27.1|5.6|NaN
+F|8|7105405|Carne de caprino
+P|Cru(a) / Cozido(a)|143|27.1|3|NaN
+P|Frito(a)|165.7|27.1|5.6|NaN
+F|8|7105601|Carne de carneiro
+P|Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a)|204|28.4|9.2|NaN
+P|Frito(a) / Ensopado|253.6|28.4|14.8|NaN
+F|8|7105602|Carne de ovelha
+P|Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a)|204|28.4|9.2|NaN
+P|Frito(a)|253.6|28.4|14.8|NaN
+F|8|7105801|Mocotó de caprino|214|28.8|10.1|NaN
+F|8|7106301|Pernil
+P|Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a)|289|25.3|20.1|NaN
+P|Frito(a)|338.6|25.3|25.7|NaN
+F|8|7106401|Lagarto bovino
+P|Cozido(a) / Assado(a)|199|36.1|5|NaN
+P|Frito(a) / Refogado(a)|248.6|36.1|10.6|NaN
+P|Molho vermelho|164|29.2|4|1.1
+F|8|7106501|Alcatra suína
+P|Cozido(a) / Assado(a)|289|25.3|20.1|NaN
+P|Frito(a)|338.6|25.3|25.7|NaN
+F|8|7107102|Brachola|204|30.7|9|NaN
+F|8|7107103|Bife role cru|204|30.7|9|NaN
+F|8|7107204|Buchada de bode|125|19.8|4.4|NaN
+F|8|7107501|Suã suína|397|29.1|30.3|NaN
+F|8|7107601|Carne de outros animais
+P|Cru(a) / Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a) / Não se aplica|242|24.2|15.4|NaN
+P|Frito(a) / Refogado(a) / Ensopado|264.7|24.2|18|NaN
+P|Molho vermelho|198.4|19.6|12.4|1.1
+F|8|7107603|Carne da paca
+P|Cozido(a) / Assado(a)|212|34.9|7|NaN
+P|Frito(a)|234.7|34.9|9.5|NaN
+F|8|7107611|Carne de jacaré
+P|Cozido(a)|92|19.4|1.6|NaN
+P|Frito(a)|114.7|19.4|4.2|NaN
+F|8|7107615|Carne de capivara
+P|Cozido(a) / Assado(a)|212|34.9|7|NaN
+P|Frito(a)|234.7|34.9|9.5|NaN
+F|8|7107617|Carne de cotia|212|34.9|7|NaN
+F|8|7107622|Carne de jabuti|117|24.2|1.5|NaN
+F|8|7107801|Carne de primeira
+P|Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a)|204|30.7|9|NaN
+P|Frito(a) / Refogado(a)|226.7|30.7|11.6|NaN
+P|Empanado(a)/à milanesa|242.8|31.1|11.6|3.4
+P|Molho vermelho|168|24.8|7.2|1.1
+P|Molho branco|195.8|25.3|9.7|1.9
+P|Com manteiga/óleo|223.1|30.7|11.2|0
+F|8|7107804|Chuleta
+P|Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a)|204|30.7|9|NaN
+P|Frito(a)|226.7|30.7|11.6|NaN
+F|8|7107805|Filé não especificado
+P|Cru(a) / Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a) / Não se aplica|204|30.7|9|NaN
+P|Frito(a) / Refogado(a) / Ensopado|226.7|30.7|11.6|NaN
+P|Empanado(a)/à milanesa|242.8|31.1|11.6|3.4
+P|Molho vermelho|168|24.8|7.2|1.1
+P|Com manteiga/óleo|223.1|30.7|11.2|0
+F|8|7108107|Miúdo de bode|191|29.1|5.3|5.1
+F|8|7108301|Pé suíno fresco
+P|Cozido(a) / Grelhado(a)/brasa/churrasco|214|28.8|10.1|NaN
+P|Frito(a)|236.7|28.8|12.7|NaN
+F|8|7109101|Carne bovina
+P|Cru(a) / Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a) / Ao vinagrete / Não se aplica|242|24.2|15.4|NaN
+P|Frito(a) / Refogado(a) / Ensopado|264.7|24.2|18|NaN
+P|Empanado(a)/à milanesa|280.8|24.7|18|3.4
+P|Molho vermelho|198.4|19.6|12.4|1.1
+P|Molho branco|226.2|20.2|14.8|1.9
+P|Ao alho e óleo / Com manteiga/óleo|261.1|24.2|17.6|0
+P|Sopa|63.9|3.8|1.8|7.7
+F|8|7110601|Lombo não especificado
+P|Cru(a) / Cozido(a) / Assado(a) / Molho branco|289|25.3|20.1|NaN
+P|Frito(a)|338.6|25.3|25.7|NaN
+F|8|7110801|Músculo não especificado
+P|Cozido(a)|199|36.1|5|NaN
+P|Ensopado|221.7|36.1|7.6|NaN
+F|8|7110902|Ossada não especificada
+P|Cozido(a) / Sopa / Não se aplica|164|26.1|5.8|NaN
+P|Refogado(a)|186.7|26.1|8.4|NaN
+F|8|7111202|Carne de segunda
+P|Cru(a) / Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a)|242|24.2|15.4|NaN
+P|Frito(a) / Refogado(a) / Ensopado|264.7|24.2|18|NaN
+P|Empanado(a)/à milanesa|280.8|24.7|18|3.4
+P|Molho vermelho|198.4|19.6|12.4|1.1
+P|Ao alho e óleo|261.1|24.2|17.6|0
+F|8|7111401|Contrafilé orgânico|204|30.7|9|NaN
+F|8|7111405|Bisteca orgânica|471|21.6|42|NaN
+F|8|7111702|Cabeça de lombo (carne bovina) orgânica
+P|Cru(a) / Assado(a)|199|36.1|5|NaN
+P|Frito(a)|248.6|36.1|10.6|NaN
+F|8|7111806|Tatu (lagarto redondo) orgânico|199|36.1|5|NaN
+F|9|7200101|Peixe de mar (inteiro, em posta, em filé, etc.)
+P|Cru(a) / Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a)|117|24.2|1.5|NaN
+P|Frito(a) / Ensopado|139.7|24.2|4.1|NaN
+P|Empanado(a)/à milanesa|155.8|24.6|4.1|3.4
+P|Molho vermelho|98.4|19.6|1.3|1.1
+P|Molho branco|140.1|20.8|5.1|1.5
+F|9|7200401|Peixe de mar salgado (inteiro, em posta, em filé, etc.)
+P|Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a)|117|24.2|1.5|NaN
+P|Frito(a) / Ensopado|139.7|24.2|4.1|NaN
+P|Empanado(a)/à milanesa|155.8|24.6|4.1|3.4
+P|Molho branco|140.1|20.8|5.1|1.5
+F|9|7260101|Camarão
+P|Cru(a) / Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a) / Não se aplica|99|20.9|1.1|NaN
+P|Frito(a) / Refogado(a) / Ao alho e óleo / Ensopado|121.7|20.9|3.6|NaN
+P|Empanado(a)/à milanesa|137.8|21.4|3.7|3.4
+P|Molho vermelho|84|17|0.9|1.1
+P|Molho branco|125.7|18.2|4.8|1.5
+F|9|7261101|Siri
+P|Cozido(a)|102|20.2|1.8|NaN
+P|Empanado(a)/à milanesa|140.8|20.7|4.4|3.4
+P|Refogado(a)|124.7|20.2|4.3|NaN
+F|9|7261120|Bau (siri)|102|20.2|1.8|NaN
+F|9|7261121|Goiá|102|20.2|1.8|NaN
+F|9|7262101|Caranguejo|102|20.2|1.8|NaN
+F|9|7262105|Guaiamu|102|20.2|1.8|NaN
+F|9|7263101|Marisco
+P|Cozido(a) / Não se aplica|148|25.6|2|5.1
+P|Frito(a)|170.7|25.6|4.5|5.1
+P|Molho vermelho|123.2|20.7|1.6|5.2
+F|9|7264101|Ostra|137|14.1|4.9|7.8
+F|9|7265101|Lula|143.8|18.3|4.2|6.9
+F|9|7266101|Sururu
+P|Cozido(a)|148|25.6|2|5.1
+P|Ensopado|170.7|25.6|4.5|5.1
+F|9|7270401|Bacalhau
+P|Cozido(a) / Assado(a) / Não se aplica|117|24.2|1.5|NaN
+P|Frito(a) / Refogado(a) / Ensopado|139.7|24.2|4.1|NaN
+P|Empanado(a)/à milanesa|155.8|24.6|4.1|3.4
+P|Molho vermelho|98.4|19.6|1.3|1.1
+F|9|7273101|Ovas de peixe (qualquer espécie)
+P|Assado(a)|204|28.6|8.2|1.9
+P|Frito(a)|226.7|28.6|10.8|1.9
+F|9|7400101|Peixe de água doce (inteiro, em posta, em filé, etc.)
+P|Cru(a) / Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a) / Não se aplica|117|24.2|1.5|NaN
+P|Frito(a) / Refogado(a) / Ensopado|139.7|24.2|4.1|NaN
+P|Empanado(a)/à milanesa|155.8|24.6|4.1|3.4
+P|Molho vermelho|98.4|19.6|1.3|1.1
+P|Molho branco|126.2|20.1|3.7|1.9
+F|9|7400401|Peixe de água doce salgado (inteiro, em posta, em filé, etc.)
+P|Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a)|117|24.2|1.5|NaN
+P|Frito(a) / Ensopado|139.7|24.2|4.1|NaN
+P|Empanado(a)/à milanesa|155.8|24.6|4.1|3.4
+P|Molho vermelho|98.4|19.6|1.3|1.1
+F|9|7444101|Tracajá|117|24.2|1.5|NaN
+F|9|7600101|Peixe não especificado (inteiro, em posta, em filé, etc.)
+P|Cru(a) / Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a)|117|24.2|1.5|NaN
+P|Frito(a) / Refogado(a) / Ensopado|139.7|24.2|4.1|NaN
+P|Empanado(a)/à milanesa|155.8|24.6|4.1|3.4
+P|Molho vermelho|98.4|19.6|1.3|1.1
+P|Molho branco|140.1|20.8|5.1|1.5
+F|9|7600401|Peixe não especificado salgado (inteiro, em posta, em filé, etc.)
+P|Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a)|117|24.2|1.5|NaN
+P|Frito(a)|139.7|24.2|4.1|NaN
+P|Empanado(a)/à milanesa|155.8|24.6|4.1|3.4
+F|10|7700101|Azeitona|145|1|15.3|3.8
+F|10|7700201|Ervilha em conserva|69|4.4|0.4|12.6
+F|10|7700202|Petit-pois|69|4.4|0.4|12.6
+F|10|7700401|Milho verde em conserva|81|2.6|0.9|18.8
+F|10|7700501|Palmito em conserva|28|2.5|0.6|4.6
+F|10|7700601|Cogumelo em conserva|50.7|1.9|3.2|5.1
+F|10|7700602|Champignon em conserva|50.7|1.9|3.2|5.1
+F|10|7700701|Aspargo em conserva|19|2.1|0.7|2.5
+F|10|7700901|Repolho em conserva|19|0.9|0.1|4.3
+F|10|7700902|Chucrute|19|0.9|0.1|4.3
+F|10|7701101|Legume não especificado em conserva|47|2.5|0.3|9.1
+F|10|7701404|Creme de cebola (sopa desidratada)|46.3|0.8|2.5|5.3
+F|10|7701405|Creme de legumes (sopa desidratada)|10.5|0.5|0|2.2
+F|10|7701406|Yakissoba|527|8.4|30.8|57.5
+F|10|7701501|Milho verde com ervilha em conserva|79.5|3.8|0.5|16.8
+F|10|7701901|Feijoada|181.6|11.1|7.9|16.9
+F|10|7702001|Feijão branco com dobradinha em conserva|136.4|10.7|5.9|10.2
+F|10|7702101|Cozido|87.3|5.6|3.8|7.9
+F|10|7702302|Pasta de carne em conserva|245.6|9.9|16.9|14.1
+F|10|7702402|Pasta de presunto em conserva|276.5|17.9|21.4|1.8
+F|10|7702502|Pasta de galinha em conserva|214.4|16.4|14.5|3.7
+F|10|7702601|Carne bovina em conserva|242|24.2|15.4|NaN
+F|10|7702602|Almôndega|214.9|20.6|9.2|11
+F|10|7702603|Kitute bovino|242|24.2|15.4|NaN
+F|10|7702604|Almôndega ao molho em conserva|203.5|16.2|10.7|9.7
+F|10|7702704|Kitute suíno|178|22.6|9|NaN
+F|10|7702705|Presuntada|178|22.6|9|NaN
+F|10|7702707|Fiambre|178|22.6|9|NaN
+F|10|7702801|Salsicha em conserva|269.1|8.3|25.8|0.3
+F|10|7703002|Sardinha em conserva|208|24.6|11.5|NaN
+F|10|7703402|Atum em conserva|198|29.1|8.2|NaN
+F|10|7703701|Pepino em conserva|12|0.6|0.1|2.6
+F|10|7703902|Pasta de peixe em conserva|198|29.1|8.2|NaN
+F|10|7704001|Picles|12|0.6|0.1|2.6
+F|10|7705201|Nabo em conserva|43.3|0.9|0.2|9.9
+F|10|7705401|Strogonoff|147.7|12.8|9.1|4.1
+F|10|7706001|Salmão em conserva|136|23.1|4.8|NaN
+F|10|7706104|Creme de cebola (sopa desidratada) light|46.3|0.8|2.5|5.3
+F|10|7706105|Creme de legumes (sopa desidratada) light|10.5|0.5|0|2.2
+F|10|7706106|Yakissoba (sopa de legumes desidratada) light|80|3|0.5|15.6
+F|10|7706302|Atum em conserva light|116|25.5|0.8|NaN
+F|11|7800103|Frango inteiro
+P|Cru(a) / Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a)|239|27.3|13.6|NaN
+P|Frito(a) / Refogado(a) / Ensopado|261.7|27.3|16.2|NaN
+P|Empanado(a)/à milanesa|277.8|27.8|16.2|3.4
+P|Molho vermelho|196|22.1|10.9|1.1
+F|11|7800301|Parte de galinha ou frango não especificada
+P|Cru(a) / Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a) / Não se aplica|239|27.3|13.6|NaN
+P|Frito(a) / Refogado(a) / Ensopado|261.7|27.3|16.2|NaN
+P|Empanado(a)/à milanesa|277.8|27.8|16.2|3.4
+P|Molho vermelho|196|22.1|10.9|1.1
+F|11|7800302|Frango em pedaços
+P|Cru(a) / Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a) / Não se aplica|239|27.3|13.6|NaN
+P|Frito(a) / Refogado(a) / Ao alho e óleo / Ensopado|261.7|27.3|16.2|NaN
+P|Empanado(a)/à milanesa|277.8|27.8|16.2|3.4
+P|Molho vermelho|196|22.1|10.9|1.1
+P|Molho branco|226.8|22.6|13.7|1.8
+P|Com manteiga/óleo|192.1|30.9|6.7|0
+P|Sopa|31.5|1.6|1.1|3.6
+F|11|7800303|Galinha em pedaços
+P|Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a)|239|27.3|13.6|NaN
+P|Frito(a) / Refogado(a) / Ensopado|261.7|27.3|16.2|NaN
+P|Empanado(a)/à milanesa|277.8|27.8|16.2|3.4
+P|Molho vermelho|196|22.1|10.9|1.1
+P|Molho branco|226.8|22.6|13.7|1.8
+F|11|7800304|Carne de galinha
+P|Cru(a) / Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a) / Refogado(a) / Não se aplica|239|27.3|13.6|NaN
+P|Frito(a) / Molho vermelho / Ensopado|261.7|27.3|16.2|NaN
+P|Empanado(a)/à milanesa|277.8|27.8|16.2|3.4
+P|Molho branco|226.8|22.6|13.7|1.8
+P|Sopa|31.5|1.6|1.1|3.6
+F|11|7800401|Peito de galinha ou frango
+P|Cru(a) / Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a) / Não se aplica|173|30.9|4.5|NaN
+P|Frito(a) / Refogado(a) / Ensopado|195.7|30.9|7.1|NaN
+P|Empanado(a)/à milanesa|211.8|31.4|7.1|3.4
+P|Molho vermelho|143.2|25|3.6|1.1
+P|Molho branco|171|25.5|6.1|1.9
+P|Sopa|31.5|1.6|1.1|3.6
+F|11|7800402|Filé de frango
+P|Cru(a) / Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a) / Não se aplica|173|30.9|4.5|NaN
+P|Frito(a) / Refogado(a) / Ao alho e óleo / Ensopado|195.7|30.9|7.1|NaN
+P|Empanado(a)/à milanesa|211.8|31.4|7.1|3.4
+P|Molho vermelho|143.2|25|3.6|1.1
+P|Molho branco|171|25.5|6.1|1.9
+F|11|7800602|Carcaça de galinha ou frango
+P|Cozido(a) / Assado(a)|173|30.9|4.5|NaN
+P|Frito(a) / Refogado(a) / Ensopado|195.7|30.9|7.1|NaN
+F|11|7800701|Asa de galinha ou frango
+P|Cru(a) / Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a)|290|26.9|19.5|NaN
+P|Frito(a) / Refogado(a) / Ensopado|312.7|26.9|22|NaN
+P|Empanado(a)/à milanesa|328.8|27.3|22.1|3.4
+P|Molho vermelho|236.8|21.8|15.6|1.1
+F|11|7800702|Drumete de galinha ou frango
+P|Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a)|213|27.7|10.5|NaN
+P|Frito(a) / Refogado(a)|235.7|27.7|13.1|NaN
+P|Molho vermelho|175.2|22.4|8.4|1.1
+F|11|7800801|Pescoço de galinha ou frango
+P|Cozido(a) / Assado(a)|300|26|21|NaN
+P|Frito(a) / Refogado(a)|322.7|26|23.5|NaN
+P|Molho branco|272.6|21.5|19.3|1.9
+F|11|7800901|Pé de galinha ou frango
+P|Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a)|215|19.4|14.6|0.2
+P|Frito(a) / Refogado(a) / Ensopado|237.7|19.4|17.2|0.2
+P|Molho vermelho|176.8|15.8|11.7|1.2
+F|11|7801001|Miúdo de galinha ou frango
+P|Cozido(a) / Assado(a)|167|24.5|6.5|0.9
+P|Frito(a)|189.7|24.5|9.1|0.9
+P|Molho vermelho|138.4|19.8|5.2|1.8
+P|Sopa|31.5|1.6|1.1|3.6
+F|11|7801101|Moela de galinha ou frango
+P|Cozido(a) / Grelhado(a)/brasa/churrasco|146|30.4|2.7|NaN
+P|Frito(a) / Refogado(a) / Ensopado|168.7|30.4|5.2|NaN
+P|Molho vermelho|121.6|24.6|2.2|1.1
+P|Molho branco|149.4|25.1|4.6|1.9
+P|Sopa|31.5|1.6|1.1|3.6
+F|11|7801202|Coração de frango
+P|Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a) / Ensopado|185|26.4|7.9|0.1
+P|Frito(a)|207.7|26.4|10.5|0.1
+F|11|7801301|Fígado de galinha ou frango
+P|Cozido(a) / Assado(a)|167|24.5|6.5|0.9
+P|Frito(a)|189.7|24.5|9.1|0.9
+F|11|7801407|Canja|31.5|1.6|1.1|3.6
+F|11|7801702|Peru em pedaço não especificado
+P|Cozido(a) / Assado(a)|207|26.9|10.2|NaN
+P|Frito(a) / Ensopado|229.7|26.9|12.8|NaN
+F|11|7801801|Peito de peru
+P|Cru(a) / Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a) / Não se aplica|140|30.2|1.2|NaN
+P|Frito(a) / Empanado(a)/à milanesa|162.7|30.2|3.7|NaN
+F|11|7802101|Asa de peru|229|27.4|12.4|NaN
+F|11|7802701|Chester|207|26.9|10.2|NaN
+F|11|7802702|Tender|178|22.6|9|NaN
+F|11|7802801|Nambu|219|23.9|13|NaN
+F|11|7802901|Nuggets de frango|273|16.2|15.6|15.9
+F|11|7802902|Steak de frango|211.8|31.4|7.1|3.4
+F|11|7803001|Codorna|269.7|32.4|14.7|NaN
+F|11|7803201|Pé e asa de galinha ou frango
+P|Cozido(a) / Assado(a)|290|26.9|19.5|NaN
+P|Frito(a)|312.7|26.9|22|NaN
+F|11|7803301|Ovo de galinha
+P|Cru(a) / Cozido(a) / Assado(a) / Refogado(a) / Molho vermelho / Ao vinagrete / Ensopado / Mingau / Não se aplica|155|12.6|10.6|1.1
+P|Frito(a) / Ao alho e óleo|222.6|13.7|17.7|1.2
+P|Com manteiga/óleo|214.2|13.7|16.7|1.2
+F|11|7803501|Ovo de codorna
+P|Cru(a) / Cozido(a) / Ao vinagrete / Não se aplica|155|12.6|10.6|1.1
+P|Frito(a)|222.6|13.7|17.7|1.2
+F|11|7803702|Galinha-d'angola abatida, congelada ou viva|247|32.4|12.1|NaN
+F|11|7803703|Capote
+P|Cozido(a) / Assado(a)|247|32.4|12.1|NaN
+P|Frito(a)|269.7|32.4|14.7|NaN
+F|11|7803707|Mutum|239|27.3|13.6|NaN
+F|11|7803907|Pato em pedaços|201|26.1|10|NaN
+F|11|7803908|Peito de pato|223.7|26.1|12.5|NaN
+F|11|7803913|Carne de pato
+P|Cozido(a) / Assado(a)|201|26.1|10|NaN
+P|Frito(a)|223.7|26.1|12.5|NaN
+F|11|7805401|Peito de peru light|140|30.2|1.2|NaN
+F|11|7805501|Frango inteiro orgânico|239|27.3|13.6|NaN
+F|11|7805702|Filé de frango orgânico
+P|Cozido(a) / Grelhado(a)/brasa/churrasco|173|30.9|4.5|NaN
+P|Frito(a)|195.7|30.9|7.1|NaN
+P|Empanado(a)/à milanesa|211.8|31.4|7.1|3.4
+F|12|7900101|Leite de vaca integral|60|3.2|3.3|4.5
+F|12|7900201|Leite de vaca fresco|60|3.2|3.3|4.5
+F|12|7900301|Leite de cabra|69|3.6|4.1|4.5
+F|12|7900601|Leite em pó integral|480|25.8|26|36.2
+F|12|7900710|Leite em pó desnatado|358|35.1|0.7|52.2
+F|12|7900801|Leite em pó|480|25.8|26|36.2
+F|12|7900901|Leite condensado|319.7|7.9|8.7|54.2
+F|12|7900903|Leite beijinho|319.7|7.9|8.7|54.2
+F|12|7901001|Creme de leite|292|2.2|30.9|3
+F|12|7901101|Chantilly|276.4|2.9|24.6|12.4
+F|12|7901201|Iogurte de qualquer sabor|98.7|3.5|3.5|14.6
+F|12|7901203|Iogurte desnatado|56|5.7|0.2|7.7
+F|12|7901204|Iogurte natural|61|3.5|3.3|4.7
+F|12|7901301|Yakult de qualquer sabor|69.3|3|0.1|14.5
+F|12|7901303|Bebida láctea|91.1|2.8|1.2|18
+F|12|7901304|Leite fermentado|50.2|3.3|2|4.7
+F|12|7901401|Coalhada|61|3.5|3.3|4.7
+F|12|7901501|Manteiga com ou sem sal|717|0.9|81.1|0.1
+F|12|7901505|Manteiga de garrafa|717|0.9|81.1|0.1
+F|12|7901602|Margarina com ou sem sal|719|0.9|80.5|0.9
+F|12|7901701|Queijo prato|302|26|20|3.8
+F|12|7901703|Queijo colonial|302|26|20|3.8
+F|12|7901705|Queijo de colônia|302|26|20|3.8
+F|12|7901801|Queijo muçarela|318|21.6|24.6|2.5
+F|12|7901803|Muçarela|318|21.6|24.6|2.5
+F|12|7901807|Muçarela de búfala|318|21.6|24.6|2.5
+F|12|7901809|Queijo de búfala|318|21.6|24.6|2.5
+F|12|7901901|Queijo de reino|356|24.9|27.4|2.2
+F|12|7902001|Queijo de minas|240|17.6|14.1|10.6
+F|12|7902003|Queijo de manteiga|318|21.6|24.6|2.5
+F|12|7902004|Quechimia|240|17.6|14.1|10.6
+F|12|7902005|Queijo de coalho|373|24.5|30.3|0.7
+F|12|7902008|Queijo canastra|240|17.6|14.1|10.6
+F|12|7902201|Queijo ricota|174|11.3|13|3
+F|12|7902301|Leite de soja com sabor|64.1|3.7|1.6|9.1
+F|12|7902303|Ades original|54|3.3|1.8|6.3
+F|12|7902403|Queijo ralado|431|38.5|28.6|4.1
+F|12|7902501|Queijo provolone|351|25.6|26.6|2.1
+F|12|7902801|Queijo polenguinho|349|7.6|34.9|2.7
+F|12|7902901|Requeijão|231|10.6|17.6|7
+F|12|7902902|Queijo cremoso|231|10.6|17.6|7
+F|12|7903001|Queijo não especificado|375|22.2|31.3|1.6
+F|12|7903101|Leite com sabor|83.3|3.2|3.4|10.4
+F|12|7903102|Leite achocolatado|83.3|3.2|3.4|10.4
+F|12|7903109|Leite aRomãtizado|83.3|3.2|3.4|10.4
+F|12|7903110|Bebida achocolatada|83.3|3.2|3.4|10.4
+F|12|7903201|Nata|195|2.7|19.3|3.7
+F|12|7903301|Queijo gorgonzola|353|21.4|28.7|2.3
+F|12|7903402|Tofu|61|6.6|3.7|1.8
+F|12|7903501|Leite de soja em pó|408.3|32.8|13.2|42.1
+F|12|7903601|Leite de vaca desnatado|34.2|3.4|0.1|5
+F|12|7903702|Leite de vaca semidesnatado|42|3.4|1|5
+F|12|7903801|Leite não especificado pasteurizado|60|3.2|3.3|4.5
+F|12|7903901|Iogurte de qualquer sabor light|102|4.4|1.1|19.1
+F|12|7904001|Iogurte de qualquer sabor diet|51.4|3.1|2.7|3.9
+F|12|7904201|Margarina light|253.7|0.1|28.5|0.3
+F|12|7904301|Leite de vaca integral orgânico|60|3.2|3.3|4.5
+F|12|7904401|Leite de vaca fresco orgânico|60|3.2|3.3|4.5
+F|12|7904601|Leite semidesnatado de vaca orgânico|42|3.4|1|5
+F|12|7904701|Creme de leite orgânico|292|2.2|30.9|3
+F|12|7904801|Iogurte de qualquer sabor orgânico|98.7|3.5|3.5|14.6
+F|12|7904803|Iogurte de qualquer sabor desnatado orgânico|95|4.4|0.2|19
+F|12|7904804|Iogurte natural de qualquer sabor orgânico|61|3.5|3.3|4.7
+F|12|7905103|Muçarela light|302|26|20|3.8
+F|12|7905104|Queijo muçarela light|302|26|20|3.8
+F|12|7905201|Leite de soja com sabor light|53.2|2.6|1|8.6
+F|12|7905203|Ades light|39.4|2|0.8|6.2
+F|12|7905601|Creme de leite light|59|2.6|1.4|9
+F|12|7905901|Queijo prato light|297.3|24.5|21.4|1.2
+F|12|7906001|Queijo de minas light|90|13.7|1.9|3.6
+F|12|7906005|Queijo de coalho light|297.3|24.5|21.4|1.2
+F|12|7906201|Queijo ricota light|92.7|14.6|0.3|7.1
+F|12|7906303|Queijo ralado light|265|20|20|1.4
+F|12|7906401|Queijo polenguinho light|231|10.6|17.6|7
+F|12|7906501|Requeijão light|231|10.6|17.6|7
+F|12|7906601|Queijo não especificado light|90|13.7|1.9|3.6
+F|12|7906702|Leite achocolatado light|63|3.2|1|10.4
+F|12|7906710|Bebida achocolatada light|63|3.2|1|10.4
+F|12|7906801|Leite com sabor diet|73.3|3.5|3.5|7.1
+F|12|7906802|Leite achocolatado diet|73.3|3.5|3.5|7.1
+F|12|7906810|Bebida achocolatada diet|73.3|3.5|3.5|7.1
+F|12|7906901|Leite de soja em pó light|379.6|32.9|2.8|59.9
+F|12|7907001|Leite em pó com sabor|405|3.3|3.1|90.9
+F|12|7907101|Manteiga com ou sem sal light|347.3|0.4|39.3|0
+F|12|7907301|Queijo de minas frescal orgânico|240|17.6|14.1|10.6
+F|12|7907305|Queijo de coalho frescal orgânico|373|24.5|30.3|0.7
+F|13|8000103|Pão de hambúrguer|279|9.5|4.3|49.5
+F|13|8000105|Pão de sal|300|8|3.1|58.6
+F|13|8000201|Pão doce|355.2|5.1|13.1|55.8
+F|13|8000203|Chineque|355.2|5.1|13.1|55.8
+F|13|8000218|Chineque com farofa|355.2|5.1|13.1|55.8
+F|13|8000229|Pão de mel|508.4|4.5|18.3|85
+F|13|8000234|Panetone|356|7.5|10.4|58
+F|13|8000237|Bisnaguinha|310|10.9|6.5|52
+F|13|8000240|Croissant|455.2|8|26.3|46.8
+F|13|8000501|Pão de forma industrializado de qualquer marca|266|7.6|3.3|50.6
+F|13|8000801|Pão de queijo|363|5.1|24.6|34.2
+F|13|8001101|Pão de milho|316.6|7.2|10.4|48
+F|13|8001401|Pão integral|247|13|3.4|41.3
+F|13|8001501|Pão não especificado|300|8|3.1|58.6
+F|13|8001901|Torrada de qualquer pão|377|10.5|3.3|74.6
+F|13|8002001|Rosca doce|423|4.5|20.6|55.5
+F|13|8002002|Rosquinha doce|443|8.1|12|75.2
+F|13|8002101|Rosca salgada|245.8|12.8|9.8|25.8
+F|13|8002106|Rosquinha salgada|432|10.1|14.4|68.7
+F|13|8002201|Biscoito salgado|432|10.1|14.4|68.7
+F|13|8002205|Presuntinho biscoito|509|8.9|25.4|60.7
+F|13|8002212|Biscoito de polvilho|436.7|4.5|29.1|38.4
+F|13|8002225|Bolacha salgada|432|10.1|14.4|68.7
+F|13|8002227|Chips (salgadinhos)|558.9|5.1|35.3|55.4
+F|13|8002230|Baconzitos|509|8.9|25.4|60.7
+F|13|8002236|Biscoito salgado integral|412.4|11.5|16.1|60.9
+F|13|8002301|Biscoito doce|443|8.1|12|75.2
+F|13|8002302|Cavaco chinês|443|8.1|12|75.2
+F|13|8002305|Sequilho|443|8.1|12|75.2
+F|13|8002306|Tareço|443|8.1|12|75.2
+F|13|8002309|Solda|432|10.1|14.4|68.7
+F|13|8002315|Brevidade|371.2|3.2|14.6|57.7
+F|13|8002334|Bolacha doce|443|8.1|12|75.2
+F|13|8002335|Maria maluca (bolacha doce)|443|8.1|12|75.2
+F|13|8002405|Quebra-quebra|443|8.1|12|75.2
+F|13|8002502|Rocambole|339.3|6.3|26.9|18.5
+F|13|8002503|Cuca de qualquer tipo|355.2|5.1|13.1|55.8
+F|13|8002601|Bolo de milho|311|4.8|12.4|45.1
+F|13|8002604|Amidomil (bolinho)|311|4.8|12.4|45.1
+F|13|8002605|Angusor de milho|311|4.8|12.4|45.1
+F|13|8002609|Grustoli (bolinho doce)|421.4|5.6|19.8|55.7
+F|13|8002701|Bolo de aipim|324|4.4|12.7|47.9
+F|13|8002702|Bolo de tapioca|324|4.4|12.7|47.9
+F|13|8002703|Bolo de macaxeira|324|4.4|12.7|47.9
+F|13|8002704|Bolo de goma|324|4.4|12.7|47.9
+F|13|8002801|Bolo de batata-doce|324|4.4|12.7|47.9
+F|13|8002901|Bolo de arroz|324|4.4|12.7|47.9
+F|13|8003101|Bolo de cará|324|4.4|12.7|47.9
+F|13|8003501|Tortas doces de qualquer sabor|119.7|2.3|5.4|15.6
+F|13|8003601|Tortas salgadas de qualquer sabor|249.5|3.9|9.9|38.4
+F|13|8003701|Sonho|378.8|6|18.2|48.1
+F|13|8003702|Filhos (bolinho de farinha de trigo e ovos)|421.4|5.6|19.8|55.7
+F|13|8003801|Bolo de chocolate|312.8|8.7|6|58.3
+F|13|8003902|Brioche|366.8|9|14.2|49.6
+F|13|8004001|Bolo de laranja|360.8|4.8|13.2|58.3
+F|13|8004101|Bolo de coco|317.2|6.3|8.7|54.2
+F|13|8004201|Bolo de cenoura|344.9|4.2|17.3|44.3
+F|13|8004601|Bolo de trigo|286.6|6.9|4.2|55.3
+F|13|8004701|Broa|392|9.8|18.3|47.1
+F|13|8004801|Biscoito recheado|472|6.4|19.6|70.5
+F|13|8004807|Waffer (biscoito)|430.3|6.3|12.5|74.8
+F|13|8004809|Alfajores (biscoito)|505.2|6.5|22.6|70.9
+F|13|8004810|Bolacha recheada|472|6.4|19.6|70.5
+F|13|8004813|Rosca recheada|620.2|5.6|26.3|98.1
+F|13|8004814|Rosquinha recheada de qualquer sabor|472|6.4|19.6|70.5
+F|13|8005201|Biscoito não especificado|432|10.1|14.4|68.7
+F|13|8006101|Crepe|203.2|14|12.5|8.3
+F|13|8006501|Pão diet (de forma industrializado)|198|9.1|2.3|43.6
+F|13|8006601|Pão light (de forma industrializado)|198|9.1|2.3|43.6
+F|13|8006701|Pão de queijo light|363|5.1|24.6|34.2
+F|13|8006801|Pão integral light|198|9.1|2.3|43.6
+F|13|8007001|Tortas doces de qualquer sabor light|121.8|2.3|5.4|16.1
+F|13|8007101|Tortas doces de qualquer sabor diet|99.2|2.2|5.3|10.7
+F|13|8007302|Filhos (bolinho de farinha de trigo e ovos) light|426.5|6.4|23|48.7
+F|13|8007402|Filhos (bolinho de farinha de trigo e ovos) diet|426.5|6.4|23|48.7
+F|13|8007501|Bolo de chocolate light|299.5|4.6|9.4|52.4
+F|13|8007601|Bolo de chocolate diet|299.5|4.6|9.4|52.4
+F|13|8007701|Bolo de laranja light|328.4|4.8|9.5|58.3
+F|13|8008001|Bolo de coco diet|299.5|4.6|9.4|52.4
+F|13|8008201|Bolo de cenoura diet|272.7|4.1|9.1|44.3
+F|13|8008301|Biscoito recheado light|433|5.9|13.2|77.8
+F|13|8008305|Biscoito waffer light|398.6|4.5|6.9|80.7
+F|13|8008307|Waffer (biscoito) light|398.6|4.5|6.9|80.7
+F|13|8008309|Alfajores (biscoito) light|433|5.9|13.2|77.8
+F|13|8008310|Bolacha recheada light|433|5.9|13.2|77.8
+F|13|8008401|Biscoito recheado diet|405.3|8.2|20.8|66.8
+F|13|8008408|Rosquinha recheada de qualquer sabor diet|405.3|8.2|20.8|66.8
+F|13|8008410|Bolacha recheada diet|405.3|8.2|20.8|66.8
+F|13|8010001|Pão doce diet|312.3|4.8|6.9|58
+F|13|8010029|Pão de mel diet|446.2|4.4|11.3|85
+F|13|8010034|Panetone diet|356|7.5|10.4|58
+F|13|8010101|Biscoito salgado light|452.6|9.7|13.8|72.5
+F|13|8010125|Bolacha salgada light|452.6|9.7|13.8|72.5
+F|13|8010127|Chips (salgadinhos) light|407|6.5|7|81.1
+F|13|8010401|Biscoito doce light|395.3|6.5|4.8|83.9
+F|13|8010434|Bolacha doce light|395.3|6.5|4.8|83.9
+F|13|8010501|Biscoito doce diet|453.9|6.2|21.9|65.7
+F|13|8010534|Bolacha doce diet|453.9|6.2|21.9|65.7
+F|13|8010601|Bolo de banana|300.1|3.9|9.1|52.1
+F|14|8100101|Carne-seca
+P|Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a)|313|26.9|21.9|NaN
+P|Frito(a) / Refogado(a) / Ensopado|347|25.3|26.6|NaN
+P|Molho vermelho|255.2|21.8|17.6|1.1
+F|14|8100102|Carne de charque
+P|Cru(a) / Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a)|313|26.9|21.9|NaN
+P|Frito(a) / Refogado(a) / Ensopado|347|25.3|26.6|NaN
+P|Molho vermelho|255.2|21.8|17.6|1.1
+F|14|8100103|Jabá
+P|Cozido(a) / Não se aplica|313|26.9|21.9|NaN
+P|Frito(a) / Refogado(a)|347|25.3|26.6|NaN
+F|14|8100201|Carne de sol
+P|Cru(a) / Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a)|313|26.9|21.9|NaN
+P|Frito(a) / Ensopado|347|25.3|26.6|NaN
+F|14|8100202|Carne do sertão
+P|Cozido(a) / Assado(a)|313|26.9|21.9|NaN
+P|Frito(a)|347|25.3|26.6|NaN
+F|14|8100502|Hambúrguer de carne bovina
+P|Cru(a) / Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a) / Não se aplica|214|26.6|11.1|NaN
+P|Frito(a)|236.7|26.6|13.7|NaN
+P|Molho vermelho|176|21.6|8.9|1.1
+F|14|8100802|Copa de porco defumada|248.7|20.5|17.8|0.4
+F|14|8101005|Bacon|541|37|41.8|1.4
+F|14|8101101|Hambúrguer de frango
+P|Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a) / Não se aplica|206.1|16.2|9.7|12.6
+P|Frito(a) / Empanado(a)/à milanesa|266.7|16.2|16.6|12.6
+F|14|8102101|Salsicha no varejo
+P|Cru(a) / Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a) / Frito(a) / Refogado(a) / Ao alho e óleo / Com manteiga/óleo / Ensopado / Não se aplica|321.1|9.7|29.5|3.6
+P|Molho vermelho|289.4|8.6|26.1|4.7
+P|Molho branco|321.6|11.3|29|3.2
+F|14|8102204|Linguiça (suína, bovina, mista, etc.)
+P|Cru(a) / Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a) / Frito(a) / Empanado(a)/à milanesa / Refogado(a) / Com manteiga/óleo / Ensopado / Não se aplica|396|13.8|36.3|2.7
+P|Molho vermelho|321.6|11.3|29|3.2
+F|14|8102207|Linguiça de frango
+P|Cru(a) / Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a)|244|18.2|18.4|NaN
+P|Frito(a)|245|18.3|18.5|NaN
+F|14|8102401|Chouriço|379|14.6|34.5|1.3
+F|14|8102402|Morcela|379|14.6|34.5|1.3
+F|14|8102403|Morcilha|379|14.6|34.5|1.3
+F|14|8102501|Paio|339|19.4|28.4|NaN
+F|14|8102601|Mortadela|307|11.1|27.7|3.2
+F|14|8102701|Salame|336|21.9|25.9|2.4
+F|14|8102702|Salaminho|336|21.9|25.9|2.4
+F|14|8102801|Blanquet de peru|126|17.5|4.8|2
+F|14|8102901|Presunto|226|20.5|15.2|0.4
+F|14|8103001|Hambúrguer de peru
+P|Cozido(a) / Assado(a)|196|16.6|8.4|12.6
+P|Empanado(a)/à milanesa|256.5|16.6|15.2|12.6
+F|14|8103101|Hambúrguer não especificado
+P|Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a) / Não se aplica|214|26.6|11.1|NaN
+P|Frito(a)|236.7|26.6|13.7|NaN
+F|14|8103601|Apresuntado|178|22.6|9|NaN
+F|14|8103901|Pururuca de porco|544|61.3|31.3|NaN
+F|14|8103902|Pele de porco preparada (pururuca)|544|61.3|31.3|NaN
+F|14|8104001|Patê (fígado, calabresa, frango, presunto, etc.)|326|14.1|28.5|2.2
+F|14|8104101|Carne de aves defumada|195.7|30.9|7.1|NaN
+F|14|8104601|Carne salgada não especificada
+P|Cozido(a) / Grelhado(a)/brasa/churrasco / Assado(a) / Não se aplica|313|26.9|21.9|NaN
+P|Frito(a) / Refogado(a)|347|25.3|26.6|NaN
+P|Molho vermelho|255.2|21.8|17.6|1.1
+F|14|8104904|Mini chicken empanado|273|16.2|15.6|15.9
+F|14|8105001|Mortadela light|211|13.1|16.1|3.5
+F|14|8105201|Salsicha no varejo light|154|11|10|4.4
+F|14|8105401|Salame light|145.2|14.7|8.9|0.5
+F|14|8105501|Blanquet de peru light|124.1|15|3.6|7.1
+F|14|8105701|Hambúrguer não especificado light|190|27|8.3|NaN
+F|15|8200101|Refrigerante de cola tradicional|36.9|0.1|0|9.5
+F|15|8200102|Coca-cola tradicional|36.9|0.1|0|9.5
+F|15|8200202|Fanta laranja tradicional|48|NaN|NaN|12.3
+F|15|8200208|Sukita tradicional|48|NaN|NaN|12.3
+F|15|8200301|Refrigerante de guaraná tradicional|39|NaN|NaN|10
+F|15|8200302|Guaraná tradicional|39|NaN|NaN|10
+F|15|8200407|Sprit refrigerante tradicional|40|0.1|0|10.1
+F|15|8200505|Fanta uva tradicional|48|NaN|NaN|12.3
+F|15|8200701|Refrigerante de cola light|2|0.1|0|0.3
+F|15|8200702|Coca-cola light|2|0.1|0|0.3
+F|15|8200801|Refrigerante de cola diet|2|0.1|0|0.3
+F|15|8200902|Minuano tradicional|40|0.1|0|10.1
+F|15|8201104|Mate tradicional|2.8|0.3|NaN|2.3
+F|15|8201202|Bidu tradicional|39|NaN|NaN|10
+F|15|8201502|Fanta laranja light|NaN|0.1|NaN|NaN
+F|15|8201601|Refrigerante de guaraná light|NaN|NaN|NaN|NaN
+F|15|8201602|Guaraná light|NaN|NaN|NaN|NaN
+F|15|8201802|Tubaína tradicional|39|NaN|NaN|10
+F|15|8201902|Tubaína light|2|0.1|0|0.3
+F|15|8202001|Caldo de cana|73.6|NaN|0.1|20
+F|15|8202002|Garapá|73.6|NaN|0.1|20
+F|15|8202101|Água de coco|19.3|0.7|0.2|3.8
+F|15|8202402|Q-suco|15.3|NaN|0|3.9
+F|15|8202403|Q-refresko|15.3|NaN|0|3.9
+F|15|8202602|Nescafé|241|12.2|0.5|75.4
+F|15|8202803|Erva-mate|2.8|0.3|NaN|2.3
+F|15|8202804|Chimarrão|2.8|0.3|NaN|2.3
+F|15|8202805|Tereré|2.8|0.3|NaN|2.3
+F|15|8203401|Levedo de cerveja|170|16.2|1.3|28.1
+F|15|8203501|Refrigerante não especificado|36.9|0.1|0|9.5
+F|15|8203603|Cevada em pó|352|9.9|1.2|77.7
+F|15|8204503|Chocomilk|83.3|3.2|3.4|10.4
+F|15|8204902|Água tônica tradicional|40|0.1|0|10.1
+F|15|8205201|Chá diet (preto, camomila, erva-cidreira, capim-limão, etc.)|2.5|0|NaN|0.7
+F|15|8205402|Paraguai refrigerante tradicional|39|NaN|NaN|10
+F|15|8205803|Gatorade|27|NaN|0.1|6.8
+F|15|8205901|Bebida energética|45.3|0.3|0.1|11
+F|15|8206301|Chá (preto, camomila, erva-cidreira, capim-limão, etc.)|1|NaN|NaN|0.3
+F|15|8206402|Café solúvel capuccino|27.7|0.3|0.8|5.2
+F|15|8207401|Refrigerante de guaraná diet|NaN|NaN|NaN|NaN
+F|15|8207402|Guaraná diet|NaN|NaN|NaN|NaN
+F|15|8207601|Refrigerante de limão diet|NaN|0.1|NaN|NaN
+F|15|8207705|Fanta uva light|NaN|0.1|NaN|NaN
+F|15|8208104|Mate light|2.8|0.3|NaN|2.3
+F|15|8209002|Água tônica light|40|0.1|0|10.1
+F|15|8209102|Paraguai refrigerante light|2|0.1|0|0.3
+F|15|8211002|Q-suco light|15.3|NaN|0|3.9
+F|15|8211003|Q-refresko light|15.3|NaN|0|3.9
+F|15|8211102|Q-suco diet|15.3|NaN|0|3.9
+F|15|8212401|Café capuccino solúvel light|12.8|0.1|1|0.9
+F|15|8212501|Café capuccino solúvel diet|12.8|0.1|1|0.9
+F|15|8212902|Água tônica diet|40|0.1|0|10.1
+F|15|8212906|Refrigerante de quinino dietético|40|0.1|0|10.1
+F|15|8213003|Chá mate orgânico|2.8|0.3|NaN|2.3
+F|15|8213004|Chimarrão orgânico|2.8|0.3|NaN|2.3
+F|15|8213601|Suco de clorofila|1.9|0.2|0|0.3
+F|15|8273902|Café com farinha|181|0.9|0.2|44.2
+F|16|8300101|Cerveja (com ou sem álcool)|43.2|0.5|NaN|3.6
+F|16|8300201|Chopp|43.2|0.5|NaN|3.6
+F|16|8300301|Aguardente|216|NaN|NaN|NaN
+F|16|8300302|Cachaça|216|NaN|NaN|NaN
+F|16|8300501|Batida de qualquer sabor|187.4|0.5|3.7|22.1
+F|16|8300701|Rum|230.2|NaN|NaN|NaN
+F|16|8300801|Vodka|217.2|NaN|NaN|NaN
+F|16|8301001|Uísque|230.2|NaN|NaN|NaN
+F|16|8301002|Whisky|230.2|NaN|NaN|NaN
+F|16|8301201|Champanhe|82|0.1|NaN|2.6
+F|16|8301202|Sidra champanhe|82|0.1|NaN|2.6
+F|16|8301501|Martini|194.4|0|NaN|0.5
+F|16|8301601|Conhaque|231|NaN|NaN|NaN
+F|16|8301701|Drink dreher|216|NaN|NaN|NaN
+F|16|8301901|Licor de qualquer sabor|282.6|NaN|NaN|33.6
+F|16|8302409|Cajuína|45|0.8|NaN|11.5
+F|16|8302415|Vinho|84.5|0.1|NaN|2.6
+F|16|8302416|Catuaba|216|NaN|NaN|NaN
+F|16|8302901|Coquetel de frutas|187.4|0.5|3.7|22.1
+F|16|8303101|Caipirinha|143.9|0.1|0.1|37.9
+F|16|8303501|Bebida alcoólica|216|NaN|NaN|NaN
+F|16|8303615|Vinho orgânico|84.5|0.1|NaN|2.6
+F|16|8304301|Cerveja (com ou sem álcool) light|29|0.2|NaN|1.6
+F|16|8304502|Caxiri (aguardente de mandioca)|216|NaN|NaN|NaN
+F|17|8400101|Azeite de oliva|887.8|NaN|100.4|NaN
+F|17|8400301|Óleo de soja|879.7|NaN|99.5|NaN
+F|17|8401801|Banha suína|902|NaN|100|NaN
+F|17|8403001|Banha bovina|680|10.7|70.3|NaN
+F|17|8403201|Óleo não especificado|879.7|NaN|99.5|NaN
+F|17|8403501|Óleo de dendê|857.8|NaN|99.5|NaN
+F|18|8500201|Salgadinho|274.6|13.4|16.9|16.5
+F|18|8500202|Pastel (queijo, carne, palmito, etc.)|319.8|10.4|15.7|33.5
+F|18|8500203|Croquete|274.6|13.4|16.9|16.5
+F|18|8500205|Coxinha|274.6|13.4|16.9|16.5
+F|18|8500206|Empada (queijo, carne, camarão, etc.)|154|7.9|7.9|12.5
+F|18|8500207|Rissole (queijo, carne, camarão, etc.)|274.6|13.4|16.9|16.5
+F|18|8500209|Acarajé|289|8.3|19.9|19.1
+F|18|8500210|Torresmo|544|61.3|31.3|NaN
+F|18|8500211|Quibe|274.6|13.4|16.9|16.5
+F|18|8500212|Abará (Bahia)|289|8.3|19.9|19.1
+F|18|8500213|Paçoca de carne de sol|354|13.4|13.4|44
+F|18|8500215|Angu frito|74.6|1.5|1.8|13
+F|18|8500217|Angu de milho|60.6|1.4|0.2|13
+F|18|8500218|Polenta|74.6|1.5|1.8|13
+F|18|8500222|Esfirra|359.4|9.8|18.9|37.5
+F|18|8500223|Esfirra de carne|346.5|11.9|21.4|26.2
+F|18|8500224|Esfirra de queijo|359.4|9.8|18.9|37.5
+F|18|8500225|Esfirra de ricota|320.4|7.5|15.3|38.1
+F|18|8500226|Esfirra de frango|222.4|9.5|12.7|17.3
+F|18|8500227|Enroladinho|274.6|13.4|16.9|16.5
+F|18|8500228|Bolinho de aipim|212.6|6.3|13.1|18.5
+F|18|8500232|Bolinho de bacalhau|214|16.7|12.7|7.7
+F|18|8500302|Cachorro-quente|272.5|8.7|15.2|24.8
+F|18|8500303|Hambúrguer (sanduíche)|267.2|13.1|9.2|32.4
+F|18|8500304|Cheeseburger|279.9|14.1|11.8|28.7
+F|18|8500305|Eggsburger|269.4|13.3|16.1|17.4
+F|18|8500307|Bauru|229.5|13.7|13|14
+F|18|8500308|Americano|236.7|10.1|14.2|16.8
+F|18|8500313|Misto-quente ou frio|265.4|16.3|13.8|18.3
+F|18|8500315|Sanduíche de queijo prato|329.3|12.2|17.2|31.1
+F|18|8500316|Sanduíche de salame|283|9|13.7|30.3
+F|18|8500317|Sanduíche de presunto|230.3|11|12.2|18.7
+F|18|8500318|Sanduíche de queijo prato com presunto|265.4|16.3|13.8|18.3
+F|18|8500319|Sanduíche de mortadela|316|8.6|16.6|32.8
+F|18|8500320|Sanduíche de queijo minas|329.3|12.2|17.2|31.1
+F|18|8500321|Cheese egg|279.9|14.1|11.8|28.7
+F|18|8500322|Cheese tudo|279.9|14.1|11.8|28.7
+F|18|8500323|Sanduíche natural|245.6|11.2|10.8|25.6
+F|18|8500401|Suco|41.8|0.6|0.1|9.8
+F|18|8500402|Suco de abacaxi|53.2|0.4|0.1|12.9
+F|18|8500403|Suco de acerola|23.1|0.4|0.3|4.8
+F|18|8500404|Suco de beterraba|30.8|0.8|0.1|7.1
+F|18|8500405|Suco de cupuaçu|24.5|0.6|0.5|5.2
+F|18|8500406|Suco de goiaba|62.3|0.4|0.1|15.6
+F|18|8500407|Suco de laranja|41.8|0.6|0.1|9.8
+F|18|8500408|Suco de laranja com banana|56.8|0.8|0.2|13.8
+F|18|8500409|Suco de laranja e beterraba|30.8|0.8|0.1|7.1
+F|18|8500410|Suco de laranja e cenoura|30.8|0.8|0.1|7.1
+F|18|8500411|Suco de laranja cenoura e beterraba|30.8|0.8|0.1|7.1
+F|18|8500412|Suco de mamão|57.1|0.2|0.2|14.5
+F|18|8500413|Suco de manga|50.9|0.1|0.1|13.1
+F|18|8500414|Suco de maracujá|60.1|0.7|0.2|14.5
+F|18|8500415|Suco de melão|31.8|0.6|0.2|8
+F|18|8500416|Suco de morango|59.2|0.6|0.1|14.5
+F|18|8500417|Suco de pêssego|54|0.3|0|13.9
+F|18|8500418|Suco de pêssego em calda|54|0.3|0|13.9
+F|18|8500501|Vitamina|92.8|2.5|2.3|16.4
+F|18|8500503|Vitamina de banana|92.8|2.5|2.3|16.4
+F|18|8500504|Vitamina de banana com aveia|108.5|3.1|2.5|19.2
+F|18|8500505|Vitamina de mamão|80.6|2.4|2.3|13
+F|18|8500506|Vitamina de abacate|100.2|2.7|4.6|12.8
+F|18|8500507|Vitamina de morango|74.6|2|1.8|13.3
+F|18|8500508|Vitamina mista|83.2|1.8|1.7|16.2
+F|18|8500509|Vitamina de maçã|83|2.3|2.3|14
+F|18|8500601|Refresco|46.8|NaN|NaN|11.9
+F|18|8500602|Refresco de caju|46.8|NaN|NaN|11.9
+F|18|8500603|Refresco de groselha|46.8|NaN|NaN|11.9
+F|18|8500604|Refresco de laranja|46.8|NaN|NaN|11.9
+F|18|8500605|Refresco de maracujá|46.8|NaN|NaN|11.9
+F|18|8500606|Refresco de limão|46.8|NaN|NaN|11.9
+F|18|8500801|Salada ou verdura cozida, exceto de fruta|26|2.1|0.4|4.9
+F|18|8500802|Salada de maionese|209.8|2.7|16.8|12.6
+F|18|8500903|Pizza|281.2|14.6|11.3|29.8
+F|18|8500904|Lasanha pronta light|158.6|10.8|7.3|12.3
+F|18|8500905|Nhoque|190.5|9.3|13.2|8.5
+F|18|8500906|Caneloni|120.9|5.9|6.8|9.2
+F|18|8500907|Capeleti|95.2|5.5|2.6|12.6
+F|18|8500909|Ravioli|95.2|5.5|2.6|12.6
+F|18|8500910|Calzone|245.8|12.8|9.8|25.8
+F|18|8500913|Panqueca|203.2|14|12.5|8.3
+F|18|8500914|Pizza calabreza|284.7|13.7|12.2|29.5
+F|18|8500915|Pizza muçarela|281.2|14.6|11.3|29.8
+F|18|8500916|Pizza presunto|284.7|13.7|12.2|29.5
+F|18|8500917|Pizza portuguesa|247.5|11.8|12.2|22.4
+F|18|8500919|Macarronada|120.6|6.2|2.8|17.4
+F|18|8501004|Galeto|261.7|27.3|16.2|NaN
+F|18|8501104|Costela|365|22.6|29.8|NaN
+F|18|8501202|Pipoca doce ou salgada|468.2|6.6|23.3|62.5
+F|18|8501302|Café|1|0.1|0|0.5
+F|18|8501303|Café com leite|31.4|1.7|1.7|2.6
+F|18|8501304|Café tipo expresso|2.4|0.1|0|0.8
+F|18|8501305|Café tipo capuccino|27.7|0.3|0.8|5.2
+F|18|8501402|Milho cozido|160.1|3.3|7.2|25.1
+F|18|8501502|Batata palito|263.5|2.9|13.6|33.6
+F|18|8501503|Batata palha|545.7|5.2|35.2|54.5
+F|18|8501902|Mungunzá|146|4|3.9|24.4
+F|18|8501903|Canjica|146|4|3.9|24.4
+F|18|8501904|Curau|78.2|2.4|3.1|10.5
+F|18|8502201|Farofa|406|2.1|9.1|80.3
+F|18|8502301|Mingau (fubá, aveia, farinha, etc.)|78.2|2.4|3.1|10.5
+F|18|8502401|Tacacá|16|2|0.6|0.4
+F|18|8502501|Bolinho de coco|297.3|6.7|5.8|54.9
+F|18|8502701|Risoto|113|6.7|2|17.2
+F|18|8502801|Vatapá|226.1|13.8|15.6|9.3
+F|18|8502901|Farofa pronta|406|2.1|9.1|80.3
+F|18|8503202|Caldo de carne|7|1.4|NaN|0.5
+F|18|8503203|Caldo-de-feijão|75.5|4.8|1.8|10.3
+F|18|8503204|Caldo de mocotó|7|1.4|NaN|0.5
+F|18|8503501|Baião de dois|136|6.2|3.2|20.4
+F|18|8503801|Churrasco|204|30.7|9|NaN
+F|18|8504201|Sushi|146.8|5.6|0.5|29.2
+F|18|8504401|Salada de frutas|51.2|0.6|0.1|13.3
+F|18|8504501|Sopa (legumes, carne, etc.)|28.8|1.6|0.8|3.8
+F|18|8504801|Salpicão|202.9|14.3|14.4|3.9
+F|18|8505201|Charuto de repolho|84.9|9.6|1.3|8.8
+F|18|8505401|Arroz à grega|92|2.2|1.7|17.5
+F|18|8505501|Arrumadinho|198.9|9.3|8.5|21.7
+F|18|8505601|Bobó de camarão|72.1|2.6|4.4|5.5
+F|18|8505701|Caruru (quiabo, amendoim, castanha de caju, camarão seco, etc.)|215.9|6.1|20.1|4.1
+F|18|8505801|Cuscuz paulista|142|2.6|4.6|22.5
+F|18|8505901|Empadão (queijo, frango, camarão, palmito, etc.)|154|7.9|7.9|12.5
+F|18|8506001|Farofa de banana|309.6|1.7|11.2|52.9
+F|18|8506101|Feijão-tropeiro|198.9|9.3|8.5|21.7
+F|18|8506201|Galinha com arroz|143.5|4.5|3.1|23.9
+F|18|8506301|Galinhada|143.5|4.5|3.1|23.9
+F|18|8506401|Moqueca baiana|130.1|13.6|7.5|1.7
+F|18|8506501|Omelete|241.6|11|21.3|1
+F|18|8506601|Pirão|119.6|8.1|5.8|8.9
+F|18|8506701|Quibebe|36.4|0.7|1.9|4.9
+F|18|8506801|Quiche|282.7|10.3|20.4|13.8
+F|18|8506901|Suflê|126.1|5.1|9.2|6.4
+F|18|8507001|Tutu|123.8|5.4|1.6|22.3
+F|18|8507101|Moqueca capixaba|100.5|14.3|3.7|1.8
+F|18|8507201|Maniçoba|181.8|15.1|12.2|2.9
+F|18|8507301|Caldo verde|94.9|3.5|2.9|14.2
+F|18|8507401|Arroz de cuxá|102.7|2.4|0.9|20.9
+F|18|8507501|Angu à baiana|125.3|9|5.8|8.9
+F|18|8507601|Chocolate|535|7.7|29.7|59.4
+F|18|8507701|Gemada|134.8|3.8|7.5|13.5
+F|18|8507801|Açaí com granola|110|0.7|3.7|21.5
+F|18|8507901|Suco orgânico|41.8|0.6|0.1|9.8
+F|18|8507902|Suco de abacaxi orgânico|53.2|0.4|0.1|12.9
+F|18|8507903|Suco de acerola orgânico|23.1|0.4|0.3|4.8
+F|18|8507906|Suco de goiaba orgânico|62.3|0.4|0.1|15.6
+F|18|8507907|Suco de laranja orgânico|41.8|0.6|0.1|9.8
+F|18|8507911|Suco de laranja cenoura e beterraba orgânico|30.8|0.8|0.1|7.1
+F|18|8507913|Suco de manga orgânico|50.9|0.1|0.1|13.1
+F|18|8507914|Suco de maracujá orgânico|60.1|0.7|0.2|14.5
+F|18|8507916|Suco de morango orgânico|59.2|0.6|0.1|14.5
+F|18|8507917|Suco de pêssego orgânico|54|0.3|0|13.9
+F|18|8507918|Suco de pêssego em calda orgânico|54|0.3|0|13.9
+F|18|8508003|Pizza pronta light|255.6|14.6|8.5|29.8
+F|18|8508004|Lasanha pronta light|144.3|10.9|5.7|12.3
+F|18|8508012|Macarrão pronto light|189.9|5.6|7.2|25.5
+F|18|8508017|Pizza portuguesa light|229.6|11.8|10.2|22.4
+F|18|8508101|Farofa pronta light em pacote|406|2.1|9.1|80.3
+F|18|8508301|Vaca atolada|245|11.6|15|15.1
+F|18|8508401|Salada ou verdura crua, exceto de fruta|18|0.9|0.2|3.9
+F|18|8508403|Outros legumes cozidos|60.5|1.2|0.1|14.1
+F|18|8509801|Café da manha|31.4|1.7|1.7|2.6
+F|18|8570101|Prato de comida brasileira|148.4|6.7|3.9|21.3
+F|18|8570102|Prato de comida do nordeste|129.2|6.5|2.7|19.5
+F|18|8570103|Prato de comida do norte|157.1|6.5|3.4|25
+F|18|8570104|Prato de comida do sudeste|131.1|8.6|5.3|12
+F|18|8570105|Prato de comida do sul|148.4|6.7|3.9|21.3
+F|18|8570106|Prato de comida do centro-oeste|105.9|5.7|2.9|14.3
+F|18|8570107|Arroz com feijão|116.5|4.2|1.5|21.4
+F|18|8570328|Pão com manteiga|369.5|6.8|16.1|48.8
+F|18|8570329|Pão com margarina|369.8|6.8|16|49
+F|18|8570330|Pão com ovo|261.3|10.8|10.4|29.9
+F|18|8571110|Carne com batata, inhame, batata-baroa ou aipim|188.2|13|10.5|10
+F|18|8571111|Carne com legumes (exceto batata, inhame e aipim)|150.5|12.5|10|2.5
+F|18|8571112|Frango com batata, inhame batata-baroa ou aipim|153.7|16.3|5|10
+F|18|8571113|Frango com legumes (exceto batata, inhame e aipim)|116|15.8|4.5|2.5
+F|18|8578404|Abobora com quiabo|21|1.3|0.1|4.7
+F|18|8579002|Arroz carreteiro|154|10.8|7.1|11.6
+F|18|8579003|Maria izabel|154|10.8|7.1|11.6
+F|18|8579004|Arroz de leite|142.4|3|4.2|22.6
+F|18|8579005|Arroz com mandioca|130.3|1.5|0.8|28.9
+F|18|8579006|Arroz com ovo|179.1|8.1|9.4|14.5
+F|18|8800109|Palma|41.9|1.4|3.1|3.3
