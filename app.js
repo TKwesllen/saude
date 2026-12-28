@@ -33,7 +33,7 @@
   const DIAS_SEM = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
   const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
   // Figuras para os tamanhos de comparação (mesma ordem de Calc.TAMANHOS)
-  const EMOJI_TAMANHO = ["👍", "🂠", "✋", "🥎", "🥛", "✊"];
+  const EMOJI_TAMANHO = ["👍", "🃏", "✋", "🥎", "🥛", "✊"];
   const NOME_TAMANHO = ["Polegar", "Baralho", "Palma da mão", "Bola de tênis", "Copo americano", "Punho fechado"];
 
   // ---------------- Ícones ----------------
@@ -52,20 +52,20 @@
 
   // Figura de cada alimento (pelo nome, senão pela categoria)
   const EMOJI_NOME = [
-    [/^arroz/, "🍚"], [/^feij|^baiao|feijoada/, "🫘"], [/^bolo|quindim|torta/, "🍰"], [/^pao|torrada|^biscoito|bolacha/, "🍞"],
+    [/^arroz/, "🍚"], [/^feij|^baiao|feijoada/, "🥘"], [/^bolo|quindim|torta/, "🍰"], [/^pao|torrada|^biscoito|bolacha/, "🍞"],
     [/^frango|^peru|coxinha/, "🍗"], [/^cafe|capuccino/, "☕"], [/^banana/, "🍌"], [/^ovo|omelete/, "🥚"], [/^pizza/, "🍕"],
     [/^macarrao|lasanha|nhoque|yakisoba/, "🍝"], [/^maca\b|^maca,/, "🍎"], [/^laranja|tangerina/, "🍊"], [/^leite|^iogurte|^queijo|requeijao/, "🥛"],
     [/^batata/, "🥔"], [/^tomate/, "🍅"], [/^cenoura/, "🥕"], [/^alface|couve|rucula|agriao|repolho|salada/, "🥬"], [/^chocolate|achocolatado/, "🍫"],
     [/^refrigerante|suco|bebida/, "🥤"], [/^cerveja/, "🍺"], [/^uva/, "🍇"], [/^abacaxi/, "🍍"], [/^melancia/, "🍉"], [/^morango/, "🍓"],
-    [/^tapioca|beiju|cuscuz/, "🫓"], [/^mandioca|farinha|farofa/, "🥖"], [/^aveia|granola|cereal/, "🥣"], [/^carne|hamburguer|bife/, "🥩"],
+    [/^tapioca|beiju|cuscuz/, "🌮"], [/^mandioca|farinha|farofa/, "🥖"], [/^aveia|granola|cereal/, "🥣"], [/^carne|hamburguer|bife/, "🥩"],
     [/^porco|linguica|bacon|presunto|mortadela/, "🥓"], [/^sardinha|atum|peixe|pescada|merluza|salmao|tilapia|abadejo|cacao|corvina/, "🐟"],
-    [/^camarao/, "🦐"], [/^azeite|oleo|manteiga|margarina/, "🫒"], [/^acucar|mel\b|doce|geleia|rapadura/, "🍯"], [/^castanha|amendoim|noz|amendoa|pacoca/, "🥜"],
+    [/^camarao/, "🦐"], [/^azeite|oleo|manteiga|margarina/, "🧈"], [/^acucar|mel\b|doce|geleia|rapadura/, "🍯"], [/^castanha|amendoim|noz|amendoa|pacoca/, "🥜"],
     [/^whey|proteina|suplemento/, "💪"],
   ];
-  const EMOJI_CAT = { "Cereais e derivados": "🌾", "Verduras, hortaliças e derivados": "🥦", "Frutas e derivados": "🍎", "Gorduras e óleos": "🫒",
+  const EMOJI_CAT = { "Cereais e derivados": "🌾", "Verduras, hortaliças e derivados": "🥦", "Frutas e derivados": "🍎", "Gorduras e óleos": "🧈",
     "Pescados e frutos do mar": "🐟", "Carnes e derivados": "🥩", "Leite e derivados": "🥛", "Bebidas (alcoólicas e não alcoólicas)": "🥤",
     "Ovos e derivados": "🥚", "Produtos açucarados": "🍬", "Miscelâneas": "🧂", "Outros alimentos industrializados": "🥫",
-    "Alimentos preparados": "🍲", "Leguminosas e derivados": "🫘", "Nozes e sementes": "🥜" };
+    "Alimentos preparados": "🍲", "Leguminosas e derivados": "🥘", "Nozes e sementes": "🥜" };
   function emojiDe(nome, cat) {
     const n = C.norm(nome);
     for (const [re, e] of EMOJI_NOME) if (re.test(n)) return e;
