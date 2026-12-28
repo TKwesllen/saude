@@ -534,8 +534,8 @@ dialog .btn { width: 100%; margin-top: 10px; padding: 13px; }
   .macro .tile .ic { width: 19px; height: 19px; }
   .macro-topo { flex-direction: column; gap: 0; font-size: .82rem; margin-bottom: 0; color: var(--suave); }
   .macro-topo b { font-size: 1.3rem; color: var(--texto); }
-  .macro-topo small { display: none; }
-  .macro .barra { display: none; }
+  .macro-topo small { font-size: .78rem; }
+  .macro .barra { margin-top: 6px; height: 6px; }
   .restam { font-size: .86rem; padding: 10px 12px; }
   .secao-titulo { margin: 18px 0 10px; }
   .secao-titulo h2 { font-size: 1.2rem; }
