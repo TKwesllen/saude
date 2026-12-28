@@ -99,5 +99,9 @@
   // Carga estimada para 1 repetição (Epley) — para comparar séries com repetições diferentes
   const umaRep = (carga, reps) => (reps > 1 ? carga * (1 + reps / 30) : carga);
 
-  raiz.Calc = { norm, idade, calcularMeta, nutrientes, TAMANHOS, gramasTamanho, buscar, mediaMovel, tendencia, umaRep };
+  // Gasto estimado de um treino de musculação: MET 5, descontando o que o corpo já gastaria parado
+  const MET_TREINO = 5, MIN_PADRAO = 60;
+  const gastoTreino = (duracaoMin, peso) => Math.round((MET_TREINO - 1) * (peso || 70) * (Number(duracaoMin) || MIN_PADRAO) / 60);
+
+  raiz.Calc = { MIN_PADRAO, gastoTreino, norm, idade, calcularMeta, nutrientes, TAMANHOS, gramasTamanho, buscar, mediaMovel, tendencia, umaRep };
 })(typeof window !== "undefined" ? window : globalThis);

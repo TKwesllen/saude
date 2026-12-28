@@ -21,8 +21,8 @@
     [1.9, "Extremamente ativo", "Trabalho braçal muito pesado o dia todo"],
   ];
   // Gasto do treino (musculação): MET 5, descontando o que o corpo já gastaria parado
-  const MET_TREINO = 5, MIN_PADRAO = 60;
-  const gastoTreino = (t) => Math.round((MET_TREINO - 1) * (pesoAtual() || 70) * (Number(t.duracao_min) || MIN_PADRAO) / 60);
+  const MIN_PADRAO = C.MIN_PADRAO;
+  const gastoTreino = (t) => C.gastoTreino(t.duracao_min, pesoAtual());
   async function treinosDoPeriodo(de, ate) {
     const r = await sb.from("saude_treinos").select("id,data,nome,duracao_min").gte("data", de).lte("data", ate);
     checar(r, "carregar os treinos");
@@ -415,6 +415,7 @@
     const treinosHoje = tDia[st.dia] || [], extra = extraDoDia(treinosHoje);
     // Dia com treino: a meta sobe o gasto estimado do treino (vai para o carboidrato)
     const m = { ...st.meta, meta: st.meta.meta + extra, carb: st.meta.carb + Math.round(extra / 4) };
+    st.hojeMeta = { dia: st.dia, meta: m.meta, prot: m.prot };
     const consumido = soma(st.diario, "kcal"), resta = m.meta - consumido;
     const diaVazio = !st.diario.length && st.dieta.length;
     const ultimaPesagem = st.corpo[st.corpo.length - 1].data;
@@ -625,6 +626,7 @@
     const tabela = ad.destino === "dieta" ? "saude_dieta" : "saude_diario";
     const linhas = ad.bandeja.map((x) => { const l = { ...x, refeicao: ad.refeicao }; if (ad.destino !== "dieta") l.data = st.dia; else l.opcao = ad.opcao; return l; });
     const btn = document.getElementById("btnSalvarPrato"); if (btn) btn.disabled = true;
+    const antes = ad.destino === "diario" ? { kcal: soma(st.diario, "kcal"), prot: soma(st.diario, "proteina") } : null;
     try {
       checar(await sb.from(tabela).insert(linhas), "salvar o prato");
       const total = soma(linhas, "kcal"), qtd = linhas.length;
@@ -632,6 +634,7 @@
       $dlgA.close();
       aviso(`${qtd} ${qtd === 1 ? "item salvo" : "itens salvos"} · ${n0(total)} kcal`);
       await recarregarRefeicoes(ad.destino);
+      if (antes) avisarNaHora(antes);
     } catch (e) { if (btn) btn.disabled = false; }
   }
   function desenharResultados() {
@@ -1283,6 +1286,74 @@
     };
   }
 
+  // ---------------- Notificações ----------------
+  const temPush = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+  async function notificar(titulo, corpo, tag) {
+    if (!("Notification" in window) || Notification.permission !== "granted" || !("serviceWorker" in navigator)) return false;
+    try {
+      const reg = await navigator.serviceWorker.ready;
+      await reg.showNotification(titulo, { body: corpo, icon: "icon-192.png", tag: tag || "saude", renotify: true });
+      return true;
+    } catch (e) { return false; }
+  }
+  // Depois de lançar comida no dia de hoje: avisa se chegou perto, passou da meta ou bateu a proteína
+  function avisarNaHora(antes) {
+    const hm = st.hojeMeta;
+    if (!hm || hm.dia !== hojeIso() || st.dia !== hojeIso()) return;
+    const depois = { kcal: soma(st.diario, "kcal"), prot: soma(st.diario, "proteina") };
+    const msgs = [];
+    if (depois.kcal > hm.meta && antes.kcal <= hm.meta) msgs.push(["Passou da meta 🚨", Mensagens.passou(depois.kcal - hm.meta), "meta"]);
+    else if (depois.kcal >= hm.meta * 0.8 && antes.kcal < hm.meta * 0.8 && depois.kcal <= hm.meta) msgs.push(["Quase lá ⏳", Mensagens.quaseLa(hm.meta - depois.kcal), "meta"]);
+    if (depois.prot >= hm.prot && antes.prot < hm.prot) msgs.push(["Proteína batida 💪", Mensagens.proteinaOk(depois.prot), "proteina"]);
+    msgs.forEach(([titulo, corpo, tag], i) => setTimeout(async () => {
+      aviso(corpo);
+      if (st.perfil.notif_hora !== false) await notificar(titulo, corpo, tag);
+    }, 2300 * (i + 1)));
+  }
+  const b64ParaBytes = (b64) => {
+    const s = (b64 + "=".repeat((4 - (b64.length % 4)) % 4)).replace(/-/g, "+").replace(/_/g, "/");
+    return Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  };
+  async function inscricaoAtual() {
+    if (!temPush()) return null;
+    try { const reg = await navigator.serviceWorker.ready; return await reg.pushManager.getSubscription(); } catch (e) { return null; }
+  }
+  async function desenharEstadoNotif() {
+    const el = document.getElementById("notifEstado"); if (!el) return;
+    const btnAt = document.getElementById("btnAtivarNotif"), btnDes = document.getElementById("btnDesativarNotif");
+    let txt, classe = "", ativo = false;
+    if (!temPush()) txt = "Este navegador não aceita notificações. No Android, abra o app pelo Chrome.";
+    else if (Notification.permission === "denied") { txt = "As notificações estão bloqueadas para este site. Libere em: Chrome → ⋮ → Configurações → Configurações do site → Notificações."; classe = "ruim"; }
+    else if (await inscricaoAtual()) { txt = "Ativadas neste celular ✅"; classe = "bom"; ativo = true; }
+    else txt = "Ainda não ativadas neste celular.";
+    el.textContent = txt; el.className = "notif-estado " + classe;
+    btnAt.hidden = ativo || !temPush() || Notification.permission === "denied";
+    btnDes.hidden = !ativo;
+  }
+  async function ativarNotificacoes() {
+    const btn = document.getElementById("btnAtivarNotif"); btn.disabled = true;
+    try {
+      const perm = await Notification.requestPermission();
+      if (perm !== "granted") { aviso("Sem permissão, não dá para mandar notificações", true); return; }
+      const reg = await navigator.serviceWorker.ready;
+      let sub = await reg.pushManager.getSubscription();
+      if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ParaBytes(cfg.VAPID_PUBLIC) });
+      const j = sub.toJSON();
+      checar(await sb.from("saude_push").upsert({ user_id: st.user.id, endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth }, { onConflict: "endpoint" }), "salvar este celular");
+      aviso("Notificações ativadas 🔔");
+      await notificar("Notificações ativadas 🔔", "É assim que os avisos do Minha Saúde vão aparecer. Bora pra cima! 💪", "teste");
+    } catch (e) { console.error(e); if (!e.message?.includes("Erro ao")) aviso("Não consegui ativar neste navegador. No Android, abra pelo Chrome e tente de novo.", true); }
+    finally { btn.disabled = false; desenharEstadoNotif(); }
+  }
+  async function desativarNotificacoes() {
+    try {
+      const sub = await inscricaoAtual();
+      if (sub) { checar(await sb.from("saude_push").delete().eq("endpoint", sub.endpoint), "remover este celular"); await sub.unsubscribe(); }
+      aviso("Notificações desativadas neste celular");
+    } catch (e) { /* aviso */ }
+    desenharEstadoNotif();
+  }
+
   // ---------------- Ajustes ----------------
   function telaAjustes(abertos = ["sfAparencia"]) {
     const m = st.meta, p = st.perfil, ativ = ATIVIDADES.find(([v]) => Math.abs(v - p.atividade) < 0.001);
@@ -1306,6 +1377,16 @@
           ${ic("pencil")}</button>`).join("") : `<p class="vazio">Cadastre aqui o que não está na tabela, como whey, barrinhas e produtos de marca.</p>`}</div>
       <div id="formMeuWrap"></div>
       <button class="btn btn-contorno largo" id="btnNovoMeu">${ic("plus")}Cadastrar alimento</button>`;
+    const opNotif = [["notif_hora", "Avisos na hora", "Ao lançar comida: quase na meta, passou da meta, proteína batida"],
+      ["notif_dia", "Resumo do dia às 21h", "Se bateu o déficit e a proteína, sequência de dias e lembrete da balança"],
+      ["notif_semana", "Resumo da semana", "Domingo às 21h: semana boa ou ruim (com recado sincero 😅)"]];
+    const notif = `<div id="notifEstado" class="notif-estado">Verificando…</div>
+      <button class="btn btn-primario largo" id="btnAtivarNotif" hidden>${ic("bell")}Ativar notificações neste celular</button>
+      <div class="notif-ops">${opNotif.map(([k, t, d]) => `<label class="chave"><span><b>${t}</b><small>${d}</small></span>
+        <input type="checkbox" data-notif="${k}" ${p[k] !== false ? "checked" : ""}><i></i></label>`).join("")}</div>
+      <button class="btn btn-contorno largo" id="btnTesteNotif">${ic("bell")}Mandar uma notificação de teste</button>
+      <button class="link perigo" id="btnDesativarNotif" hidden>Desativar neste celular</button>
+      <p class="nota">O resumo das 21h é enviado por um robô e pode chegar alguns minutos depois. Ative em cada celular onde quiser receber.</p>`;
     const aparencia = `<div class="tema-op" id="temaOp">
         <button data-tema="claro">${ic("sun")}Claro</button>
         <button data-tema="escuro">${ic("moon")}Escuro</button>
@@ -1322,12 +1403,27 @@
             <p class="nota">Peso e % de gordura ficam na aba “Corpo”: a meta usa sempre o registro mais recente.</p>`, abertos.includes("sfDados"))}
         ${sanfona("sfMetas", "target", "Metas pessoais", calc, abertos.includes("sfMetas"))}
         ${sanfona("sfMeus", "utensils", "Meus alimentos", meus, abertos.includes("sfMeus"), st.meus.length ? `<span class="sf-extra">${st.meus.length}</span>` : "")}
+        ${sanfona("sfNotif", "bell", "Notificações", notif, abertos.includes("sfNotif"))}
         ${sanfona("sfAparencia", "sun", "Aparência", aparencia, abertos.includes("sfAparencia"))}
         ${sanfona("sfFontes", "layers", "Fontes de dados", fontes, abertos.includes("sfFontes"))}
         <button class="sair" id="btnSair">${ic("log-out")}<span>Sair<small>${esc(st.user.email)}</small></span></button>
       </div>`;
     const abertasAgora = () => [...$app.querySelectorAll("details[open]")].map((d) => d.id);
     ligarFormPerfil(document.getElementById("formDados"), () => telaAjustes(abertasAgora()));
+    desenharEstadoNotif();
+    document.getElementById("btnAtivarNotif").onclick = ativarNotificacoes;
+    document.getElementById("btnDesativarNotif").onclick = desativarNotificacoes;
+    document.getElementById("btnTesteNotif").onclick = async () => {
+      const ok = await notificar("Teste 🔔", "Se você está lendo isso no celular, as notificações estão funcionando! 🎉", "teste");
+      if (!ok) aviso("Ative as notificações primeiro", true);
+    };
+    $app.querySelectorAll("[data-notif]").forEach((cx) => (cx.onchange = async () => {
+      const campo = cx.dataset.notif;
+      try {
+        checar(await sb.from("saude_perfil").update({ [campo]: cx.checked }).eq("user_id", st.user.id), "salvar");
+        st.perfil[campo] = cx.checked; aviso(cx.checked ? "Ligado" : "Desligado");
+      } catch (e) { cx.checked = !cx.checked; }
+    }));
     ligarFormPerfil(document.getElementById("formMetas"), () => telaAjustes(abertasAgora()));
     const temaAtual = () => { try { return localStorage.getItem("tema") || "escuro"; } catch (e) { return "escuro"; } };
     const marcarTema = () => document.querySelectorAll("#temaOp button").forEach((b) => b.classList.toggle("ativo", b.dataset.tema === temaAtual()));
