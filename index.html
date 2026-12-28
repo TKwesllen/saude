@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Minha Saúde</title>
+  <meta name="theme-color" content="#0A0F0C">
+  <!-- Política de segurança: só roda código deste site e só conversa com o Supabase do projeto -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qldgudxaixzzhlxkdxdw.supabase.co wss://qldgudxaixzzhlxkdxdw.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <script src="tema.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body class="deslogado">
+  <div id="login" class="login-tela"></div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="marca"><span class="logo" data-logo></span><span>Minha<br>Saúde</span></div>
+      <nav class="menu">
+        <button data-aba="hoje"><i data-ic="house"></i>Hoje</button>
+        <button data-aba="dieta"><i data-ic="utensils"></i>Dieta</button>
+        <button data-aba="corpo"><i data-ic="chart-column"></i>Corpo</button>
+        <button data-aba="treino"><i data-ic="dumbbell" class="halter"></i>Treino</button>
+        <button data-aba="ajustes"><i data-ic="settings"></i>Ajustes</button>
+      </nav>
+      <div class="sidebar-rodape" id="usuarioSidebar"></div>
+    </aside>
+
+    <div class="conteudo">
+      <header class="topo-mobile"><span class="logo" data-logo></span><b>Minha Saúde</b></header>
+      <div class="cabecalho">
+        <div class="cab-txt">
+          <h1 id="titulo"></h1>
+          <div class="cab-sub" id="subtitulo"></div>
+        </div>
+        <div class="dia-nav" id="diaNav" hidden>
+          <label class="dia-pill"><i data-ic="calendar"></i><span id="rotuloDia"></span>
+            <input type="date" id="inpDia" aria-label="Escolher dia"></label>
+          <span class="dia-setas">
+            <button id="diaAnt" class="btn-seta" aria-label="Dia anterior"><i data-ic="chevron-left"></i></button>
+            <button id="diaProx" class="btn-seta" aria-label="Próximo dia"><i data-ic="chevron-right"></i></button>
+          </span>
+        </div>
+      </div>
+      <main id="app"><p class="carregando">Carregando…</p></main>
+    </div>
+  </div>
+
+  <nav id="abas" class="abas">
+    <button data-aba="hoje"><i data-ic="house"></i>Hoje</button>
+    <button data-aba="dieta"><i data-ic="utensils"></i>Dieta</button>
+    <button data-aba="corpo"><i data-ic="chart-column"></i>Corpo</button>
+    <button data-aba="treino"><i data-ic="dumbbell" class="halter"></i>Treino</button>
+    <button data-aba="ajustes"><i data-ic="settings"></i>Ajustes</button>
+  </nav>
+
+  <!-- Adicionar alimento (busca → quantidade) -->
+  <dialog id="dlgAlimento" class="dlg-grande"><div id="dlgAlimentoCorpo"></div></dialog>
+
+  <!-- Itens de uma refeição -->
+  <dialog id="dlgRefeicao" class="dlg-grande"><div id="dlgRefeicaoCorpo"></div></dialog>
+
+  <!-- Editar item do diário / da dieta -->
+  <dialog id="dlgItem">
+    <form method="dialog" id="formItem">
+      <div class="alca"></div>
+      <h3 id="itemTitulo"></h3>
+      <p class="nota" id="itemSub"></p>
+      <label class="campo">Refeição
+        <span class="entrada"><i data-ic="utensils"></i><select name="refeicao"></select><i data-ic="chevron-down" class="seta-select"></i></span>
+      </label>
+      <div class="dupla">
+        <label class="campo" id="itemCampoG">Quantidade (g)
+          <span class="entrada"><i data-ic="weight"></i><input name="gramas" inputmode="decimal"></span>
+        </label>
+        <label class="campo">Calorias (kcal)
+          <span class="entrada"><i data-ic="flame"></i><input name="kcal" inputmode="decimal"></span>
+        </label>
+      </div>
+      <button type="submit" class="btn btn-primario">Salvar</button>
+      <button type="button" class="btn btn-claro" id="btnItemCancelar">Cancelar</button>
+      <button type="button" class="btn btn-perigo" id="btnItemExcluir"><i data-ic="trash-2"></i>Excluir</button>
+    </form>
+  </dialog>
+
+  <div id="aviso" class="aviso" hidden></div>
+
+  <script src="lib-supabase-2.120.1.js"></script>
+  <script src="config.js?v=2"></script>
+  <script src="icones.js?v=2"></script>
+  <script src="alimentos-base.js?v=2"></script>
+  <script src="calculos.js?v=2"></script>
+  <script src="app.js?v=2"></script>
+</body>
+</html>
