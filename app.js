@@ -5,8 +5,10 @@
 
   const REFEICOES = [
     { k: "cafe", n: "Café da manhã", emoji: "🍳" },
+    { k: "lanche_manha", n: "Lanche da manhã", emoji: "🍎" },
     { k: "almoco", n: "Almoço", emoji: "🍛" },
-    { k: "lanche", n: "Lanche", emoji: "🥪" },
+    { k: "lanche", n: "Lanche da tarde", emoji: "🍌" },
+    { k: "cafe_tarde", n: "Café da tarde", emoji: "🥪" },
     { k: "jantar", n: "Jantar", emoji: "🥗" },
     { k: "ceia", n: "Ceia", emoji: "🥛" },
   ];
@@ -105,7 +107,13 @@
     return nomes.slice(0, 2).join(" e ") + (nomes.length > 2 ? ` +${nomes.length - 2}` : "");
   };
   // Refeição sugerida pelo horário
-  const refeicaoAgora = () => { const h = new Date().getHours(); return h < 10 ? "cafe" : h < 15 ? "almoco" : h < 18 ? "lanche" : h < 22 ? "jantar" : "ceia"; };
+  const refeicaoAgora = () => { const d = new Date(), h = d.getHours() + d.getMinutes() / 60;
+    return h < 7.5 ? "cafe" : h < 10.5 ? "lanche_manha" : h < 13.5 ? "almoco" : h < 16 ? "lanche" : h < 18.5 ? "cafe_tarde" : h < 22 ? "jantar" : "ceia"; };
+  // Dieta com opções: cada refeição pode ter várias opções (1, 2, 3…); a opção 1 é a principal
+  const opDe = (x) => Number(x.opcao || 1);
+  const opcoesDe = (k) => [...new Set(st.dieta.filter((x) => x.refeicao === k).map(opDe))].sort((a, b) => a - b);
+  const planoOp = (k, op) => st.dieta.filter((x) => x.refeicao === k && opDe(x) === op);
+  const planoPrincipal = () => REFEICOES.flatMap((r) => { const ops = opcoesDe(r.k); return ops.length ? planoOp(r.k, ops[0]) : []; });
 
   // ---------------- Estado ----------------
   const st = {
@@ -368,11 +376,11 @@
     }).join("");
   }
   // Linha de refeição (celular) / cartão (computador)
-  function cartaoRefeicao(ref, itens, destino) {
+  function cartaoRefeicao(ref, itens, destino, nota = "") {
     const total = soma(itens, "kcal");
     return `<div class="refeicao ${itens.length ? "" : "vazia"}" data-ref-abrir="${ref.k}" data-destino="${destino}" role="button" tabindex="0">
       <span class="ref-foto">${ref.emoji}</span>
-      <span class="ref-txt"><b>${ref.n}</b><small>${esc(resumoItens(itens))}</small></span>
+      <span class="ref-txt"><b>${ref.n}</b><small>${esc(resumoItens(itens))}</small>${nota ? `<em class="ref-nota">${esc(nota)}</em>` : ""}</span>
       <span class="ref-kcal">${itens.length ? n0(total) + " kcal" : ""}</span>
       <button class="btn-mais" data-add="${ref.k}" data-destino="${destino}" aria-label="Adicionar em ${ref.n}">${ic("plus")}</button>
       <span class="ref-seta">${ic("chevron-right")}</span>
@@ -421,7 +429,7 @@
           ${semPesar ? `<button class="aviso-linha" id="btnPesar">${ic("scale")}<span><b>Hora de se pesar</b><small>Última pesagem em ${dataCurta(ultimaPesagem)}</small></span>${ic("chevron-right")}</button>` : ""}
           <div class="secao-titulo"><h2>Refeições ${st.dia === hojeIso() ? "de hoje" : "do dia"}</h2>
             <button class="btn-mais grande" id="btnAddAgora" aria-label="Adicionar alimento">${ic("plus")}</button></div>
-          ${diaVazio ? `<button class="btn btn-contorno largo" id="btnCopiarTudo">${ic("copy")}Preencher o dia com minha dieta (${n0(soma(st.dieta, "kcal"))} kcal)</button>` : ""}
+          ${diaVazio ? `<button class="btn btn-contorno largo" id="btnCopiarTudo">${ic("copy")}Preencher o dia com minha dieta (${n0(soma(planoPrincipal(), "kcal"))} kcal)</button>` : ""}
           <div class="lista-refeicoes">${REFEICOES.map((r) => cartaoRefeicao(r, st.diario.filter((x) => x.refeicao === r.k), "diario")).join("")}</div>
         </div>
 
@@ -433,14 +441,14 @@
       </div>`;
     ligarRefeicoes();
     document.getElementById("btnAddAgora").onclick = () => abrirAdicionar(st.dia === hojeIso() ? refeicaoAgora() : "almoco", "diario");
-    const bt = document.getElementById("btnCopiarTudo"); if (bt) bt.onclick = () => copiarDaDieta(null);
+    const bt = document.getElementById("btnCopiarTudo"); if (bt) bt.onclick = () => copiarDaDieta(null, null);
     const bp = document.getElementById("btnPesar"); if (bp) bp.onclick = () => abrir("corpo");
     document.getElementById("btnNovoTreinoHoje").onclick = async () => { await abrir("treino"); novoTreino(null); };
     document.getElementById("btnUltTreino").onclick = async () => { await abrir("treino"); if (ultimoTreino) editarTreino(ultimoTreino.id); };
   }
 
-  async function copiarDaDieta(refeicao) {
-    const itens = st.dieta.filter((x) => !refeicao || x.refeicao === refeicao);
+  async function copiarDaDieta(refeicao, op) {
+    const itens = refeicao ? planoOp(refeicao, op) : planoPrincipal();
     if (!itens.length) return;
     try {
       checar(await sb.from("saude_diario").insert(itens.map((x) => ({
@@ -458,32 +466,49 @@
   const $dlgR = document.getElementById("dlgRefeicao");
   const $dlgRC = document.getElementById("dlgRefeicaoCorpo");
   $dlgR.addEventListener("click", (e) => { if (e.target === $dlgR) $dlgR.close(); });
-  function abrirRefeicao(k, destino) {
+  function abrirRefeicao(k, destino, opSel) {
     const ref = REFEICOES.find((r) => r.k === k);
-    const lista = (destino === "dieta" ? st.dieta : st.diario).filter((x) => x.refeicao === k);
-    const plano = st.dieta.filter((x) => x.refeicao === k);
+    const ops = opcoesDe(k);
+    const op = destino === "dieta" ? (opSel || ops[0] || 1) : null;
+    const lista = destino === "dieta" ? planoOp(k, op) : st.diario.filter((x) => x.refeicao === k);
+    const novaOp = (ops.length ? Math.max(...ops) : 0) + 1;
+    const opsDieta = destino === "dieta" ? (ops.includes(op) ? ops : ops.concat(op)).sort((a, b) => a - b) : [];
     $dlgRC.innerHTML = `
       <div class="dlg-topo"><button type="button" class="btn-seta" data-fechar aria-label="Fechar">${ic("chevron-left")}</button>
         <h3>${ref.n}</h3><span class="dlg-topo-dir">${lista.length ? n0(soma(lista, "kcal")) + " kcal" : ""}</span></div>
-      ${destino === "dieta" ? `<p class="nota" style="margin:0 0 10px">Plano da refeição</p>` : ""}
+      ${destino === "dieta" ? `<div class="chips-ref chips-op">${opsDieta.map((o) =>
+          `<button type="button" data-op="${o}" class="${o === op ? "ativo" : ""}">Opção ${o}<small>${n0(soma(planoOp(k, o), "kcal"))} kcal</small></button>`).join("")}
+          <button type="button" data-op="${novaOp}" class="nova">${ic("plus")}Nova opção</button></div>` : ""}
       <div class="lista-itens">${lista.length ? lista.map((x) => `<button class="item" data-item="${x.id}">
           <span class="tile-emoji">${emojiItem(x)}</span>
           <span class="item-txt"><b>${esc(x.nome)}</b><small>${esc(x.quantidade || (x.gramas ? n0(x.gramas) + " g" : ""))}</small></span>
           <span class="item-kcal">${n0(x.kcal)}<small> kcal</small></span></button>`).join("")
         : `<p class="vazio">Nada lançado nesta refeição.</p>`}</div>
       ${lista.length ? `<div class="mini-macros">${MACROS.map(([, nome, , campo]) => `<span>${nome}<b>${n1(soma(lista, campo))} g</b></span>`).join("")}</div>` : ""}
-      ${destino === "diario" && !lista.length && plano.length ? `<button class="btn btn-contorno largo" id="btnCopiarRef">${ic("copy")}Copiar da minha dieta (${n0(soma(plano, "kcal"))} kcal)</button>` : ""}
-      <button class="btn btn-primario largo" id="btnAddRef">${ic("plus")}Adicionar alimento</button>`;
+      ${destino === "diario" && !lista.length && ops.length ? `<div class="copiar-ops"><div class="qtd-rot">Copiar da minha dieta</div>${ops.map((o) => {
+          const p = planoOp(k, o);
+          return `<button class="item" data-copiar-op="${o}"><span class="tile">${ic("copy")}</span>
+            <span class="item-txt"><b>${ops.length > 1 ? "Opção " + o : "Plano da refeição"}</b><small>${esc(p.map((x) => nomeCurto(x.nome)).join(", "))}</small></span>
+            <span class="item-kcal">${n0(soma(p, "kcal"))}<small> kcal</small></span></button>`; }).join("")}</div>` : ""}
+      <button class="btn btn-primario largo" id="btnAddRef">${ic("plus")}${destino === "dieta" ? `Adicionar à opção ${op}` : "Adicionar alimento"}</button>
+      ${destino === "dieta" && lista.length && ops.length > 1 ? `<button class="btn btn-perigo largo" id="btnApagarOp">${ic("trash-2")}Excluir a opção ${op}</button>` : ""}`;
     $dlgRC.querySelector("[data-fechar]").onclick = () => $dlgR.close();
     $dlgRC.querySelectorAll("[data-item]").forEach((b) => (b.onclick = () => { $dlgR.close(); editarItem(b.dataset.item, destino); }));
-    document.getElementById("btnAddRef").onclick = () => { $dlgR.close(); abrirAdicionar(k, destino); };
-    const bc = document.getElementById("btnCopiarRef"); if (bc) bc.onclick = () => copiarDaDieta(k);
+    document.getElementById("btnAddRef").onclick = () => { $dlgR.close(); abrirAdicionar(k, destino, op); };
+    $dlgRC.querySelectorAll("[data-copiar-op]").forEach((b) => (b.onclick = () => copiarDaDieta(k, Number(b.dataset.copiarOp))));
+    $dlgRC.querySelectorAll("[data-op]").forEach((b) => (b.onclick = () => abrirRefeicao(k, destino, Number(b.dataset.op))));
+    const bo = document.getElementById("btnApagarOp");
+    if (bo) bo.onclick = async () => {
+      if (!confirm(`Excluir a opção ${op} do ${ref.n} (${lista.length} ${lista.length === 1 ? "item" : "itens"})?`)) return;
+      try { checar(await sb.from("saude_dieta").delete().in("id", lista.map((x) => x.id)), "excluir a opção"); await carregarDieta(); telaDieta(); abrirRefeicao(k, "dieta"); } catch (e) { /* aviso */ }
+    };
+    if ($dlgR.open) return;
     $dlgR.showModal();
   }
 
   // ---------------- Minha dieta ----------------
   function telaDieta() {
-    const m = st.meta, total = soma(st.dieta, "kcal"), dif = m.meta - total;
+    const m = st.meta, principal = planoPrincipal(), total = soma(principal, "kcal"), dif = m.meta - total;
     let estado, classe;
     if (!st.dieta.length) { estado = "Monte seu plano e depois copie para o dia em “Hoje”."; classe = "neutro"; }
     else if (Math.abs(dif) <= 100) { estado = "Bate com a meta"; classe = "bom"; }
@@ -492,12 +517,13 @@
     $app.innerHTML = `
       <section class="cartao macros-plano">
         <div class="mp-topo"><h2>Macros do plano</h2><span class="selo ${classe}">${esc(classe === "neutro" ? "Plano vazio" : estado)}</span></div>
-        <div class="mp-linha">${MACROS.map(([k, nome, icone, campo]) => `<div class="mp-macro">${ic(icone)}<span><small>${nome}</small><b>${n0(soma(st.dieta, campo))} g</b><i>meta ${n0(m[k])} g</i></span></div>`).join("")}</div>
-        <div class="mp-total"><span>Total do plano</span><b>${n0(total)} kcal</b><span class="mp-meta">de ${n0(m.meta)} kcal</span></div>
+        <div class="mp-linha">${MACROS.map(([k, nome, icone, campo]) => `<div class="mp-macro">${ic(icone)}<span><small>${nome}</small><b>${n0(soma(principal, campo))} g</b><i>meta ${n0(m[k])} g</i></span></div>`).join("")}</div>
+        <div class="mp-total"><span>Total do plano<small>com a opção 1 de cada refeição</small></span><b>${n0(total)} kcal</b><span class="mp-meta">de ${n0(m.meta)} kcal</span></div>
         ${classe === "neutro" ? `<p class="nota">${esc(estado)}</p>` : ""}
       </section>
       <div class="secao-titulo"><h2>Refeições do plano</h2></div>
-      <div class="lista-refeicoes plano">${REFEICOES.map((r) => cartaoRefeicao(r, st.dieta.filter((x) => x.refeicao === r.k), "dieta")).join("")}</div>`;
+      <div class="lista-refeicoes plano">${REFEICOES.map((r) => { const ops = opcoesDe(r.k);
+        return cartaoRefeicao(r, ops.length ? planoOp(r.k, ops[0]) : [], "dieta", ops.length > 1 ? `${ops.length} opções` : ""); }).join("")}</div>`;
     ligarRefeicoes();
   }
 
@@ -513,8 +539,8 @@
   $dlgA.addEventListener("click", (e) => { if (e.target === $dlgA) fecharAdicionar(); });
   $dlgA.addEventListener("cancel", (e) => { e.preventDefault(); fecharAdicionar(); });
 
-  async function abrirAdicionar(refeicao, destino) {
-    ad = { refeicao, destino, al: null, modo: "caseira", medida: null, qtd: 1, gramas: 100, busca: "", bandeja: [] };
+  async function abrirAdicionar(refeicao, destino, opcao) {
+    ad = { refeicao, destino, opcao: opcao || 1, al: null, modo: "caseira", medida: null, qtd: 1, gramas: 100, busca: "", bandeja: [] };
     passoBusca();
     $dlgA.showModal();
     try { await carregarRecentes(); if (ad && !ad.al && !ad.busca) desenharResultados(); } catch (e) { /* aviso */ }
@@ -579,7 +605,7 @@
   }
   async function salvarPrato() {
     const tabela = ad.destino === "dieta" ? "saude_dieta" : "saude_diario";
-    const linhas = ad.bandeja.map((x) => { const l = { ...x, refeicao: ad.refeicao }; if (ad.destino !== "dieta") l.data = st.dia; return l; });
+    const linhas = ad.bandeja.map((x) => { const l = { ...x, refeicao: ad.refeicao }; if (ad.destino !== "dieta") l.data = st.dia; else l.opcao = ad.opcao; return l; });
     const btn = document.getElementById("btnSalvarPrato"); if (btn) btn.disabled = true;
     try {
       checar(await sb.from(tabela).insert(linhas), "salvar o prato");
