@@ -24,8 +24,9 @@ async function rpc(nome, corpo) {
   const r = await fetch(`${URL_SB}/rest/v1/rpc/${nome}`, {
     method: "POST", headers: { apikey: CHAVE, "Content-Type": "application/json" }, body: JSON.stringify(corpo),
   });
-  if (!r.ok) throw new Error(`${nome}: ${r.status} ${await r.text()}`);
-  return r.json();
+  const txt = await r.text();
+  if (!r.ok) throw new Error(`${nome}: ${r.status} ${txt}`);
+  return txt ? JSON.parse(txt) : null;
 }
 
 // Monta os números do dia e da semana de um usuário

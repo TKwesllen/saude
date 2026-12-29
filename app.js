@@ -155,6 +155,7 @@
     st.corpo = rc.data;
     st.meus = rm.data;
     recalcularMeta();
+    setTimeout(sincronizarPush, 1500);
   }
   const meuParaAl = (m) => ({
     id: "u" + m.id, n: m.nome, k: Number(m.kcal), p: Number(m.proteina), cb: Number(m.carbo), g: Number(m.gordura),
@@ -1340,15 +1341,29 @@
       if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ParaBytes(cfg.VAPID_PUBLIC) });
       const j = sub.toJSON();
       checar(await sb.from("saude_push").upsert({ user_id: st.user.id, endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth }, { onConflict: "endpoint" }), "salvar este celular");
+      try { localStorage.removeItem("saude_push_off"); } catch (e) {}
       aviso("Notificações ativadas 🔔");
       await notificar("Notificações ativadas 🔔", "É assim que os avisos do Minha Saúde vão aparecer. Bora pra cima! 💪", "teste");
     } catch (e) { console.error(e); if (!e.message?.includes("Erro ao")) aviso("Não consegui ativar neste navegador. No Android, abra pelo Chrome e tente de novo.", true); }
     finally { btn.disabled = false; desenharEstadoNotif(); }
   }
+  // Toda vez que o app abre: se a permissão está dada, garante que este celular continua inscrito
+  // (o Android às vezes derruba a inscrição) e que o banco tem o endereço atual.
+  async function sincronizarPush() {
+    try {
+      if (!st.user || !temPush() || Notification.permission !== "granted" || localStorage.getItem("saude_push_off") === "1") return;
+      const reg = await navigator.serviceWorker.ready;
+      let sub = await reg.pushManager.getSubscription();
+      if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ParaBytes(cfg.VAPID_PUBLIC) });
+      const j = sub.toJSON();
+      await sb.from("saude_push").upsert({ user_id: st.user.id, endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth }, { onConflict: "endpoint" });
+    } catch (e) { console.warn("push", e); }
+  }
   async function desativarNotificacoes() {
     try {
       const sub = await inscricaoAtual();
       if (sub) { checar(await sb.from("saude_push").delete().eq("endpoint", sub.endpoint), "remover este celular"); await sub.unsubscribe(); }
+      try { localStorage.setItem("saude_push_off", "1"); } catch (e) {}
       aviso("Notificações desativadas neste celular");
     } catch (e) { /* aviso */ }
     desenharEstadoNotif();
