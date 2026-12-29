@@ -510,6 +510,7 @@
           return `<button class="item" data-copiar-op="${o}"><span class="tile">${ic("copy")}</span>
             <span class="item-txt"><b>${ops.length > 1 ? "Opção " + o : "Plano da refeição"}</b><small>${esc(p.map((x) => nomeCurto(x.nome)).join(", "))}</small></span>
             <span class="item-kcal">${n0(soma(p, "kcal"))}<small> kcal</small></span></button>`; }).join("")}</div>` : ""}
+      ${destino === "diario" && !lista.length ? `<div class="copiar-ops" id="repetirRecentes" hidden></div>` : ""}
       <button class="btn btn-primario largo" id="btnAddRef">${ic("plus")}${destino === "dieta" ? `Adicionar à opção ${op}` : "Adicionar alimento"}</button>
       ${destino === "dieta" && lista.length && ops.length > 1 ? `<button class="btn btn-perigo largo" id="btnApagarOp">${ic("trash-2")}Excluir a opção ${op}</button>` : ""}`;
     $dlgRC.querySelector("[data-fechar]").onclick = () => $dlgR.close();
@@ -522,8 +523,69 @@
       if (!confirm(`Excluir a opção ${op} do ${ref.n} (${lista.length} ${lista.length === 1 ? "item" : "itens"})?`)) return;
       try { checar(await sb.from("saude_dieta").delete().in("id", lista.map((x) => x.id)), "excluir a opção"); await carregarDieta(); telaDieta(); abrirRefeicao(k, "dieta"); } catch (e) { /* aviso */ }
     };
+    if (destino === "diario" && !lista.length) mostrarRepetir(k);
     if ($dlgR.open) return;
     $dlgR.showModal();
+  }
+
+  // Refeições dos últimos dias para repetir (a mesma refeição primeiro, depois as outras)
+  const rotuloQuando = (iso) => {
+    const dif = Math.round((Date.parse(st.dia + "T12:00:00") - Date.parse(iso + "T12:00:00")) / 864e5);
+    if (dif === 0) return iso === hojeIso() ? "Hoje" : "Neste dia";
+    if (dif === 1 && st.dia === hojeIso()) return "Ontem";
+    return `${diaSemana(iso)}, ${diaMes(iso)}`;
+  };
+  async function mostrarRepetir(k) {
+    const el = document.getElementById("repetirRecentes");
+    if (!el) return;
+    const dia = st.dia;
+    let linhas;
+    try {
+      const r = await sb.from("saude_diario").select("data,refeicao,nome,ref,quantidade,gramas,kcal,proteina,carbo,gordura")
+        .gte("data", somarDias(dia, -14)).lte("data", dia).order("data", { ascending: false }).limit(600);
+      checar(r, "carregar as refeições recentes"); linhas = r.data;
+    } catch (e) { return; }
+    if (!$dlgR.open || st.dia !== dia || !document.getElementById("repetirRecentes")) return;
+    const grupos = new Map();
+    for (const x of linhas) {
+      if (x.data === dia && x.refeicao === k) continue;
+      const ch = x.data + "|" + x.refeicao;
+      if (!grupos.has(ch)) grupos.set(ch, { data: x.data, refeicao: x.refeicao, itens: [] });
+      grupos.get(ch).itens.push(x);
+    }
+    const vistos = new Set(), lista = [];
+    const ordem = [...grupos.values()].sort((a, b) =>
+      (b.refeicao === k) - (a.refeicao === k) || b.data.localeCompare(a.data) ||
+      REFEICOES.findIndex((r) => r.k === b.refeicao) - REFEICOES.findIndex((r) => r.k === a.refeicao));
+    for (const g of ordem) {
+      const assinatura = g.itens.map((x) => x.nome + "@" + Math.round(x.gramas || 0) + "@" + Math.round(x.kcal)).sort().join("|");
+      if (vistos.has(assinatura)) continue;      // refeição igual a uma mais recente: mostra só uma vez
+      vistos.add(assinatura); lista.push(g);
+      if (lista.length >= 5) break;
+    }
+    if (!lista.length) return;
+    el.innerHTML = `<div class="qtd-rot">Repetir o que você comeu</div>` + lista.map((g, i) => {
+      const nomeRef = (REFEICOES.find((r) => r.k === g.refeicao) || {}).n || g.refeicao;
+      return `<button class="item" data-repetir="${i}"><span class="tile">${ic("history")}</span>
+        <span class="item-txt"><b>${esc(rotuloQuando(g.data))} · ${esc(nomeRef)}</b><small>${esc(g.itens.map((x) => nomeCurto(x.nome)).join(", "))}</small></span>
+        <span class="item-kcal">${n0(soma(g.itens, "kcal"))}<small> kcal</small></span></button>`;
+    }).join("");
+    el.hidden = false;
+    el.querySelectorAll("[data-repetir]").forEach((b) => (b.onclick = () => repetirRefeicao(k, lista[b.dataset.repetir].itens)));
+  }
+  async function repetirRefeicao(k, itens) {
+    try {
+      checar(await sb.from("saude_diario").insert(itens.map((x) => ({
+        data: st.dia, refeicao: k, nome: x.nome, ref: x.ref, quantidade: x.quantidade, gramas: x.gramas,
+        kcal: x.kcal, proteina: x.proteina, carbo: x.carbo, gordura: x.gordura,
+      }))), "repetir a refeição");
+      st.recentes = null;
+      const antes = { kcal: soma(st.diario, "kcal"), prot: soma(st.diario, "proteina") };
+      aviso(`${itens.length} ${itens.length === 1 ? "item lançado" : "itens lançados"} · ${n0(soma(itens, "kcal"))} kcal`);
+      $dlgR.close();
+      await telaHoje();
+      avisarNaHora(antes);
+    } catch (e) { /* aviso já mostrado */ }
   }
 
   // ---------------- Minha dieta ----------------
