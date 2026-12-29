@@ -479,7 +479,8 @@
       }))), "copiar da dieta");
       st.recentes = null;
       aviso(`${itens.length} ${itens.length === 1 ? "item copiado" : "itens copiados"}`);
-      $dlgR.close();
+      if ($dlgR.open) $dlgR.close();
+      if ($dlgA.open) $dlgA.close();
       await telaHoje();
     } catch (e) { /* aviso já mostrado */ }
   }
@@ -489,6 +490,7 @@
   const $dlgRC = document.getElementById("dlgRefeicaoCorpo");
   $dlgR.addEventListener("click", (e) => { if (e.target === $dlgR) $dlgR.close(); });
   function abrirRefeicao(k, destino, opSel) {
+    if (destino === "diario" && !st.diario.some((x) => x.refeicao === k)) return abrirAdicionar(k, "diario");
     const ref = REFEICOES.find((r) => r.k === k);
     const ops = opcoesDe(k);
     const op = destino === "dieta" ? (opSel || ops[0] || 1) : null;
@@ -675,6 +677,8 @@
       </div>
       <div id="bandeja"></div>`;
     ligarCabecalho(); ligarChipsRefeicao();
+    const chipAtivo = $dlgAC.querySelector(".chips-ref .ativo");
+    if (chipAtivo) requestAnimationFrame(() => { const c = chipAtivo.parentElement; c.scrollLeft = chipAtivo.offsetLeft - (c.clientWidth - chipAtivo.offsetWidth) / 2; });
     const inp = document.getElementById("inpBuscaAl");
     inp.oninput = () => { ad.busca = inp.value; desenharResultados(); };
     document.getElementById("btnManual").onclick = passoManual;
@@ -721,12 +725,19 @@
       const rec = st.recentes || [];
       const rep = ad.destino === "diario" && ad.linhasRep ? agruparRepetir(ad.linhasRep, ad.refeicao, st.dia) : [];
       const repHtml = rep.length ? `<div class="repetir-add">${repetirHtml(rep, "data-rep-add")}</div>` : "";
-      el.innerHTML = repHtml + (rec.length ? `<div class="res-grupo">${ic("history")}Alimentos recentes — toque no + para lançar igual</div>` +
+      const ops = ad.destino === "diario" && !st.diario.some((x) => x.refeicao === ad.refeicao) ? opcoesDe(ad.refeicao) : [];
+      const copHtml = ops.length ? `<div class="repetir-add"><div class="qtd-rot">Copiar da minha dieta</div>${ops.map((o) => {
+          const p = planoOp(ad.refeicao, o);
+          return `<button type="button" class="item" data-copiar-add="${o}"><span class="tile">${ic("copy")}</span>
+            <span class="item-txt"><b>${ops.length > 1 ? "Opção " + o : "Plano da refeição"}</b><small>${esc(p.map((x) => nomeCurto(x.nome)).join(", "))}</small></span>
+            <span class="item-kcal">${n0(soma(p, "kcal"))}<small> kcal</small></span></button>`; }).join("")}</div>` : "";
+      el.innerHTML = copHtml + repHtml + (rec.length ? `<div class="res-grupo">${ic("history")}Alimentos recentes — toque no + para lançar igual</div>` +
         rec.map((x, i) => `<div class="res-item">
           <span class="tile-emoji">${emojiItem(x)}</span>
           <span class="nome">${esc(x.nome)}<small>${esc(x.quantidade || "")} · ${n0(x.kcal)} kcal</small></span>
           <button type="button" class="res-mais" data-rec="${i}" aria-label="Lançar">${ic("plus")}</button></div>`).join("")
         : `<p class="vazio">Digite o nome do alimento. A tabela tem ${n0((window.ALIMENTOS_BASE || []).length)} alimentos brasileiros.</p>`);
+      el.querySelectorAll("[data-copiar-add]").forEach((b) => (b.onclick = () => copiarDaDieta(ad.refeicao, Number(b.dataset.copiarAdd))));
       el.querySelectorAll("[data-rep-add]").forEach((b) => (b.onclick = () => repetirRefeicao(ad.refeicao, rep[b.dataset.repAdd].itens)));
       el.querySelectorAll("[data-rec]").forEach((b) => (b.onclick = () => lancarRecente(rec[b.dataset.rec])));
       return;
