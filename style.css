@@ -265,6 +265,8 @@ dialog .btn { width: 100%; margin-top: 10px; padding: 13px; }
 .chips-ref button.ativo { background: var(--lima-suave); border-color: var(--lima-borda); color: var(--lima-texto); font-weight: 700; }
 .busca-al { margin: 0 0 8px; }
 .resultados { max-height: 50vh; overflow-y: auto; margin: 0 -4px; padding: 0 4px; }
+.repetir-add { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 10px; }
+.repetir-add .qtd-rot { margin-bottom: 0; }
 .res-grupo { display: flex; align-items: center; gap: 6px; font-size: .8rem; color: var(--suave); font-weight: 600; padding: 8px 2px 6px; }
 .res-grupo .ic { width: 15px; height: 15px; }
 .res-item { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; border: 0; border-top: 1px solid var(--borda); background: none; padding: 9px 2px; }

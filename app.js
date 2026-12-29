@@ -537,17 +537,13 @@
     if (dif === 1 && st.dia === hojeIso()) return "Ontem";
     return `${diaSemana(iso)}, ${diaMes(iso)}`;
   };
-  async function mostrarRepetir(k) {
-    const el = document.getElementById("repetirRecentes");
-    if (!el) return;
-    const dia = st.dia;
-    let linhas;
-    try {
-      const r = await sb.from("saude_diario").select("data,refeicao,nome,ref,quantidade,gramas,kcal,proteina,carbo,gordura")
-        .gte("data", somarDias(dia, -14)).lte("data", dia).order("data", { ascending: false }).limit(600);
-      checar(r, "carregar as refeições recentes"); linhas = r.data;
-    } catch (e) { return; }
-    if (!$dlgR.open || st.dia !== dia || !document.getElementById("repetirRecentes")) return;
+  async function linhasRecentes(dia) {
+    const r = await sb.from("saude_diario").select("data,refeicao,nome,ref,quantidade,gramas,kcal,proteina,carbo,gordura")
+      .gte("data", somarDias(dia, -14)).lte("data", dia).order("data", { ascending: false }).limit(600);
+    checar(r, "carregar as refeições recentes");
+    return r.data;
+  }
+  function agruparRepetir(linhas, k, dia) {
     const grupos = new Map();
     for (const x of linhas) {
       if (x.data === dia && x.refeicao === k) continue;
@@ -565,13 +561,24 @@
       vistos.add(assinatura); lista.push(g);
       if (lista.length >= 5) break;
     }
+    return lista;
+  }
+  const repetirHtml = (lista, attr) => `<div class="qtd-rot">Repetir o que você comeu</div>` + lista.map((g, i) => {
+    const nomeRef = (REFEICOES.find((r) => r.k === g.refeicao) || {}).n || g.refeicao;
+    return `<button type="button" class="item" ${attr}="${i}"><span class="tile">${ic("history")}</span>
+      <span class="item-txt"><b>${esc(rotuloQuando(g.data))} · ${esc(nomeRef)}</b><small>${esc(g.itens.map((x) => nomeCurto(x.nome)).join(", "))}</small></span>
+      <span class="item-kcal">${n0(soma(g.itens, "kcal"))}<small> kcal</small></span></button>`;
+  }).join("");
+  async function mostrarRepetir(k) {
+    const el = document.getElementById("repetirRecentes");
+    if (!el) return;
+    const dia = st.dia;
+    let linhas;
+    try { linhas = await linhasRecentes(dia); } catch (e) { return; }
+    if (!$dlgR.open || st.dia !== dia || !document.getElementById("repetirRecentes")) return;
+    const lista = agruparRepetir(linhas, k, dia);
     if (!lista.length) return;
-    el.innerHTML = `<div class="qtd-rot">Repetir o que você comeu</div>` + lista.map((g, i) => {
-      const nomeRef = (REFEICOES.find((r) => r.k === g.refeicao) || {}).n || g.refeicao;
-      return `<button class="item" data-repetir="${i}"><span class="tile">${ic("history")}</span>
-        <span class="item-txt"><b>${esc(rotuloQuando(g.data))} · ${esc(nomeRef)}</b><small>${esc(g.itens.map((x) => nomeCurto(x.nome)).join(", "))}</small></span>
-        <span class="item-kcal">${n0(soma(g.itens, "kcal"))}<small> kcal</small></span></button>`;
-    }).join("");
+    el.innerHTML = repetirHtml(lista, "data-repetir");
     el.hidden = false;
     el.querySelectorAll("[data-repetir]").forEach((b) => (b.onclick = () => repetirRefeicao(k, lista[b.dataset.repetir].itens)));
   }
@@ -584,7 +591,8 @@
       st.recentes = null;
       const antes = { kcal: soma(st.diario, "kcal"), prot: soma(st.diario, "proteina") };
       aviso(`${itens.length} ${itens.length === 1 ? "item lançado" : "itens lançados"} · ${n0(soma(itens, "kcal"))} kcal`);
-      $dlgR.close();
+      if ($dlgR.open) $dlgR.close();
+      if ($dlgA.open) $dlgA.close();
       await telaHoje();
       avisarNaHora(antes);
     } catch (e) { /* aviso já mostrado */ }
@@ -628,6 +636,10 @@
     passoBusca();
     $dlgA.showModal();
     try { await carregarRecentes(); if (ad && !ad.al && !ad.busca) desenharResultados(); } catch (e) { /* aviso */ }
+    if (destino === "diario") {
+      const meu = ad, dia = st.dia;
+      try { const l = await linhasRecentes(dia); if (ad === meu && st.dia === dia) { ad.linhasRep = l; if (!ad.al && !ad.busca) desenharResultados(); } } catch (e) { /* segue sem */ }
+    }
   }
   function cabecalhoDlg(titulo, voltar) {
     return `<div class="dlg-topo">
@@ -647,6 +659,7 @@
       ad.refeicao = b.dataset.ref;
       $dlgAC.querySelectorAll("[data-ref]").forEach((x) => x.classList.toggle("ativo", x === b));
       desenharBandeja();
+      if (!ad.al && !ad.busca) desenharResultados();
     }));
   }
 
@@ -706,12 +719,15 @@
     const el = document.getElementById("resultadosAl"); if (!el) return;
     if (!ad.busca.trim()) {
       const rec = st.recentes || [];
-      el.innerHTML = rec.length ? `<div class="res-grupo">${ic("history")}Recentes — toque no + para lançar igual</div>` +
+      const rep = ad.destino === "diario" && ad.linhasRep ? agruparRepetir(ad.linhasRep, ad.refeicao, st.dia) : [];
+      const repHtml = rep.length ? `<div class="repetir-add">${repetirHtml(rep, "data-rep-add")}</div>` : "";
+      el.innerHTML = repHtml + (rec.length ? `<div class="res-grupo">${ic("history")}Alimentos recentes — toque no + para lançar igual</div>` +
         rec.map((x, i) => `<div class="res-item">
           <span class="tile-emoji">${emojiItem(x)}</span>
           <span class="nome">${esc(x.nome)}<small>${esc(x.quantidade || "")} · ${n0(x.kcal)} kcal</small></span>
           <button type="button" class="res-mais" data-rec="${i}" aria-label="Lançar">${ic("plus")}</button></div>`).join("")
-        : `<p class="vazio">Digite o nome do alimento. A tabela tem ${n0((window.ALIMENTOS_BASE || []).length)} alimentos brasileiros.</p>`;
+        : `<p class="vazio">Digite o nome do alimento. A tabela tem ${n0((window.ALIMENTOS_BASE || []).length)} alimentos brasileiros.</p>`);
+      el.querySelectorAll("[data-rep-add]").forEach((b) => (b.onclick = () => repetirRefeicao(ad.refeicao, rep[b.dataset.repAdd].itens)));
       el.querySelectorAll("[data-rec]").forEach((b) => (b.onclick = () => lancarRecente(rec[b.dataset.rec])));
       return;
     }
