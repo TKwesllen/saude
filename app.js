@@ -22,9 +22,11 @@
   ];
   // Gasto do treino (musculação): MET 5, descontando o que o corpo já gastaria parado
   const MIN_PADRAO = C.MIN_PADRAO;
-  const gastoTreino = (t) => C.gastoTreino(t.duracao_min, pesoAtual());
+  const gastoTreino = (t) => C.gastoDe(t, pesoAtual());
+  const ehCardio = (t) => t && t.tipo === "cardio";
+  const cardioInfo = (tipo) => C.CARDIO.find((c) => c[0] === tipo) || C.CARDIO[C.CARDIO.length - 1];
   async function treinosDoPeriodo(de, ate) {
-    const r = await sb.from("saude_treinos").select("id,data,nome,duracao_min").gte("data", de).lte("data", ate);
+    const r = await sb.from("saude_treinos").select("id,data,nome,duracao_min,tipo,kcal").gte("data", de).lte("data", ate);
     checar(r, "carregar os treinos");
     const porDia = {}; for (const t of r.data) (porDia[t.data] ||= []).push(t);
     return porDia;
@@ -131,7 +133,7 @@
     user: null, aba: "hoje", dia: hojeIso(),
     perfil: null, corpo: [], meta: null,
     diario: [], dieta: [], meus: [], recentes: null,
-    treinos: [], series: [], editor: null, periodo: 30, exercicioEvo: "",
+    treinos: [], series: [], fichas: [], editor: null, fichaEd: null, cardioEd: null, periodo: 30, exercicioEvo: "",
   };
   function pesoAtual() { return st.corpo.length ? Number(st.corpo[st.corpo.length - 1].peso) : null; }
   function gorduraAtual() {
@@ -218,7 +220,7 @@
 
   async function abrir(aba) {
     if (!st.perfil || !st.corpo.length) aba = "inicio";
-    if (aba !== "treino") st.editor = null;
+    if (aba !== "treino") { st.editor = null; st.fichaEd = null; st.cardioEd = null; }
     st.aba = aba;
     atualizarTopo();
     try {
@@ -1152,18 +1154,43 @@
     return `${series.length}×${reps.length === 1 ? reps[0] : reps.join("/")}${Math.max(...cargas) ? " · " + n1(Math.max(...cargas)) + " kg" : ""}`;
   };
 
+  async function carregarFichas() {
+    const r = await sb.from("saude_fichas").select("*").order("ordem").order("id");
+    checar(r, "carregar as fichas");
+    st.fichas = r.data;
+  }
+  // Próxima ficha da sequência: a que vem depois da última feita
+  function proximaFicha() {
+    if (!st.fichas.length) return null;
+    const ult = st.treinos.find((t) => !ehCardio(t) && t.ficha_id && st.fichas.some((f) => f.id === t.ficha_id));
+    if (!ult) return st.fichas[0];
+    const i = st.fichas.findIndex((f) => f.id === ult.ficha_id);
+    return st.fichas[(i + 1) % st.fichas.length];
+  }
   async function telaTreino() {
     if (st.editor) return desenharEditor();
-    await carregarTreinos();
+    if (st.fichaEd) return desenharFicha();
+    if (st.cardioEd) return desenharCardio();
+    await Promise.all([carregarTreinos(), carregarFichas()]);
+    const musc = st.treinos.filter((t) => !ehCardio(t));
     const nomes = [];
-    for (const t of st.treinos) if (!nomes.some((n) => C.norm(n.nome) === C.norm(t.nome))) nomes.push(t);
+    for (const t of musc) if (!nomes.some((n) => C.norm(n.nome) === C.norm(t.nome))) nomes.push(t);
+    const prox = proximaFicha();
     const exercicios = [...new Set(st.series.map((s) => s.exercicio))].sort((a, b) => a.localeCompare(b, "pt-BR"));
     if (!st.exercicioEvo || !exercicios.includes(st.exercicioEvo)) {
       const ult = st.treinos.length ? exerciciosDe(st.treinos[0].id)[0] : null;
       st.exercicioEvo = ult ? ult.nome : exercicios[0] || "";
     }
-    const ultimo = st.treinos[0];
+    const ultimo = musc[0];
     const semana = st.treinos.filter((t) => t.data >= somarDias(hojeIso(), -6)).length;
+    const fichasHtml = st.fichas.length ? `<div class="lista-linhas fichas">${st.fichas.map((f) => {
+        const ex = f.exercicios || [], ultF = musc.find((t) => t.ficha_id === f.id);
+        return `<div class="linha ficha ${prox && prox.id === f.id ? "proxima" : ""}">
+          <button class="ficha-info" data-ficha-editar="${f.id}"><span class="tile">${ic("clipboard-list")}</span>
+            <span class="ln-txt"><b>${esc(f.nome)}${prox && prox.id === f.id ? ` <em class="selo bom">Próxima</em>` : ""}</b>
+            <small>${ex.length} ${ex.length === 1 ? "exercício" : "exercícios"}${ultF ? " · última vez " + diaMes(ultF.data) : " · ainda não feita"}</small></span></button>
+          <button class="btn btn-primario fiz" data-ficha-fiz="${f.id}">${ic("check")}Fiz hoje</button></div>`; }).join("")}</div>`
+      : `<p class="vazio">Cadastre sua ficha (ex: Treino A, B e C) e marque com um toque o que fez em cada dia.</p>`;
 
     $app.innerHTML = `
       <div class="treino-grade">
@@ -1174,17 +1201,28 @@
               : `<small>Nenhum treino ainda</small><b>Comece seu primeiro treino</b>`}</div>
             ${ultimo ? `<button class="th-play" data-repetir="${ultimo.id}" aria-label="Repetir este treino" title="Repetir com as cargas da última vez">${ic("play")}</button>` : ""}
           </section>
-          <button class="btn btn-primario largo grande" id="btnNovoTreino">${ic("plus")}Novo treino</button>
+          <section class="bloco">
+            <div class="secao-titulo"><h2>Minha ficha</h2><button class="link" id="btnNovaFicha">${ic("plus")}Nova ficha</button></div>
+            ${fichasHtml}
+          </section>
+          <div class="treino-botoes">
+            <button class="btn btn-contorno grande" id="btnNovoTreino">${ic("plus")}Treino avulso</button>
+            <button class="btn btn-contorno grande" id="btnCardio">${ic("heart-pulse")}Cardio</button>
+          </div>
           ${nomes.length > 1 ? `<div class="repetir-outros"><span>Repetir:</span>${nomes.slice(1, 8).map((t) =>
             `<button data-repetir="${t.id}">${esc(t.nome)}</button>`).join("")}</div>` : ""}
           <section class="bloco">
             <div class="secao-titulo"><h2>Treinos recentes</h2><span class="contador">${semana} nos últimos 7 dias</span></div>
             <div class="lista-linhas">${st.treinos.length ? st.treinos.slice(0, 30).map((t) => {
+              if (ehCardio(t)) { const ci = cardioInfo(t.cardio_tipo);
+                return `<button class="linha" data-treino="${t.id}">${ic("heart-pulse")}
+                <span class="ln-txt"><b>${ci[2]} ${esc(t.nome)}</b><small>Cardio · ${t.duracao_min || "?"} min · ${esc(t.intensidade || "")} · ${n0(t.kcal)} kcal</small></span>
+                <span class="ln-dir">${diaMes(t.data)}</span>${ic("chevron-right")}</button>`; }
               const ex = exerciciosDe(t.id);
               return `<button class="linha" data-treino="${t.id}">${ic("calendar-days")}
                 <span class="ln-txt"><b>${esc(t.nome)}</b><small>${ex.length} ${ex.length === 1 ? "exercício" : "exercícios"} · ${n0(volume(t.id))} kg de volume${t.duracao_min ? " · " + t.duracao_min + " min" : ""}</small></span>
                 <span class="ln-dir">${diaMes(t.data)}</span>${ic("chevron-right")}</button>`;
-            }).join("") : `<p class="vazio">Nenhum treino ainda. Toque em “Novo treino”.</p>`}</div>
+            }).join("") : `<p class="vazio">Nenhum treino ainda. Marque “Fiz hoje” numa ficha, ou use “Treino avulso” ou “Cardio”.</p>`}</div>
           </section>
         </div>
         <section class="cartao evolucao">
@@ -1195,6 +1233,10 @@
         </section>
       </div>`;
     document.getElementById("btnNovoTreino").onclick = () => novoTreino(null);
+    document.getElementById("btnCardio").onclick = () => abrirCardio(null);
+    document.getElementById("btnNovaFicha").onclick = () => abrirFicha(null);
+    $app.querySelectorAll("[data-ficha-editar]").forEach((b) => (b.onclick = () => abrirFicha(b.dataset.fichaEditar)));
+    $app.querySelectorAll("[data-ficha-fiz]").forEach((b) => (b.onclick = () => treinoDaFicha(b.dataset.fichaFiz)));
     $app.querySelectorAll("[data-repetir]").forEach((b) => (b.onclick = () => novoTreino(b.dataset.repetir)));
     $app.querySelectorAll("[data-treino]").forEach((el) => (el.onclick = () => editarTreino(el.dataset.treino)));
     const sel = document.getElementById("selEvo");
@@ -1228,7 +1270,8 @@
   }
   function editarTreino(id) {
     const t = st.treinos.find((x) => String(x.id) === String(id));
-    st.editor = { id: t.id, nome: t.nome, data: t.data, duracao: t.duracao_min || "", obs: t.obs || "", abertos: null,
+    if (ehCardio(t)) return abrirCardio(t);
+    st.editor = { id: t.id, ficha_id: t.ficha_id || null, nome: t.nome, data: t.data, duracao: t.duracao_min || "", obs: t.obs || "", abertos: null,
       ex: exerciciosDe(t.id).map((e) => ({ nome: e.nome, series: e.series.map((s) => ({ ...s })) })) };
     desenharEditor();
   }
@@ -1239,7 +1282,7 @@
     const nomesEx = [...new Set((st.series || []).map((s) => s.exercicio))];
     $app.innerHTML = `
       <div class="editor-treino">
-        <div class="ed-cab"><button class="btn-seta" id="edVoltar" aria-label="Voltar">${ic("chevron-left")}</button><h2>${E.id ? "Editar treino" : "Novo treino"}</h2></div>
+        <div class="ed-cab"><button class="btn-seta" id="edVoltar" aria-label="Voltar">${ic("chevron-left")}</button><h2>${E.id ? "Editar treino" : E.ficha_id ? "Treino de hoje" : "Novo treino"}</h2></div>
         <section class="ed-topo">
           <span class="tile grande">${ic("dumbbell")}</span>
           <div class="ed-topo-campos">
@@ -1275,6 +1318,7 @@
         </div>
         <button class="btn btn-contorno largo" id="edMaisEx">${ic("plus")}Adicionar exercício</button>
         <label class="campo" style="margin-top:14px">Observações<span class="entrada"><input id="edObs" maxlength="500" placeholder="Opcional" value="${esc(E.obs)}"></span></label>
+        ${E.ficha_id && !E.id ? `<p class="nota">Já veio com as cargas da última vez. Ajuste o que mudou e anote a duração — é ela que dá o gasto do treino.</p>` : ""}
         <button class="btn btn-primario largo grande" id="edSalvar">Salvar treino</button>
         ${E.id ? `<button class="btn btn-perigo largo" id="edExcluir">${ic("trash-2")}Excluir treino</button>` : ""}
       </div>`;
@@ -1330,7 +1374,7 @@
       if (series.some((s) => (s.reps !== null && !(s.reps >= 0 && s.reps <= 1000)) || (s.carga !== null && !(s.carga >= 0 && s.carga <= 1000)))) return aviso("Confira repetições e cargas", true);
       const btn = document.getElementById("edSalvar"); btn.disabled = true;
       try {
-        const dados = { nome: nome.slice(0, 60), data: E.data, duracao_min: dur, obs: E.obs.trim() || null };
+        const dados = { nome: nome.slice(0, 60), data: E.data, duracao_min: dur, obs: E.obs.trim() || null, ficha_id: E.ficha_id || null };
         let id = E.id;
         if (id) {
           checar(await sb.from("saude_treinos").update(dados).eq("id", id), "salvar o treino");
@@ -1346,6 +1390,137 @@
     if (bx) bx.onclick = async () => {
       if (!confirm("Excluir este treino e todas as séries?")) return;
       try { checar(await sb.from("saude_treinos").delete().eq("id", E.id), "excluir o treino"); aviso("Treino excluído"); st.editor = null; await telaTreino(); } catch (e) { /* aviso */ }
+    };
+  }
+
+  // ---------------- Ficha de treino ----------------
+  function treinoDaFicha(id) {
+    const f = st.fichas.find((x) => String(x.id) === String(id));
+    if (!f) return;
+    st.editor = {
+      id: null, ficha_id: f.id, nome: f.nome, data: hojeIso(), duracao: "", obs: "", abertos: null,
+      ex: (f.exercicios || []).map((e) => {
+        const u = ultimaVez(e.nome), n = Math.max(1, Number(e.series) || (u ? u.series.length : 3));
+        return { nome: e.nome, series: Array.from({ length: n }, (_, j) => {
+          const us = u ? (u.series[j] || u.series[u.series.length - 1]) : null;
+          return { reps: e.reps ? Number(e.reps) : (us ? us.reps : 10), carga: us && us.carga !== null ? us.carga : "" };
+        }) };
+      }),
+    };
+    if (!st.editor.ex.length) st.editor.ex = [{ nome: "", series: [{ reps: 10, carga: "" }] }];
+    desenharEditor();
+  }
+  function abrirFicha(id) {
+    const f = id ? st.fichas.find((x) => String(x.id) === String(id)) : null;
+    const letra = "ABCDEFGH"[st.fichas.length] || String(st.fichas.length + 1);
+    st.fichaEd = f ? { id: f.id, nome: f.nome, ex: (f.exercicios || []).map((e) => ({ ...e })) }
+      : { id: null, nome: `Treino ${letra}`, ex: [{ nome: "", series: 3, reps: 10 }] };
+    desenharFicha();
+  }
+  function desenharFicha() {
+    const F = st.fichaEd;
+    const nomesEx = [...new Set((st.series || []).map((s) => s.exercicio).concat(st.fichas.flatMap((f) => (f.exercicios || []).map((e) => e.nome))))];
+    $app.innerHTML = `
+      <div class="editor-treino">
+        <div class="ed-cab"><button class="btn-seta" id="fcVoltar" aria-label="Voltar">${ic("chevron-left")}</button><h2>${F.id ? "Editar ficha" : "Nova ficha"}</h2></div>
+        <section class="ed-topo"><span class="tile grande">${ic("clipboard-list")}</span>
+          <div class="ed-topo-campos"><input id="fcNome" class="ed-nome" maxlength="60" placeholder="Nome (ex: Treino A · Peito e tríceps)" value="${esc(F.nome)}"></div></section>
+        <datalist id="dlExF">${nomesEx.map((n) => `<option value="${esc(n)}">`).join("")}</datalist>
+        <div class="ficha-tabela">
+          <div class="ficha-linha cab"><span>Exercício</span><span>Séries</span><span>Reps</span><span></span></div>
+          ${F.ex.map((e, i) => `<div class="ficha-linha" data-fl="${i}">
+            <input data-f="nome" list="dlExF" maxlength="60" placeholder="Ex: Supino reto" value="${esc(e.nome)}">
+            <input data-f="series" inputmode="numeric" value="${e.series ?? ""}" aria-label="Séries">
+            <input data-f="reps" inputmode="numeric" value="${e.reps ?? ""}" aria-label="Repetições">
+            <button class="lixo" data-fl-tirar="${i}" aria-label="Remover exercício">${ic("x")}</button></div>`).join("")}
+        </div>
+        <button class="btn btn-contorno largo" id="fcMaisEx">${ic("plus")}Adicionar exercício</button>
+        <p class="nota">A carga não fica na ficha: quando você marcar "Fiz hoje", o app usa a carga da última vez de cada exercício.</p>
+        <button class="btn btn-primario largo grande" id="fcSalvar">Salvar ficha</button>
+        ${F.id ? `<button class="btn btn-perigo largo" id="fcExcluir">${ic("trash-2")}Excluir ficha</button>` : ""}
+      </div>`;
+    const ler = () => {
+      F.nome = document.getElementById("fcNome").value;
+      $app.querySelectorAll("[data-fl]").forEach((l) => { const e = F.ex[l.dataset.fl];
+        e.nome = l.querySelector("[data-f=nome]").value;
+        const se = lerNum(l.querySelector("[data-f=series]").value), re = lerNum(l.querySelector("[data-f=reps]").value);
+        e.series = se === null || Number.isNaN(se) ? null : Math.round(se); e.reps = re === null || Number.isNaN(re) ? null : Math.round(re); });
+    };
+    document.getElementById("fcVoltar").onclick = () => { st.fichaEd = null; telaTreino(); };
+    document.getElementById("fcMaisEx").onclick = () => { ler(); const u = F.ex[F.ex.length - 1]; F.ex.push({ nome: "", series: u ? u.series : 3, reps: u ? u.reps : 10 }); desenharFicha();
+      const ins = $app.querySelectorAll("[data-f=nome]"); ins[ins.length - 1].focus(); };
+    $app.querySelectorAll("[data-fl-tirar]").forEach((b) => (b.onclick = () => { ler(); F.ex.splice(Number(b.dataset.flTirar), 1); if (!F.ex.length) F.ex.push({ nome: "", series: 3, reps: 10 }); desenharFicha(); }));
+    document.getElementById("fcSalvar").onclick = async () => {
+      ler();
+      const nome = F.nome.trim(), ex = F.ex.filter((e) => e.nome.trim()).map((e) => ({ nome: e.nome.trim().slice(0, 60), series: e.series, reps: e.reps }));
+      if (!nome) return aviso("Dê um nome à ficha (ex: Treino A)", true);
+      if (!ex.length) return aviso("Adicione pelo menos um exercício", true);
+      if (ex.some((e) => (e.series !== null && !(e.series >= 1 && e.series <= 20)) || (e.reps !== null && !(e.reps >= 1 && e.reps <= 200)))) return aviso("Confira séries (1 a 20) e repetições", true);
+      const btn = document.getElementById("fcSalvar"); btn.disabled = true;
+      try {
+        const dados = { nome: nome.slice(0, 60), exercicios: ex };
+        if (F.id) checar(await sb.from("saude_fichas").update(dados).eq("id", F.id), "salvar a ficha");
+        else checar(await sb.from("saude_fichas").insert({ ...dados, ordem: st.fichas.length ? Math.max(...st.fichas.map((f) => f.ordem || 0)) + 1 : 0 }), "salvar a ficha");
+        aviso("Ficha salva"); st.fichaEd = null; await telaTreino();
+      } catch (e) { btn.disabled = false; }
+    };
+    const bx = document.getElementById("fcExcluir");
+    if (bx) bx.onclick = async () => {
+      if (!confirm(`Excluir a ficha "${F.nome}"? Os treinos já feitos continuam no histórico.`)) return;
+      try { checar(await sb.from("saude_fichas").delete().eq("id", F.id), "excluir a ficha"); aviso("Ficha excluída"); st.fichaEd = null; await telaTreino(); } catch (e) { /* aviso */ }
+    };
+  }
+
+  // ---------------- Cardio ----------------
+  function abrirCardio(t) {
+    const ult = st.treinos.find(ehCardio);
+    st.cardioEd = t ? { id: t.id, tipo: t.cardio_tipo || "outro", dur: t.duracao_min || 30, int: t.intensidade || "moderada", data: t.data, obs: t.obs || "" }
+      : { id: null, tipo: ult ? ult.cardio_tipo : "esteira", dur: ult ? ult.duracao_min : 30, int: ult ? ult.intensidade : "moderada", data: hojeIso(), obs: "" };
+    desenharCardio();
+  }
+  function desenharCardio() {
+    const K = st.cardioEd;
+    const kcal = () => C.gastoCardio(K.tipo, K.int, K.dur, pesoAtual());
+    $app.innerHTML = `
+      <div class="editor-treino cardio-ed">
+        <div class="ed-cab"><button class="btn-seta" id="cdVoltar" aria-label="Voltar">${ic("chevron-left")}</button><h2>${K.id ? "Editar cardio" : "Cardio"}</h2></div>
+        <div class="grade-cardio">${C.CARDIO.map(([k, nome, emo]) =>
+          `<button class="cardio-op ${k === K.tipo ? "ativo" : ""}" data-cd-tipo="${k}"><span>${emo}</span>${esc(nome)}</button>`).join("")}</div>
+        <div class="cardio-campos">
+          <label class="campo">Duração<span class="entrada">${ic("clock")}<input id="cdDur" inputmode="numeric" value="${K.dur ?? ""}"><span class="un">min</span></span></label>
+          <label class="campo">Data<span class="entrada"><input id="cdData" type="date" max="${hojeIso()}" value="${K.data}"></span></label>
+        </div>
+        <div class="campo">Intensidade<div class="seg seg-3">${C.INTENSIDADES.map((i) =>
+          `<button type="button" data-cd-int="${i}" class="${i === K.int ? "ativo" : ""}">${i[0].toUpperCase() + i.slice(1)}</button>`).join("")}</div>
+          <small class="dica">Leve: dá para conversar normal · Moderada: fala com esforço · Forte: quase não dá para falar</small></div>
+        <div class="resultado cardio-res">${ic("flame")}<span>Gasto estimado <b id="cdKcal">${n0(kcal())} kcal</b><small>entra na meta do dia, como o treino</small></span></div>
+        <button class="btn btn-primario largo grande" id="cdSalvar">Salvar cardio</button>
+        ${K.id ? `<button class="btn btn-perigo largo" id="cdExcluir">${ic("trash-2")}Excluir cardio</button>` : ""}
+      </div>`;
+    const atualizar = () => { const v = lerNum(document.getElementById("cdDur").value); K.dur = v === null || Number.isNaN(v) ? null : Math.round(v);
+      document.getElementById("cdKcal").textContent = n0(K.dur ? kcal() : 0) + " kcal"; };
+    document.getElementById("cdDur").oninput = atualizar;
+    document.getElementById("cdData").onchange = (e) => (K.data = e.target.value);
+    document.getElementById("cdVoltar").onclick = () => { st.cardioEd = null; telaTreino(); };
+    $app.querySelectorAll("[data-cd-tipo]").forEach((b) => (b.onclick = () => { atualizar(); K.tipo = b.dataset.cdTipo; desenharCardio(); }));
+    $app.querySelectorAll("[data-cd-int]").forEach((b) => (b.onclick = () => { atualizar(); K.int = b.dataset.cdInt; desenharCardio(); }));
+    document.getElementById("cdSalvar").onclick = async () => {
+      atualizar(); K.data = document.getElementById("cdData").value;
+      if (!(K.dur >= 1 && K.dur <= 600)) return aviso("Duração em minutos (1 a 600)", true);
+      if (!K.data || K.data > hojeIso()) return aviso("Confira a data", true);
+      const dados = { tipo: "cardio", cardio_tipo: K.tipo, nome: cardioInfo(K.tipo)[1].split(" (")[0].split(" / ")[0], data: K.data,
+        duracao_min: K.dur, intensidade: K.int, kcal: kcal() };
+      const btn = document.getElementById("cdSalvar"); btn.disabled = true;
+      try {
+        if (K.id) checar(await sb.from("saude_treinos").update(dados).eq("id", K.id), "salvar o cardio");
+        else checar(await sb.from("saude_treinos").insert(dados), "salvar o cardio");
+        aviso(`Cardio salvo · +${n0(dados.kcal)} kcal na meta`); st.cardioEd = null; await telaTreino();
+      } catch (e) { btn.disabled = false; }
+    };
+    const bx = document.getElementById("cdExcluir");
+    if (bx) bx.onclick = async () => {
+      if (!confirm("Excluir este cardio?")) return;
+      try { checar(await sb.from("saude_treinos").delete().eq("id", K.id), "excluir o cardio"); aviso("Cardio excluído"); st.cardioEd = null; await telaTreino(); } catch (e) { /* aviso */ }
     };
   }
 
@@ -1440,7 +1615,7 @@
       <div class="calc-linha"><span>Gasto do dia sem treino<small>TMB × ${String(p.atividade).replace(".", ",")} (${ativ ? ativ[1].toLowerCase() : "atividade"} no dia a dia)</small></span><b>${n0(m.gasto)} kcal</b></div>
       <div class="calc-linha"><span>Déficit<small>${m.limitada ? "Limitado: a meta nunca fica abaixo da TMB" : "O que você deixa de comer por dia"}</small></span><b>− ${n0(m.deficitReal)} kcal</b></div>
       <div class="calc-linha total"><span>Meta em dia sem treino</span><b>${n0(m.meta)} kcal</b></div>
-      <div class="calc-linha"><span>Dia com treino registrado<small>Soma o gasto estimado do treino: ${n0(gastoTreino({ duracao_min: MIN_PADRAO }))} kcal por ${MIN_PADRAO} min de musculação (usa a duração que você anotar)</small></span><b>+ treino</b></div>
+      <div class="calc-linha"><span>Dia com treino registrado<small>Soma o gasto estimado: ${n0(gastoTreino({ duracao_min: MIN_PADRAO }))} kcal por ${MIN_PADRAO} min de musculação (usa a duração que você anotar) e o cardio pelo tipo, tempo e intensidade</small></span><b>+ treino</b></div>
       <div class="calc-macros">
         <span><b>${n0(m.prot)} g</b>proteína<small>${n1(p.proteina_gkg)} g × ${n1(pesoAtual())} kg</small></span>
         <span><b>${n0(m.carb)} g</b>carboidrato<small>o restante</small></span>

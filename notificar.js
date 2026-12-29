@@ -39,7 +39,7 @@ function calcular(u) {
   const peso = Number(ult.peso);
   const gord = [...corpo].reverse().find((c) => c.gordura);
   const base = C.calcularMeta(u.perfil, peso, gord ? Number(gord.gordura) : null, hoje);
-  const metaDe = (d) => base.meta + (treinos[d] || []).reduce((s, t) => s + C.gastoTreino(t.duracao_min, peso), 0);
+  const metaDe = (d) => base.meta + (treinos[d] || []).reduce((s, t) => s + C.gastoDe(t, peso), 0);
   const hojeD = dias[hoje] || { kcal: 0, proteina: 0, itens: 0 };
   let sequencia = 0;
   for (let i = 0; i < 14; i++) {

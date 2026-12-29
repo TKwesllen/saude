@@ -112,7 +112,30 @@ import webpush from "npm:web-push@3.6.7";
   const MET_TREINO = 5, MIN_PADRAO = 60;
   const gastoTreino = (duracaoMin, peso) => Math.round((MET_TREINO - 1) * (peso || 70) * (Number(duracaoMin) || MIN_PADRAO) / 60);
 
-  raiz.Calc = { MIN_PADRAO, gastoTreino, norm, idade, calcularMeta, nutrientes, TAMANHOS, gramasTamanho, buscar, mediaMovel, tendencia, umaRep };
+  // Cardio: MET por tipo e intensidade (Compêndio de Atividades Físicas, valores aproximados).
+  // O gasto desconta o que o corpo já gastaria parado (MET - 1), igual à musculação.
+  const CARDIO = [
+    ["esteira", "Esteira (caminhada)", "🚶", [3.5, 4.5, 6.0]],
+    ["caminhada", "Caminhada na rua", "🚶", [3.0, 3.8, 5.0]],
+    ["corrida", "Corrida", "🏃", [7.0, 9.0, 11.5]],
+    ["bike", "Bicicleta / bike ergométrica", "🚴", [4.0, 6.8, 8.8]],
+    ["eliptico", "Elíptico / transport", "🏃", [4.0, 5.0, 7.0]],
+    ["escada", "Escada / simulador de escada", "🧗", [4.0, 6.0, 8.8]],
+    ["natacao", "Natação", "🏊", [5.8, 7.0, 9.8]],
+    ["corda", "Pular corda", "🤸", [8.8, 11.0, 12.3]],
+    ["hiit", "HIIT / funcional", "🔥", [6.0, 8.0, 10.0]],
+    ["outro", "Outro cardio", "❤️", [4.0, 6.0, 8.0]],
+  ];
+  const INTENSIDADES = ["leve", "moderada", "forte"];
+  function gastoCardio(tipo, intensidade, duracaoMin, peso) {
+    const c = CARDIO.find((x) => x[0] === tipo) || CARDIO[CARDIO.length - 1];
+    const met = c[3][Math.max(0, INTENSIDADES.indexOf(intensidade))];
+    return Math.round((met - 1) * (peso || 70) * (Number(duracaoMin) || 30) / 60);
+  }
+  // Gasto de um registro da aba Treino: cardio guarda as calorias; musculação calcula pela duração
+  const gastoDe = (t, peso) => (t.kcal !== null && t.kcal !== undefined && t.kcal !== "" ? Number(t.kcal) : gastoTreino(t.duracao_min, peso));
+
+  raiz.Calc = { MIN_PADRAO, gastoTreino, CARDIO, INTENSIDADES, gastoCardio, gastoDe, norm, idade, calcularMeta, nutrientes, TAMANHOS, gramasTamanho, buscar, mediaMovel, tendencia, umaRep };
 })(globalThis);
 
 // ---- mensagens.js (cópia do app) ----
@@ -235,7 +258,7 @@ function calcular(u) {
   const peso = Number(ult.peso);
   const gord = [...corpo].reverse().find((c) => c.gordura);
   const base = C.calcularMeta(u.perfil, peso, gord ? Number(gord.gordura) : null, hoje);
-  const metaDe = (d) => base.meta + (treinos[d] || []).reduce((s, t) => s + C.gastoTreino(t.duracao_min, peso), 0);
+  const metaDe = (d) => base.meta + (treinos[d] || []).reduce((s, t) => s + C.gastoDe(t, peso), 0);
   const hojeD = dias[hoje] || { kcal: 0, proteina: 0, itens: 0 };
   let sequencia = 0;
   for (let i = 0; i < 14; i++) {
