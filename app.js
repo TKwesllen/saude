@@ -945,7 +945,35 @@
     document.getElementById("itemCampoG").hidden = !temG;
     $fI.gramas.value = temG ? n1(x.gramas) : "";
     $fI.kcal.value = n0(x.kcal);
-    $fI.gramas.oninput = () => { const g = lerNum($fI.gramas.value); if (g > 0) $fI.kcal.value = n0((x.kcal * g) / x.gramas); };
+    // ---- porções: + / − e atalhos (+1, +2, +3) ----
+    const m = /^\s*([\d.,]+)\s*×\s*(.+?)\s*\(\s*[\d.,]+\s*g\s*\)\s*$/.exec(x.quantidade || "");
+    const n0Porc = m ? lerNum(m[1]) : 1;
+    const unidade = m ? m[2] : temG ? `${n0(x.gramas)} g` : `${n0(x.kcal)} kcal`;
+    const porcao = { base: n0Porc > 0 ? n0Porc : 1, n: n0Porc > 0 ? n0Porc : 1 };
+    const $P = document.getElementById("itemPorcoes");
+    $P.hidden = !(x.kcal > 0);
+    const desenharPorc = () => {
+      document.getElementById("porcQtd").textContent = n1(porcao.n);
+      document.getElementById("porcUn").textContent = "× " + unidade;
+      const f = porcao.n / porcao.base;
+      document.getElementById("porcTotal").textContent = (temG ? `${n0(x.gramas * f)} g · ` : "") + `${n0(x.kcal * f)} kcal`;
+      document.getElementById("porcMenos").disabled = porcao.n <= 0.5;
+    };
+    const mudarPorc = (novo) => {
+      porcao.n = Math.max(0.5, Math.round(novo * 10) / 10);
+      const f = porcao.n / porcao.base;
+      if (temG) $fI.gramas.value = n1(x.gramas * f);
+      $fI.kcal.value = n0(x.kcal * f);
+      desenharPorc();
+    };
+    document.getElementById("porcMenos").onclick = () => mudarPorc(porcao.n - 1);
+    document.getElementById("porcMais").onclick = () => mudarPorc(porcao.n + 1);
+    $P.querySelectorAll("[data-porc]").forEach((b) => (b.onclick = () => mudarPorc(porcao.n + Number(b.dataset.porc))));
+    desenharPorc();
+    $fI.gramas.oninput = () => {
+      const g = lerNum($fI.gramas.value);
+      if (g > 0) { $fI.kcal.value = n0((x.kcal * g) / x.gramas); porcao.n = Math.round((g / x.gramas) * porcao.base * 10) / 10; desenharPorc(); }
+    };
     $fI.onsubmit = async (ev) => {
       ev.preventDefault();
       const kcal = lerNum($fI.kcal.value);
@@ -956,7 +984,9 @@
         if (!(g > 0)) return aviso("Confira as gramas", true);
         if (Math.abs(g - x.gramas) > 0.05) {
           const f = g / x.gramas, r = (v) => Math.round(v * f * 10) / 10;
-          Object.assign(campos, { gramas: g, proteina: r(x.proteina), carbo: r(x.carbo), gordura: r(x.gordura), quantidade: `${n0(g)} g` });
+          const pelaPorcao = m && Math.abs(g - (x.gramas * porcao.n) / porcao.base) < 0.6;
+          Object.assign(campos, { gramas: g, proteina: r(x.proteina), carbo: r(x.carbo), gordura: r(x.gordura),
+            quantidade: pelaPorcao ? `${n1(porcao.n)} × ${unidade} (${n0(g)} g)` : `${n0(g)} g` });
         }
       } else if (x.kcal > 0 && Math.round(kcal) !== Math.round(x.kcal)) {
         const f = kcal / x.kcal, r = (v) => Math.round(v * f * 10) / 10;

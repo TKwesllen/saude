@@ -13,8 +13,8 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <script src="tema.js?v=14"></script>
-  <link rel="stylesheet" href="style.css?v=14">
+  <script src="tema.js?v=15"></script>
+  <link rel="stylesheet" href="style.css?v=15">
 </head>
 <body class="deslogado">
   <div id="login" class="login-tela"></div>
@@ -72,6 +72,15 @@
       <div class="alca"></div>
       <h3 id="itemTitulo"></h3>
       <p class="nota" id="itemSub"></p>
+      <div class="porcoes" id="itemPorcoes" hidden>
+        <div class="porc-linha">
+          <button type="button" class="porc-btn" id="porcMenos" aria-label="Uma porção a menos"><i data-ic="minus"></i></button>
+          <div class="porc-num"><b id="porcQtd">1</b><small id="porcUn"></small></div>
+          <button type="button" class="porc-btn" id="porcMais" aria-label="Uma porção a mais"><i data-ic="plus"></i></button>
+        </div>
+        <div class="porc-atalhos"><button type="button" data-porc="1">+1</button><button type="button" data-porc="2">+2</button><button type="button" data-porc="3">+3</button></div>
+        <p class="porc-total" id="porcTotal"></p>
+      </div>
       <label class="campo">Refeição
         <span class="entrada"><i data-ic="utensils"></i><select name="refeicao"></select><i data-ic="chevron-down" class="seta-select"></i></span>
       </label>
@@ -92,11 +101,11 @@
   <div id="aviso" class="aviso" hidden></div>
 
   <script src="lib-supabase-2.120.1.js"></script>
-  <script src="config.js?v=14"></script>
-  <script src="icones.js?v=14"></script>
-  <script src="alimentos-base.js?v=14"></script>
-  <script src="calculos.js?v=14"></script>
-  <script src="mensagens.js?v=14"></script>
-  <script src="app.js?v=14"></script>
+  <script src="config.js?v=15"></script>
+  <script src="icones.js?v=15"></script>
+  <script src="alimentos-base.js?v=15"></script>
+  <script src="calculos.js?v=15"></script>
+  <script src="mensagens.js?v=15"></script>
+  <script src="app.js?v=15"></script>
 </body>
 </html>

@@ -675,3 +675,17 @@ dialog .btn { width: 100%; margin-top: 10px; padding: 13px; }
 .cardio-ed .entrada .un { color: var(--suave); }
 .cardio-res { margin: 6px 0 14px; }
 .cardio-res small { display: block; color: var(--suave); font-size: .8rem; }
+
+/* porções na edição de item */
+.porcoes { background: var(--cartao-2); border: 1px solid var(--borda); border-radius: 14px; padding: 12px; margin: 4px 0 14px; }
+.porc-linha { display: flex; align-items: center; gap: 12px; }
+.porc-btn { width: 48px; height: 48px; flex: none; border-radius: 12px; border: 1px solid var(--borda-forte); background: var(--campo); color: var(--texto); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.porc-btn:disabled { opacity: .35; cursor: default; }
+.porc-btn svg { width: 22px; height: 22px; }
+#porcMais { background: var(--lima); border-color: var(--lima); color: var(--sobre-lima); }
+.porc-num { flex: 1; min-width: 0; text-align: center; }
+.porc-num b { display: block; font-size: 28px; line-height: 1.1; }
+.porc-num small { display: block; color: var(--suave); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.porc-atalhos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.porc-atalhos button { height: 38px; border-radius: 10px; border: 1px solid var(--lima-borda); background: var(--lima-suave); color: var(--lima-texto); font-weight: 700; font-size: 15px; cursor: pointer; }
+.porc-total { margin: 10px 0 0; text-align: center; color: var(--suave); font-size: 13px; }
